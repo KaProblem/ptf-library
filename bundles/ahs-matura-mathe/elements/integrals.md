@@ -18,13 +18,42 @@ about:
   - wikidata: Q80091
     label: integral
 duration_min: { highschool: 120 }
+media:
+  - id: area-as-sum
+    kind: video
+    title: "Area as a sum of rectangles"
+    src: media/area-as-sum.mp4
+    sha256: d23e26a6d4792da04d82fc04add44334564989cff20134506b459ace049446bf
+    bytes: 408411
+    duration_s: 20.7
+    transcript: media/area-as-sum.vtt
+    language: en-GB
+    generator: { tool: manim-community 0.22.1, script: media/src/matura_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [an-4-1]
+    levels: [highschool]
+    use_when: After the learner has estimated the area under x² from 0 to 2, or when the integral looks like a mere formula with no link to a sum.
+  - id: area-as-sum-de
+    kind: video
+    title: "Fläche als Summe von Rechtecken"
+    src: media/area-as-sum.de.mp4
+    sha256: 4b6f1f3c35f03ff7032ca515ddab3e27969d248e6b4dc46f0aa2c19abb40c2c5
+    bytes: 436784
+    duration_s: 20.7
+    transcript: media/area-as-sum.de.vtt
+    language: de-AT
+    generator: { tool: manim-community 0.22.1, script: media/src/matura_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [an-4-1]
+    levels: [highschool]
+    use_when: Same clip in German. After the learner has estimated the area under x² from 0 to 2, or when the integral looks like a mere formula with no link to a sum.
 sources:
   - id: bmbwf-gk-2021
     resource: https://www.matura.gv.at/
     title: "BMBWF: Mathematische Grundkompetenzen für die SRP in Mathematik (AHS), Stand Februar 2021, Inhaltsbereich AN 4"
 generated: { by: claude/opus, at: 2026-11-05T22:00:00Z }
 status: draft
-version: 0.1.0
+version: 0.2.0
 license: CC-BY-SA-4.0
 ---
 

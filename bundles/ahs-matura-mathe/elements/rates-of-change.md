@@ -20,13 +20,42 @@ about:
   - wikidata: Q1224446
     label: difference quotient
 duration_min: { highschool: 120 }
+media:
+  - id: secant-to-tangent
+    kind: video
+    title: "From secant to tangent"
+    src: media/secant-to-tangent.mp4
+    sha256: 5a8f61114feb03328edbb26e3361218b79194122b0cb6dec9a29014187b62072
+    bytes: 430645
+    duration_s: 21.5
+    transcript: media/secant-to-tangent.vtt
+    language: en-GB
+    generator: { tool: manim-community 0.22.1, script: media/src/matura_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [an-1-2]
+    levels: [highschool]
+    use_when: After the learner has computed one or two difference quotients themselves, to show where the shrinking interval leads.
+  - id: secant-to-tangent-de
+    kind: video
+    title: "Von der Sekante zur Tangente"
+    src: media/secant-to-tangent.de.mp4
+    sha256: 1f314eabaacd38fc5fc62070c6b424a8721a370588df43b24a29bff6e0841a61
+    bytes: 451518
+    duration_s: 21.5
+    transcript: media/secant-to-tangent.de.vtt
+    language: de-AT
+    generator: { tool: manim-community 0.22.1, script: media/src/matura_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [an-1-2]
+    levels: [highschool]
+    use_when: Same clip in German. After the learner has computed one or two difference quotients themselves, to show where the shrinking interval leads.
 sources:
   - id: bmbwf-gk-2021
     resource: https://www.matura.gv.at/
     title: "BMBWF: Mathematische Grundkompetenzen für die SRP in Mathematik (AHS), Stand Februar 2021, Inhaltsbereich AN 1"
 generated: { by: claude/opus, at: 2026-11-05T19:00:00Z }
 status: draft
-version: 0.1.0
+version: 0.2.0
 license: CC-BY-SA-4.0
 ---
 

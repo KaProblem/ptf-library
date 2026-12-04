@@ -31,13 +31,42 @@ figures:
     objectives: [fa-5-1, fa-5-4]
     levels: [highschool]
     use_when: The learner thinks exponential growth adds the same amount each step, or before the property f(x + 1) = b · f(x).
+media:
+  - id: same-factor
+    kind: video
+    title: "Same factor every step"
+    src: media/same-factor.mp4
+    sha256: 65206796cbba083892b7b38df5160915860903bb1125590ca78645cc7c2334b7
+    bytes: 347566
+    duration_s: 20.4
+    transcript: media/same-factor.vtt
+    language: en-GB
+    generator: { tool: manim-community 0.22.1, script: media/src/matura_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [fa-5-1, fa-5-4]
+    levels: [highschool]
+    use_when: After the learner has guessed whether f(x) = 2 · 1.5^x adds or multiplies per step, or when they think exponential growth adds the same amount each step.
+  - id: same-factor-de
+    kind: video
+    title: "Gleicher Faktor pro Schritt"
+    src: media/same-factor.de.mp4
+    sha256: 99b2a0ff3b3fbc7fec13c7c9083f43990c0965b9bb8f2ebb541d5d0a4961062d
+    bytes: 359146
+    duration_s: 20.4
+    transcript: media/same-factor.de.vtt
+    language: de-AT
+    generator: { tool: manim-community 0.22.1, script: media/src/matura_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [fa-5-1, fa-5-4]
+    levels: [highschool]
+    use_when: Same clip in German. After the learner has guessed whether f(x) = 2 · 1.5^x adds or multiplies per step, or when they think exponential growth adds the same amount each step.
 sources:
   - id: bmbwf-gk-2021
     resource: https://www.matura.gv.at/
     title: "BMBWF: Mathematische Grundkompetenzen für die SRP in Mathematik (AHS), Stand Februar 2021, Inhaltsbereich FA 5"
 generated: { by: claude/opus, at: 2026-11-05T17:00:00Z }
 status: draft
-version: 0.1.1
+version: 0.2.0
 license: CC-BY-SA-4.0
 ---
 

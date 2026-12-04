@@ -35,11 +35,11 @@
     {
       "kind": "bundle",
       "id": "ahs-matura-mathe",
-      "version": "0.4.1",
+      "version": "0.5.0",
       "title": "Mathematics for the Austrian AHS Matura",
       "summary": "The 70 basic competences (Grundkompetenzen) tested in the standardised AHS Matura in mathematics, as 17 learning elements in a course order that respects prerequisites, weighted by how often each area was tested from 2014 to 2026.",
       "path": "bundles/ahs-matura-mathe",
-      "digest": "sha256-7QGi5ANXsSGBxPK6zHcARCnBTEEf18fOUCV9sDdj7ZQ="
+      "digest": "sha256-DOxwclxbBtL8T9MG9y9vbPeUMnwe1ERIWvFsDM4plZA="
     },
     {
       "kind": "bundle",
