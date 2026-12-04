@@ -21,6 +21,7 @@
 - `gravity` 0.3.1: the potential difference in `gps-gravity-shift` (curved-spacetime 0.3.1) is 4.756 · 10⁷ m²/s², not 4.757; found by the new check.
 
 ### Changed
+- CI checks against ptf-spec `da2b1a6` (terms, ptf-spec #26) instead of `f8cc8a6`.
 - CI checks against ptf-spec `f8cc8a6`: `ptf-wikidata verify` retries when Wikidata answers 429 or 503 and paces its requests (ptf-spec #25), so the check no longer fails on GitHub's rate-limited runners as it did on every run since 2026-11-06.
 - CI checks against ptf-spec `26f18dc` (media, SPEC.md §6.9) instead of `2a1d811`, so the video entries of `ahs-matura-mathe` are verified (hash, size, duration, captions).
 - Objectives with IDs (ptf-spec SPEC.md §6.1, §7; LEARNER-RECORD.md 0.3 completions per level with evidence): all 17 elements write their objectives as `{ id, text }`, every `check` and `transfer` question names the objectives it tests, and 48 new `check` questions close the gaps, so every objective has a check question at every level of its element; the 8 new computed answers have answer checks (`checks/<element>.js`). `gravity` 0.4.0, `llm-basics` 0.6.0, element minor versions bumped, catalog updated. `ptf-check` reports 0 errors and no content warnings (the one remaining warning is in the published, immutable `next-char-lab` 1.0.0).
