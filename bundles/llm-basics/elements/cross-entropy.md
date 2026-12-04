@@ -11,6 +11,9 @@ objectives:
     text: Explain the loss as the model's surprise at the real next token, and compute −ln p for an example.
   - id: average-loss
     text: Explain why training means making the average loss smaller.
+terms:
+  introduces: [loss, cross-entropy, validation loss, overfitting]
+  requires: [logit, softmax, probability]
 tags: [llm, loss, cross-entropy, training]
 about:
   - wikidata: Q1685498
@@ -27,12 +30,12 @@ simulators:
     role: explore
     note: Use when the learner did not get the loss from bigram-lab ("explain differently").
     use_when: the learner did not get the loss from numbers alone and needs another angle
-  - ref: ptf:sim/bigram-lab@^1.1.0
+  - ref: ptf:sim/bigram-lab@^1.2.0
     station: loss
     levels: [highschool, college, expert]
     role: explore
     use_when: the learner wants to see the loss computed on real text
-  - ref: ptf:sim/bigram-lab@^1.1.0
+  - ref: ptf:sim/bigram-lab@^1.2.0
     station: training-curve
     levels: [highschool, college, expert]
     role: practice
@@ -48,7 +51,7 @@ sources:
     title: "Andrej Karpathy: Let's build GPT: from scratch, in code, spelled out"
 generated: { by: claude/opus, at: 2026-10-26T12:30:00Z }
 status: draft
-version: 0.5.0
+version: 0.6.0
 license: CC-BY-SA-4.0
 ---
 
@@ -99,10 +102,13 @@ if the loss only falls on the training text, the model is just memorising.
 
 # Level: college
 
-<!-- ptf:text v2 -->
+<!-- ptf:text v3 -->
 
-Compute before reading on: the model gives the true next character
-probability 0.1. What is the loss at this position? (−ln 0.1 ≈ 2.30.)
+The loss measures how surprised the model is by the real next token: −ln of
+the probability the model gave that token, averaged over all positions;
+cross-entropy is its formal name. Compute before reading on: the model gives
+the true next character probability 0.1. What is the loss at this position?
+(−ln 0.1 ≈ 2.30.)
 
 With logits z_t at position t and target token y_t, the loss is
 L = −(1/N) Σ_t ln softmax(z_t)[y_t]: the model's surprise −ln p at the real
@@ -212,7 +218,7 @@ after fine-tuning.
   "options": [
     { "text": "The model is memorising the training text (overfitting)", "correct": true, "feedback": "Right. Stop earlier, add dropout or use more data." },
     { "text": "The model is improving; validation loss lags behind", "correct": false, "feedback": "No. Rising validation loss means it gets worse on unseen text." },
-    { "text": "The learning rate is too low", "correct": false, "feedback": "A low learning rate slows both curves; it does not make them diverge." }
+    { "text": "The text is too short for the model to learn anything", "correct": false, "feedback": "No. The training loss falls, so the model learns; what it learns does not carry over to new text." }
   ],
   "explanation": "Only held-out data tells you whether the model generalises."
 }

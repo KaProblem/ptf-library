@@ -1,0 +1,147 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/training-loop",
+  "version": "1.3.0",
+  "title": "Learning by nudging",
+  "description": "How a model learns: a bigram table of scores, one gradient step on one example, the training loop with too small, good and too large learning rates, and generating text from the trained table.",
+  "lang": [
+    "en"
+  ],
+  "concepts": [
+    "bigram",
+    "embedding-table",
+    "gradient-descent",
+    "learning-rate",
+    "training-loop",
+    "loss-curve",
+    "sampling",
+    "generation"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "lookup",
+      "title": "Look up a row",
+      "levels": [
+        "highschool",
+        "college",
+        "expert"
+      ]
+    },
+    {
+      "id": "nudge",
+      "title": "Nudge the numbers",
+      "levels": [
+        "highschool",
+        "college",
+        "expert"
+      ]
+    },
+    {
+      "id": "train",
+      "title": "The training loop",
+      "levels": [
+        "highschool",
+        "college",
+        "expert"
+      ]
+    },
+    {
+      "id": "generate",
+      "title": "Generate, one character at a time",
+      "levels": [
+        "highschool",
+        "college",
+        "expert"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Short questions",
+      "levels": [
+        "highschool",
+        "college",
+        "expert"
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "ui": "learning rate",
+      "means": "learning rate",
+      "stations": [
+        "nudge",
+        "train"
+      ],
+      "note": "How far one training step moves the scores (the UI says \"learning rate (step size)\"). Too small and learning crawls; too large and the scores overshoot, so the loss jumps around instead of settling."
+    },
+    {
+      "ui": "step size",
+      "means": "learning rate",
+      "stations": [
+        "nudge",
+        "train"
+      ],
+      "note": "The simulator's second name for the learning rate. It is the size of each step, not the number of steps."
+    },
+    {
+      "ui": "loss",
+      "means": "loss",
+      "stations": [
+        "nudge",
+        "train"
+      ],
+      "note": "How surprised the model is by the right answer, −ln(probability of the right answer); lower is better."
+    },
+    {
+      "ui": "softmax",
+      "means": "softmax",
+      "stations": [
+        "lookup",
+        "nudge"
+      ],
+      "note": "Turns a row of scores into probabilities that add up to 1."
+    },
+    {
+      "ui": "training step",
+      "means": "training step",
+      "stations": [
+        "nudge",
+        "train"
+      ],
+      "note": "Measure the loss, work out in which direction each score should move to lower it, move every score a small step that way."
+    },
+    {
+      "ui": "gradient",
+      "means": "gradient",
+      "stations": [
+        "nudge"
+      ],
+      "note": "For every score, the direction (and steepness) in which the loss grows; a training step moves against it. Shown from college level."
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "station_completed",
+    "level_changed",
+    "experienced"
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/opus"
+  ],
+  "derived_from": "ptf:sim/training-loop@1.2.0",
+  "changelog": "Terms before guesses: the setting is called learning rate everywhere (\"Learning rate (step size)\" on the slider, \"0.1 · tiny steps\" on the buttons), station 2 defines it with what too small and too large do before anyone predicts with it, and sim.json lists the terms the UI shows. An explicit init level now wins over a level saved in the state.",
+  "integrity": "sha256-ra9TD6Cb7vlSVaATn7EVeT10/fsazdRR8JZr5i+uiWc="
+}

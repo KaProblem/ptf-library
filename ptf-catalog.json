@@ -44,11 +44,11 @@
     {
       "kind": "bundle",
       "id": "genai-apps",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "title": "Building with generative AI",
       "summary": "How to use and build applications on large language models, from prompts and sampling settings to chat apps, semantic search, retrieval-augmented generation, function calling and agents, and how to ship them responsibly, securely and with evaluation.",
       "path": "bundles/genai-apps",
-      "digest": "sha256-T1rZHndc3hszhjQPjesK7LyX2IKpnv5FzkVEipJkRFQ="
+      "digest": "sha256-RpTCaJrCrFEv3Q1fFWZy9wyRN1CWsCx+C0Q2dzsFrtI="
     },
     {
       "kind": "bundle",
@@ -62,20 +62,20 @@
     {
       "kind": "bundle",
       "id": "llm-basics",
-      "version": "0.7.0",
+      "version": "0.8.0",
       "title": "How large language models work",
       "summary": "From \"guess the next character\" to the transformer, built up step by step with hands-on simulators.",
       "path": "bundles/llm-basics",
-      "digest": "sha256-6eIAW+g/95tAuNv9y0V18MDaSCtOJOpUNnI+ggPrskk="
+      "digest": "sha256-wp9+g/xy72U0LkGgsqNSBZUlfAURi0YIAjLCRuayDV8="
     },
     {
       "kind": "bundle",
       "id": "llm-in-practice",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "title": "Working with large language models",
       "summary": "Twenty learning elements on using and adapting large language models, from pipelines, tokenizers and fine-tuning to decoding, chat models, LoRA, evaluation, preference training and GRPO, with one learning path.",
       "path": "bundles/llm-in-practice",
-      "digest": "sha256-41o2H4XQq7pdYyxlewLLixm67IuktLQRVOAJG9Z568o="
+      "digest": "sha256-MUnBnrhG9UTYZq6IjlyzzILBmb2Vft8//KIawqMQdQ0="
     },
     {
       "kind": "bundle",
@@ -139,6 +139,15 @@
       "summary": "Measuring and tuning a counted bigram model in four small stations: the loss of a line from the training text against letter salad, the validation loss while the model reads more text, sampling temperature, and the V×V table behind the model.",
       "path": "sims/bigram-lab/1.1.0",
       "digest": "sha256-Xe+7rOPGFUyXLNSkNdNoUNwdhFTYxrkfaQJg7FUGxs4="
+    },
+    {
+      "kind": "sim",
+      "id": "ptf:sim/bigram-lab",
+      "version": "1.2.0",
+      "title": "Bigram lab",
+      "summary": "Measuring and tuning a counted bigram model in four small stations: the loss of a line from the training text against letter salad, the validation loss while the model reads more text, sampling temperature, and the V×V table behind the model.",
+      "path": "sims/bigram-lab/1.2.0",
+      "digest": "sha256-36BebpbUYHbUNG+1rXj/M7KmnRVRPWXnzTJnHzTi1kU="
     },
     {
       "kind": "sim",
@@ -322,6 +331,15 @@
     },
     {
       "kind": "sim",
+      "id": "ptf:sim/next-char-basics",
+      "version": "1.1.0",
+      "title": "Guess the next character",
+      "summary": "The first steps of a language model in six small stations: guess the next character yourself, turn text into numbers, count what follows a character, generate text by rolling weighted dice, see how one snippet holds many training examples, and retrain on your own text.",
+      "path": "sims/next-char-basics/1.1.0",
+      "digest": "sha256-VAgwPJv3qkf5NlDfOLTHABl6XzjsJNH4a8v0U6G3uro="
+    },
+    {
+      "kind": "sim",
       "id": "ptf:sim/next-char-lab",
       "version": "1.0.0",
       "title": "Next-character lab",
@@ -418,6 +436,15 @@
       "summary": "How a model learns: a bigram table of scores, one gradient step on one example, the training loop with too small, good and too large learning rates, and generating text from the trained table.",
       "path": "sims/training-loop/1.2.0",
       "digest": "sha256-lq9jQoazSSWxTeXKR9QdoIqMU8BZipFE0H0ia6Y50DE="
+    },
+    {
+      "kind": "sim",
+      "id": "ptf:sim/training-loop",
+      "version": "1.3.0",
+      "title": "Learning by nudging",
+      "summary": "How a model learns: a bigram table of scores, one gradient step on one example, the training loop with too small, good and too large learning rates, and generating text from the trained table.",
+      "path": "sims/training-loop/1.3.0",
+      "digest": "sha256-Jls6dVqcDSXLdh/HnbUb+NUWFB4N/w/E6b2LXCynNI4="
     },
     {
       "kind": "sim",

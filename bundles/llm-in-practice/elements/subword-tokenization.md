@@ -13,6 +13,9 @@ objectives:
     text: Follow a text through a real tokenizer (tokens, IDs, special tokens, decoding) and explain why the tokenizer must belong to the checkpoint.
   - id: token-counts
     text: Estimate how many tokens a text has and explain what that means for cost, context length and other languages.
+terms:
+  introduces: [subword, special token]
+  requires: [token, tokenizer, vocabulary]
 tags: [llm, tokenizer, subword, wordpiece, bpe, special-tokens]
 about:
   - wikidata: Q2438971
@@ -25,7 +28,7 @@ leads_to:
   - ptf:el/llm-in-practice/padding-and-masks
 duration_min: { highschool: 15, college: 20 }
 simulators:
-  - ref: ptf:sim/next-char-basics@^1.0.0
+  - ref: ptf:sim/next-char-basics@^1.1.0
     station: tokenizer
     levels: [highschool, college]
     role: explore
@@ -38,7 +41,7 @@ sources:
     license: Apache-2.0
 generated: { by: claude/opus, at: 2026-11-05T23:10:00Z }
 status: draft
-version: 0.1.0
+version: 0.2.0
 license: CC-BY-SA-4.0
 ---
 

@@ -13,6 +13,9 @@ objectives:
     text: Put the parts of one training step in order and explain what learning rate, schedule, epochs and batch size control.
   - id: evaluate
     text: Evaluate a fine-tuned classifier on held-out data and compute accuracy, precision, recall and F1 from its predictions.
+terms:
+  introduces: [fine-tuning, learning rate, training step, validation set]
+  requires: [loss, gradient, softmax]
 tags: [llm, fine-tuning, training-loop, evaluation, f1, trainer]
 about:
   - wikidata: Q3985153
@@ -30,7 +33,7 @@ leads_to:
   - ptf:el/llm-in-practice/learning-curves
 duration_min: { highschool: 20, college: 30 }
 simulators:
-  - ref: ptf:sim/training-loop@^1.2.0
+  - ref: ptf:sim/training-loop@^1.3.0
     levels: [highschool, college]
     role: explore
     use_when: the learner is unsure what a single training step changes and wants to watch the loss fall step by step
@@ -42,7 +45,7 @@ sources:
     license: Apache-2.0
 generated: { by: claude/opus, at: 2026-11-05T23:40:00Z }
 status: draft
-version: 0.1.0
+version: 0.2.0
 license: CC-BY-SA-4.0
 ---
 

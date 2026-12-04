@@ -6,7 +6,7 @@ on:
 # Every tool is pinned, so a run only changes when this file changes.
 # Bump PTF_SPEC_REF to a newer ptf-spec commit on purpose, and the versions below with it.
 env:
-  PTF_SPEC_REF: f8cc8a6650ed16d9152d61144d9595be9f7a2eac
+  PTF_SPEC_REF: 21b276e536e511bb47c0e10a1613fb2d98aa0590
   PLAYWRIGHT_VERSION: 1.63.0
   TORCH_VERSION: 2.5.1
 jobs:
