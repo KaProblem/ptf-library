@@ -48,13 +48,70 @@ simulators:
     levels: [highschool, college]
     role: practice
     use_when: the learner should watch a line fit itself to data and the loss curve flatten
+media:
+  - id: gradient-step
+    kind: video
+    title: "Gradient descent, step by step"
+    src: media/gradient-step.mp4
+    sha256: 4165e2436fa4967c6fc97340afb9948ceecabeb4993823169b4e2858c940f7b3
+    bytes: 448984
+    duration_s: 20.8
+    transcript: media/gradient-step.vtt
+    language: en-GB
+    generator: { tool: manim-community 0.22.1, script: media/src/ml_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [algorithm, update-step]
+    levels: [highschool, college]
+    use_when: After the learner has tried one update step on L(w) = (w − 3)², or to show how the steps shrink and the loss curve flattens.
+  - id: gradient-step-de
+    kind: video
+    title: "Gradientenabstieg, Schritt für Schritt"
+    src: media/gradient-step.de.mp4
+    sha256: 747f61ba9b3238032e59b17ba70c142ca013751d5b947b217fb8038d5743ca32
+    bytes: 482896
+    duration_s: 20.8
+    transcript: media/gradient-step.de.vtt
+    language: de
+    generator: { tool: manim-community 0.22.1, script: media/src/ml_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [algorithm, update-step]
+    levels: [highschool, college]
+    use_when: Same clip in German. After the learner has tried one update step on L(w) = (w − 3)², or to show how the steps shrink and the loss curve flattens.
+  - id: learning-rate-overshoot
+    kind: video
+    title: "When the step is too big"
+    src: media/learning-rate-overshoot.mp4
+    sha256: f9e0e850d8f5b40341e3d01025bee137518b4c42982ff5b85caaf6633ef6195a
+    bytes: 558108
+    duration_s: 20.5
+    transcript: media/learning-rate-overshoot.vtt
+    language: en-GB
+    generator: { tool: manim-community 0.22.1, script: media/src/ml_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [learning-rate]
+    levels: [highschool, college]
+    use_when: After the learner has predicted what a learning rate of 1 or more does, or when they think a bigger learning rate always trains faster.
+  - id: learning-rate-overshoot-de
+    kind: video
+    title: "Wenn der Schritt zu groß ist"
+    src: media/learning-rate-overshoot.de.mp4
+    sha256: d38d1b4820d7946810272af252f8af582a71407f22ca4f3dc0346be964ba2047
+    bytes: 590023
+    duration_s: 20.5
+    transcript: media/learning-rate-overshoot.de.vtt
+    language: de
+    generator: { tool: manim-community 0.22.1, script: media/src/ml_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [learning-rate]
+    levels: [highschool, college]
+    use_when: Same clip in German. After the learner has predicted what a learning rate of 1 or more does, or when they think a bigger learning rate always trains faster.
 sources:
   - id: google-mlcc
     resource: https://developers.google.com/machine-learning/crash-course
     title: "Google for Developers: Machine Learning Crash Course (text CC BY 4.0, code Apache 2.0), module Linear regression: gradient descent, hyperparameters"
 generated: { by: claude/opus, at: 2026-11-06T02:00:00Z }
 status: draft
-version: 0.1.0
+version: 0.2.0
 license: CC-BY-SA-4.0
 ---
 

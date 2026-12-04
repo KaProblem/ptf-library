@@ -28,6 +28,35 @@ simulators:
     levels: [highschool, college]
     role: explore
     use_when: the learner wants to see generated text change from repetitive to chaotic as temperature rises
+media:
+  - id: temperature
+    kind: video
+    title: "Temperature: sharp or flat"
+    src: media/temperature.mp4
+    sha256: 117814bf1231ffac5aabd9eb5d6febc734d38f7604bd01286508be18691435a3
+    bytes: 447947
+    duration_s: 23.1
+    transcript: media/temperature.vtt
+    language: en-GB
+    generator: { tool: manim-community 0.22.1, script: media/src/genai_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [temperature]
+    levels: [highschool, college]
+    use_when: After the learner has guessed what a low and a high temperature do to the scores 2, 1, 0.
+  - id: temperature-de
+    kind: video
+    title: "Temperatur: spitz oder flach"
+    src: media/temperature.de.mp4
+    sha256: f43a6e22e3128493246d46cb61b3d99134258f65023e0bf2ed1432286b6bd7ec
+    bytes: 464374
+    duration_s: 23.1
+    transcript: media/temperature.de.vtt
+    language: de
+    generator: { tool: manim-community 0.22.1, script: media/src/genai_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [temperature]
+    levels: [highschool, college]
+    use_when: Same clip in German. After the learner has guessed what a low and a high temperature do to the scores 2, 1, 0.
 sources:
   - id: ms-genai-06
     resource: https://github.com/microsoft/generative-ai-for-beginners/tree/main/06-text-generation-apps
@@ -37,7 +66,7 @@ sources:
     title: "Microsoft, Generative AI for Beginners, lesson 5: Creating advanced prompts (MIT License)"
 generated: { by: claude/opus, at: 2026-11-05T23:20:00Z }
 status: draft
-version: 0.1.0
+version: 0.2.0
 license: CC-BY-SA-4.0
 ---
 

@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.467
+Vier Beispiele: die Labels 12, 20, 15, 30 und die Vorhersagen des Modells 10, 22, 15, 24.
+
+2
+00:00:04.467 --> 00:00:08.067
+Die Fehler sind 2, −2, 0 und 6. Als Abstände ergeben sie L1 = 10.
+
+3
+00:00:08.067 --> 00:00:12.067
+Quadriert wird jeder Fehler zu einem Quadrat: 4, 4, 0 und 36. L2 = 44.
+
+4
+00:00:12.067 --> 00:00:17.567
+Der eine große Fehler macht 60 % von L1 aus, aber 82 % von L2: Quadrieren lässt große Fehler dominieren.

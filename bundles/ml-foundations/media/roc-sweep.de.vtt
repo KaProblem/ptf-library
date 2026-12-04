@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.133
+Acht E-Mails mit ihrem Spam-Wert. Gefüllt = Spam, leer = normal.
+
+2
+00:00:03.133 --> 00:00:05.733
+Alles mit einem Wert ab der Schwelle t gilt als Spam. Jedes t ergibt einen Punkt.
+
+3
+00:00:05.733 --> 00:00:15.767
+Sinkt t, fängt der Filter mehr Spam (nach oben) und mehr normale Mails (nach rechts): t = 0,8, 0,5, 0,3.
+
+4
+00:00:15.767 --> 00:00:17.567
+Die Fläche unter der Kurve ist die AUC: 13 von 16 Spam-Normal-Paaren sind richtig gereiht, 13/16 ≈ 0,81.
+
+5
+00:00:17.567 --> 00:00:24.100
+Die gestrichelte Diagonale ist Raten (AUC 0,5); eine perfekte Reihung erreicht die Ecke links oben (AUC 1).

@@ -24,13 +24,42 @@ requires:
 leads_to:
   - ptf:el/ml-foundations/classification-metrics
 duration_min: { highschool: 30, college: 30 }
+media:
+  - id: sigmoid-squash
+    kind: video
+    title: "From score to probability"
+    src: media/sigmoid-squash.mp4
+    sha256: 40c3ab85fc769013adac09ad5ce8cf54390df45627b7c65dbc6d839ad3955d7b
+    bytes: 452932
+    duration_s: 18.9
+    transcript: media/sigmoid-squash.vtt
+    language: en-GB
+    generator: { tool: manim-community 0.22.1, script: media/src/ml_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [sigmoid]
+    levels: [highschool, college]
+    use_when: After the learner has guessed what the sigmoid gives for z = 0, 2 and −2, or when they wonder why the output never reaches 0 or 1.
+  - id: sigmoid-squash-de
+    kind: video
+    title: "Vom Wert zur Wahrscheinlichkeit"
+    src: media/sigmoid-squash.de.mp4
+    sha256: 4903a3f37b34b92de47bbf9a7d6774233e2d1ed0c9165eb9f17338278ba3d862
+    bytes: 482540
+    duration_s: 18.9
+    transcript: media/sigmoid-squash.de.vtt
+    language: de
+    generator: { tool: manim-community 0.22.1, script: media/src/ml_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [sigmoid]
+    levels: [highschool, college]
+    use_when: Same clip in German. After the learner has guessed what the sigmoid gives for z = 0, 2 and −2, or when they wonder why the output never reaches 0 or 1.
 sources:
   - id: google-mlcc
     resource: https://developers.google.com/machine-learning/crash-course
     title: "Google for Developers: Machine Learning Crash Course (text CC BY 4.0, code Apache 2.0), module Logistic regression"
 generated: { by: claude/opus, at: 2026-11-06T02:00:00Z }
 status: draft
-version: 0.1.0
+version: 0.2.0
 license: CC-BY-SA-4.0
 ---
 

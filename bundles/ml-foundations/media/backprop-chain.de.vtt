@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.200
+Ein winziges Netz: x → h = ReLU(w₁x) → y′ = w₂h, Verlust (y′ − y)², Ziel y = 0.
+
+2
+00:00:04.200 --> 00:00:09.433
+Vorwärts: x = 2, h = ReLU(1,5 · 2) = 3, y′ = −2 · 3 = −6, Verlust 36.
+
+3
+00:00:09.433 --> 00:00:12.233
+Rückwärts: der Verlust zieht an y′ mit 2 · (−6 − 0) = −12.
+
+4
+00:00:12.233 --> 00:00:15.533
+Jeder Schritt zurück multipliziert mit einem lokalen Faktor: w₂ bekommt −12 · 3 = −36, h bekommt −12 · (−2) = 24.
+
+5
+00:00:15.533 --> 00:00:18.700
+ReLU lässt das Signal durch, also bekommt w₁ 24 · 1 · 2 = 48.
+
+6
+00:00:18.700 --> 00:00:27.100
+Ein Gradientenschritt mit α = 0,01: w₁ = 1,02, w₂ = −1,64. Der Verlust fällt von 36 auf 11,2.

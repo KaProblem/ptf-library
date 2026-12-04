@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.700
+Gleicher Verlust L(w) = (w − 3)², gleicher Start w = 0, drei größere Lernraten.
+
+2
+00:00:02.700 --> 00:00:05.667
+α = 0,5: ein Schritt landet genau im Minimum.
+
+3
+00:00:05.667 --> 00:00:10.033
+α = 1: 0 → 6 → 0 → 6. Es springt über das Tal und pendelt ewig.
+
+4
+00:00:10.033 --> 00:00:14.000
+α = 1,1: 0 → 6,6 → −1,32 → 8,18. Jeder Sprung landet höher: das Training explodiert.
+
+5
+00:00:14.000 --> 00:00:20.500
+Hier wird der Abstand zu 3 pro Schritt mit |1 − 2α| multipliziert: unter 1 schrumpft er, über 1 wächst er.

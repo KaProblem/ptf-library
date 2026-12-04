@@ -26,13 +26,42 @@ requires:
 leads_to:
   - ptf:el/ml-foundations/multiclass-classification
 duration_min: { highschool: 35, college: 40 }
+media:
+  - id: backprop-chain
+    kind: video
+    title: "Backpropagation: the error flows back"
+    src: media/backprop-chain.mp4
+    sha256: 534f6c05931e0b1a048add160dd5baddf37e6b48e665c65da8d53eb9124ac7db
+    bytes: 564554
+    duration_s: 27.1
+    transcript: media/backprop-chain.vtt
+    language: en-GB
+    generator: { tool: manim-community 0.22.1, script: media/src/ml_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [chain-rule]
+    levels: [highschool, college]
+    use_when: After the learner has tried the forward pass of the two-weight chain, before or after they compute the gradients themselves.
+  - id: backprop-chain-de
+    kind: video
+    title: "Backpropagation: der Fehler läuft zurück"
+    src: media/backprop-chain.de.mp4
+    sha256: de0e858e34d71fc2857f36559504d1fe60703015e11a5d994191c2ab29811bbd
+    bytes: 553177
+    duration_s: 27.1
+    transcript: media/backprop-chain.de.vtt
+    language: de
+    generator: { tool: manim-community 0.22.1, script: media/src/ml_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [chain-rule]
+    levels: [highschool, college]
+    use_when: Same clip in German. After the learner has tried the forward pass of the two-weight chain, before or after they compute the gradients themselves.
 sources:
   - id: google-mlcc
     resource: https://developers.google.com/machine-learning/crash-course
     title: "Google for Developers: Machine Learning Crash Course (text CC BY 4.0, code Apache 2.0), module Neural networks: training using backpropagation"
 generated: { by: claude/opus, at: 2026-11-06T02:00:00Z }
 status: draft
-version: 0.1.0
+version: 0.2.0
 license: CC-BY-SA-4.0
 ---
 

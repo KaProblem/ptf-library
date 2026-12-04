@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.733
+The last token asks a question with its query q. Every token so far offers a key k.
+
+2
+00:00:04.733 --> 00:00:08.333
+Score = q · k, divided by √d (here d = 2): a high score means a good match.
+
+3
+00:00:08.333 --> 00:00:12.133
+Softmax turns the scores into weights that add up to 1: dog gets 79 %.
+
+4
+00:00:12.133 --> 00:00:16.000
+The token's new vector is the weighted sum of all values v: mostly dog, a little of the rest.
+
+5
+00:00:16.000 --> 00:00:24.500
+All tokens do this at once, and the queries, keys and values are learned in training.

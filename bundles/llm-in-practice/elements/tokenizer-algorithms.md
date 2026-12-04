@@ -22,6 +22,35 @@ requires:
 leads_to:
   - ptf:el/llm-in-practice/padding-and-masks
 duration_min: { highschool: 20, college: 30 }
+media:
+  - id: bpe-merges
+    kind: video
+    title: "BPE: merge the most frequent pair"
+    src: media/bpe-merges.mp4
+    sha256: 2e0142b200f374842854cb2f14b6b08dff1a7ea6b6d2043c83bf94612562f28e
+    bytes: 923360
+    duration_s: 29.1
+    transcript: media/bpe-merges.vtt
+    language: en-GB
+    generator: { tool: manim-community 0.22.1, script: media/src/llm_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [bpe-train, bpe-apply]
+    levels: [highschool, college]
+    use_when: After the learner has tried the first merge on the snow/now/no/know/snowy corpus, or to check their merge list.
+  - id: bpe-merges-de
+    kind: video
+    title: "BPE: das häufigste Paar verschmelzen"
+    src: media/bpe-merges.de.mp4
+    sha256: 1f30ca87f430da5710d2dc25a356dd96abce33f49b07d3856d8aebac02439af4
+    bytes: 945099
+    duration_s: 29.1
+    transcript: media/bpe-merges.de.vtt
+    language: de
+    generator: { tool: manim-community 0.22.1, script: media/src/llm_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [bpe-train, bpe-apply]
+    levels: [highschool, college]
+    use_when: Same clip in German. After the learner has tried the first merge on the snow/now/no/know/snowy corpus, or to check their merge list.
 sources:
   - id: hf-llm-course-6
     resource: https://huggingface.co/learn/llm-course/chapter6/5
@@ -30,7 +59,7 @@ sources:
     license: Apache-2.0
 generated: { by: claude/opus, at: 2026-11-05T23:20:00Z }
 status: draft
-version: 0.1.0
+version: 0.2.0
 license: CC-BY-SA-4.0
 ---
 

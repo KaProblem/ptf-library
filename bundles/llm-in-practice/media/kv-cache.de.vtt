@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.600
+Beim Generieren liest das Modell den Prompt einmal (Prefill) und hängt dann pro Schritt ein Token an (Decode).
+
+2
+00:00:01.600 --> 00:00:05.233
+Prefill: Keys und Values für alle 4 Prompt-Tokens. Beide Varianten berechnen 4.
+
+3
+00:00:05.233 --> 00:00:08.300
+Decode: ohne Cache berechnet jeder Schritt alle früheren Keys und Values neu: 5, dann 6, dann 7.
+
+4
+00:00:08.300 --> 00:00:16.267
+Mit Cache bleiben die alten gespeichert, weil ein kausales Modell sie nie ändert: 1 neues pro Schritt.
+
+5
+00:00:16.267 --> 00:00:25.900
+Der Preis ist Speicher: bei einem Modell mit 7 Milliarden Parametern 0,5 MiB pro Token, 2 GiB für 4.096 Tokens.

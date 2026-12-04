@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.700
+Same loss L(w) = (w − 3)², same start w = 0, three bigger learning rates.
+
+2
+00:00:02.700 --> 00:00:05.667
+α = 0.5: one step lands exactly on the minimum.
+
+3
+00:00:05.667 --> 00:00:10.033
+α = 1: 0 → 6 → 0 → 6. It jumps over the valley and bounces forever.
+
+4
+00:00:10.033 --> 00:00:14.000
+α = 1.1: 0 → 6.6 → −1.32 → 8.18. Every jump lands higher: training blows up.
+
+5
+00:00:14.000 --> 00:00:20.500
+Here the distance to 3 is multiplied by |1 − 2α| per step: below 1 it shrinks, above 1 it grows.

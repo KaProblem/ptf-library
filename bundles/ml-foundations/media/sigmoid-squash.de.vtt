@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.700
+Ein Spamfilter berechnet den Wert z = −2 + 0,8x; x zählt verdächtige Wörter.
+
+2
+00:00:01.700 --> 00:00:04.167
+Die Sigmoidfunktion biegt jeden Wert zu einer Wahrscheinlichkeit zwischen 0 und 1.
+
+3
+00:00:04.167 --> 00:00:06.500
+Keine verdächtigen Wörter: z = −2, also p ≈ 0,12.
+
+4
+00:00:06.500 --> 00:00:12.367
+Jedes weitere Wort hebt z um 0,8. Bei fünf Wörtern ist z = 2 und p ≈ 0,88.
+
+5
+00:00:12.367 --> 00:00:18.867
+Weit draußen kommt p nahe an 0 oder 1, erreicht es aber nie: eine Wahrscheinlichkeit, keine Gewissheit.

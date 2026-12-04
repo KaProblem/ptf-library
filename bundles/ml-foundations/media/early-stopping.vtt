@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.800
+We train for six epochs and after each one measure the loss on training and on validation data.
+
+2
+00:00:01.800 --> 00:00:05.667
+At first both fall: the model learns patterns that hold for new data too.
+
+3
+00:00:05.667 --> 00:00:09.867
+After epoch 4 the training loss keeps falling, but validation rises: 0.41, 0.43, 0.48. Overfitting.
+
+4
+00:00:09.867 --> 00:00:16.267
+Early stopping keeps the model from epoch 4, where validation loss was lowest (0.41).

@@ -26,13 +26,42 @@ requires:
 leads_to:
   - ptf:el/ml-foundations/gradient-descent
 duration_min: { highschool: 30, college: 30 }
+media:
+  - id: loss-squares
+    kind: video
+    title: "Why squared errors punish outliers"
+    src: media/loss-squares.mp4
+    sha256: 0eeda122fa9c36d267a67782997ecfcf4b22f82e96af42668123b7b06ec6f3ff
+    bytes: 277620
+    duration_s: 17.6
+    transcript: media/loss-squares.vtt
+    language: en-GB
+    generator: { tool: manim-community 0.22.1, script: media/src/ml_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [compute-loss, choose-loss]
+    levels: [highschool, college]
+    use_when: After the learner has computed L1 and L2 for the four examples, or when choosing between MAE and MSE.
+  - id: loss-squares-de
+    kind: video
+    title: "Warum Quadrieren Ausreißer bestraft"
+    src: media/loss-squares.de.mp4
+    sha256: 6d03c7df524814e01804e1082e85afbc37a0130f640240592f64aa46f98d536a
+    bytes: 291394
+    duration_s: 17.6
+    transcript: media/loss-squares.de.vtt
+    language: de
+    generator: { tool: manim-community 0.22.1, script: media/src/ml_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [compute-loss, choose-loss]
+    levels: [highschool, college]
+    use_when: Same clip in German. After the learner has computed L1 and L2 for the four examples, or when choosing between MAE and MSE.
 sources:
   - id: google-mlcc
     resource: https://developers.google.com/machine-learning/crash-course
     title: "Google for Developers: Machine Learning Crash Course (text CC BY 4.0, code Apache 2.0), module Linear regression"
 generated: { by: claude/opus, at: 2026-11-06T02:00:00Z }
 status: draft
-version: 0.1.0
+version: 0.2.0
 license: CC-BY-SA-4.0
 ---
 

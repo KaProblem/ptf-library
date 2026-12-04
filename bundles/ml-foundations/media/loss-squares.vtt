@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.467
+Four examples: the labels 12, 20, 15, 30 and the model's predictions 10, 22, 15, 24.
+
+2
+00:00:04.467 --> 00:00:08.067
+The errors are 2, −2, 0 and 6. As distances they add up to L1 = 10.
+
+3
+00:00:08.067 --> 00:00:12.067
+Squared, each error becomes a square: 4, 4, 0 and 36. L2 = 44.
+
+4
+00:00:12.067 --> 00:00:17.567
+The one big error makes up 60 % of L1 but 82 % of L2: squaring lets large errors dominate.

@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.733
+Das letzte Token stellt mit seiner Query q eine Frage. Jedes bisherige Token bietet einen Key k an.
+
+2
+00:00:04.733 --> 00:00:08.333
+Punktzahl = q · k, geteilt durch √d (hier d = 2): hoch heißt, es passt gut.
+
+3
+00:00:08.333 --> 00:00:12.133
+Softmax macht aus den Punktzahlen Gewichte, die zusammen 1 ergeben: Hund bekommt 79 %.
+
+4
+00:00:12.133 --> 00:00:16.000
+Der neue Vektor des Tokens ist die gewichtete Summe aller Values v: vor allem Hund, ein wenig vom Rest.
+
+5
+00:00:16.000 --> 00:00:24.500
+Alle Tokens machen das gleichzeitig, und Queries, Keys und Values werden im Training gelernt.

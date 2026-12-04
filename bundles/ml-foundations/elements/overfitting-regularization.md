@@ -28,13 +28,42 @@ figures:
   - id: overfitting-curves
     objectives: [generalization, loss-curves]
     use_when: after the learner has predicted what happens to validation loss when a model trains too long
+media:
+  - id: early-stopping
+    kind: video
+    title: "When to stop training"
+    src: media/early-stopping.mp4
+    sha256: 12068956f341271c4210874c03d0578556b0d3c22a7aba7ed42df5cc36dffef8
+    bytes: 291533
+    duration_s: 16.3
+    transcript: media/early-stopping.vtt
+    language: en-GB
+    generator: { tool: manim-community 0.22.1, script: media/src/ml_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [generalization, loss-curves]
+    levels: [highschool, college]
+    use_when: After the learner has predicted where the best epoch is in the validation losses, or when they read their first pair of loss curves.
+  - id: early-stopping-de
+    kind: video
+    title: "Wann man das Training stoppt"
+    src: media/early-stopping.de.mp4
+    sha256: 01788ca434c33e9badf7dbad2e97d240c5a65f4e0b2782ec57a2abf834980ab6
+    bytes: 342882
+    duration_s: 16.3
+    transcript: media/early-stopping.de.vtt
+    language: de
+    generator: { tool: manim-community 0.22.1, script: media/src/ml_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [generalization, loss-curves]
+    levels: [highschool, college]
+    use_when: Same clip in German. After the learner has predicted where the best epoch is in the validation losses, or when they read their first pair of loss curves.
 sources:
   - id: google-mlcc
     resource: https://developers.google.com/machine-learning/crash-course
     title: "Google for Developers: Machine Learning Crash Course (text CC BY 4.0, code Apache 2.0), module Datasets, generalization, and overfitting: overfitting, L2 regularization, interpreting loss curves"
 generated: { by: claude/opus, at: 2026-11-06T02:00:00Z }
 status: draft
-version: 0.1.0
+version: 0.2.0
 license: CC-BY-SA-4.0
 ---
 
