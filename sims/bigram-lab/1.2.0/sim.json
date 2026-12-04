@@ -1,0 +1,118 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/bigram-lab",
+  "version": "1.2.0",
+  "title": "Bigram lab",
+  "description": "Measuring and tuning a counted bigram model in four small stations: the loss of a line from the training text against letter salad, the validation loss while the model reads more text, sampling temperature, and the V×V table behind the model.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "cross-entropy",
+    "validation-loss",
+    "temperature",
+    "sampling",
+    "bigram",
+    "embedding-table"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "loss",
+      "title": "The loss",
+      "levels": [
+        "highschool",
+        "college",
+        "expert"
+      ]
+    },
+    {
+      "id": "training-curve",
+      "title": "Read more text, be less surprised",
+      "levels": [
+        "highschool",
+        "college",
+        "expert"
+      ]
+    },
+    {
+      "id": "temperature",
+      "title": "Bold or careful sampling",
+      "levels": [
+        "highschool",
+        "college",
+        "expert"
+      ]
+    },
+    {
+      "id": "bigram-table",
+      "title": "The model is a V×V table",
+      "levels": [
+        "highschool",
+        "college",
+        "expert"
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "ui": "loss",
+      "means": "loss",
+      "stations": [
+        "loss",
+        "training-curve"
+      ],
+      "note": "How surprised the model was by the real next character: −ln(p), averaged over the text. Lower is better; blind guessing gives ln V."
+    },
+    {
+      "ui": "validation loss",
+      "means": "validation loss",
+      "stations": [
+        "training-curve"
+      ],
+      "note": "The loss on the last 10 % of the text, which the model never reads; it shows whether the model learned something general."
+    },
+    {
+      "ui": "temperature",
+      "means": "temperature",
+      "stations": [
+        "temperature"
+      ],
+      "note": "Divides the scores before softmax: below 1 the text gets predictable, above 1 surprising."
+    },
+    {
+      "ui": "logits",
+      "means": "logit",
+      "stations": [
+        "temperature",
+        "bigram-table"
+      ],
+      "note": "The raw scores of a row that softmax turns into probabilities; learned, not counted (shown from college level)."
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "station_completed",
+    "level_changed",
+    "experienced"
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/opus"
+  ],
+  "derived_from": "ptf:sim/bigram-lab@1.1.0",
+  "changelog": "Terms before guesses: sim.json lists the terms the UI shows (loss, validation loss, temperature, logits), so the tutor introduces them before a station. An explicit init level now wins over a level saved in the state.",
+  "integrity": "sha256-VkjFhgp4eELb9KMJ+KexTX4j9vkEKUKjeAlCERS/tVE="
+}

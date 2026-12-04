@@ -7,7 +7,7 @@ title: Working with large language models
 description: Twenty learning elements on using and adapting large language models, from pipelines, tokenizers and fine-tuning to decoding, chat models, LoRA, evaluation, preference training and GRPO, with one learning path.
 lang: en
 license: CC-BY-SA-4.0
-version: 0.2.0
+version: 0.3.0
 tags: [machine-learning, large-language-models, nlp, transformers, fine-tuning]
 generated: { by: claude/opus, at: 2026-11-06T03:00:00Z }
 ---

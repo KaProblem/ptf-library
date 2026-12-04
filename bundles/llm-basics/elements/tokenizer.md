@@ -11,6 +11,8 @@ objectives:
     text: Explain why a language model works with numbers instead of letters or words.
   - id: encode-decode
     text: Turn a short text into tokens and numbers and back, and say what the vocabulary is.
+terms:
+  introduces: [token, tokenizer, vocabulary]
 tags: [llm, tokenizer, vocabulary]
 about:
   - wikidata: Q2438971
@@ -22,13 +24,13 @@ leads_to:
   - ptf:el/llm-basics/softmax
 duration_min: { child: 5, highschool: 10, college: 15 }
 simulators:
-  - ref: ptf:sim/next-char-basics@^1.0.0
+  - ref: ptf:sim/next-char-basics@^1.1.0
     station: guess
     levels: [highschool, college]
     role: explore
     note: Let the learner be the model first, before any terminology.
     use_when: the learner should feel what predicting the next character is like before any terms
-  - ref: ptf:sim/next-char-basics@^1.0.0
+  - ref: ptf:sim/next-char-basics@^1.1.0
     station: tokenizer
     levels: [highschool, college]
     role: explore
@@ -44,7 +46,7 @@ sources:
     title: "Andrej Karpathy: Let's build GPT: from scratch, in code, spelled out"
 generated: { by: claude/opus, at: 2026-10-26T12:30:00Z }
 status: draft
-version: 0.5.0
+version: 0.6.0
 license: CC-BY-SA-4.0
 ---
 

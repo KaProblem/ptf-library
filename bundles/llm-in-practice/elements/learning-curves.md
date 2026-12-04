@@ -13,6 +13,9 @@ objectives:
     text: Choose a fitting remedy for each pattern, including early stopping with patience.
   - id: loss-vs-accuracy
     text: Explain why accuracy curves move in steps and why validation loss and accuracy can disagree.
+terms:
+  introduces: [learning curve, overfitting, underfitting, early stopping]
+  requires: [loss, validation loss]
 tags: [llm, training, overfitting, underfitting, early-stopping, learning-curves]
 about:
   - wikidata: Q331309
@@ -25,7 +28,7 @@ leads_to:
   - ptf:el/llm-in-practice/supervised-fine-tuning
 duration_min: { highschool: 15, college: 20 }
 simulators:
-  - ref: ptf:sim/bigram-lab@^1.1.0
+  - ref: ptf:sim/bigram-lab@^1.2.0
     station: training-curve
     levels: [highschool, college]
     role: explore
@@ -38,7 +41,7 @@ sources:
     license: Apache-2.0
 generated: { by: claude/opus, at: 2026-11-05T23:50:00Z }
 status: draft
-version: 0.1.0
+version: 0.2.0
 license: CC-BY-SA-4.0
 ---
 

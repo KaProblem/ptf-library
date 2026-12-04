@@ -13,6 +13,9 @@ objectives:
     text: Apply temperature, top-k and top-p to a next-token distribution and say which tokens remain and with which probabilities.
   - id: choose-settings
     text: Explain beam search, repetition penalties and stopping rules, and choose decoding settings for a given use.
+terms:
+  introduces: [greedy decoding, sampling, temperature, top-k, top-p, beam search]
+  requires: [token, probability, logit]
 tags: [llm, decoding, sampling, temperature, top-k, top-p, beam-search]
 about:
   - wikidata: Q122237668
@@ -26,12 +29,12 @@ leads_to:
   - ptf:el/llm-in-practice/inference-performance
 duration_min: { highschool: 20, college: 25 }
 simulators:
-  - ref: ptf:sim/bigram-lab@^1.1.0
+  - ref: ptf:sim/bigram-lab@^1.2.0
     station: temperature
     levels: [highschool, college]
     role: explore
     use_when: the learner should see generated text change from repetitive to wild as the temperature rises
-  - ref: ptf:sim/next-char-basics@^1.0.0
+  - ref: ptf:sim/next-char-basics@^1.1.0
     station: generate
     levels: [highschool, college]
     role: explore
@@ -77,7 +80,7 @@ sources:
     license: Apache-2.0
 generated: { by: claude/opus, at: 2026-11-06T00:10:00Z }
 status: draft
-version: 0.2.0
+version: 0.3.0
 license: CC-BY-SA-4.0
 ---
 

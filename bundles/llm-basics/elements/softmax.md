@@ -11,6 +11,9 @@ objectives:
     text: Turn a list of scores into probabilities and explain why they are all positive and add up to 1.
   - id: predict-change
     text: Predict how raising one score or changing the temperature changes the distribution.
+terms:
+  introduces: [logit, softmax, temperature, sampling]
+  requires: [token, vocabulary, probability]
 tags: [llm, probability, softmax, sampling, temperature]
 about:
   - wikidata: Q7554146
@@ -21,18 +24,18 @@ leads_to:
   - ptf:el/llm-basics/cross-entropy
 duration_min: { highschool: 10, college: 20, expert: 15 }
 simulators:
-  - ref: ptf:sim/next-char-basics@^1.0.0
+  - ref: ptf:sim/next-char-basics@^1.1.0
     station: counted-probabilities
     levels: [highschool]
     role: explore
-    note: Shows probabilities from counting; good bridge before introducing scores and softmax.
+    note: Shows probabilities from counting; good bridge before introducing scores and softmax. Say afterwards that a real model does not count; it learns its scores (logits).
     use_when: the learner needs a concrete feel for probabilities before scores and exponentials
-  - ref: ptf:sim/next-char-basics@^1.0.0
+  - ref: ptf:sim/next-char-basics@^1.1.0
     station: generate
     levels: [highschool]
     role: explore
     use_when: the learner should see that rolling weighted dice character by character already gives word-like text
-  - ref: ptf:sim/bigram-lab@^1.1.0
+  - ref: ptf:sim/bigram-lab@^1.2.0
     station: temperature
     levels: [highschool, college, expert]
     role: explore
@@ -77,7 +80,7 @@ sources:
     title: "Andrej Karpathy: Let's build GPT: from scratch, in code, spelled out"
 generated: { by: claude/opus, at: 2026-10-26T12:30:00Z }
 status: draft
-version: 0.6.0
+version: 0.7.0
 license: CC-BY-SA-4.0
 ---
 
@@ -105,14 +108,20 @@ share above zero, and all shares together exactly 100 %.
 
 # Level: highschool
 
-<!-- ptf:text v2 -->
+<!-- ptf:text v3 -->
 
 Imagine the model has just read "th" and must say how likely each of the 65
 characters is next. Internally it first gives every character a score, for
-example "e": 3.1, "a": 1.4, "x": −2.0. Scores can be any number, even
-negative, so they are not yet probabilities.
+example "e": 3.1, "a": 1.4, "x": −2.0. These scores are called **logits**.
+They are not counts of how often a letter appeared: they are numbers the
+model learned during training, and they can be any number, even negative.
+So they are not yet probabilities.
 
-Softmax fixes that in two steps. First, take e to the power of each score:
+**Softmax** is the step that turns logits into probabilities. Before you see
+how: if the logit of "a" grows, what should happen to the shares of all the
+other letters?
+
+Softmax works in two steps. First, take e to the power of each score:
 this makes every value positive, and big scores become much bigger. Then
 divide each value by the sum of all values, so together they add up to 1.
 Now "e" might get 72 %, "a" 13 %, "x" 0.4 %. Nothing is exactly zero, and
@@ -120,25 +129,33 @@ the order stays the same: raise the score of "a" and its share grows, while
 all the others shrink a little.
 
 To write text, the model then rolls a weighted die with these
-probabilities. Usually "e" comes up, but sometimes "a". That is why the same
-model can give different answers to the same question.
+probabilities; this is called **sampling**. Usually "e" comes up, but
+sometimes "a". That is why the same model can give different answers to the
+same question.
 
 One setting changes how loaded the die is: the **temperature**. Before the
-softmax, all scores are divided by it. A low temperature (say 0.5) makes the
+softmax, all logits are divided by it. A low temperature (say 0.5) makes the
 differences bigger, so "e" wins almost every time and the text gets
 predictable. A high temperature (say 1.5) makes the differences smaller, the
 die gets fairer and the text more surprising, with more odd letters.
 
 # Level: college
 
-<!-- ptf:text v2 -->
+<!-- ptf:text v3 -->
 
-Take logits z = (2, 1, 0) and guess the probabilities before computing:
-softmax gives about (0.67, 0.24, 0.09). Then guess what happens at
-temperature T = 0.5.
+For every token of the vocabulary the model outputs one raw score, a logit:
+an unconstrained real number that the model learned (not a count, and not
+yet a probability). Softmax turns the vector of logits z ∈ ℝ^V into
+probabilities, softmax(z)_i = exp(z_i) / Σ_j exp(z_j), and the temperature T
+divides the logits first: softmax(z / T). Drawing the next token from these
+probabilities is sampling.
 
-Given logits z ∈ ℝ^V, softmax(z)_i = exp(z_i) / Σ_j exp(z_j). The
-exponential makes every entry positive and the normalisation makes them sum
+With those words in place, predict before computing: roughly what
+probabilities do the logits z = (2, 1, 0) give, and does T = 0.5 make the
+distribution sharper or flatter? (About (0.67, 0.24, 0.09); at T = 0.5 the
+logits become (4, 2, 0), which is sharper.)
+
+The exponential makes every entry positive and the normalisation makes them sum
 to 1; since exp is monotonic, the order of the logits is kept, and only
 differences between logits matter (adding a constant to all of them changes
 nothing, which is why implementations subtract max z). Raising one logit
@@ -153,10 +170,14 @@ limit T → 0 and tends to get stuck in repetitive loops.
 
 # Level: expert
 
-<!-- ptf:text v2 -->
+<!-- ptf:text v3 -->
 
-Before reading: what is the entropy of softmax(z / T) in the limits T → 0
-and T → ∞, and why does attention divide its scores by √d?
+The model's logits z ∈ ℝ^V are learned, unnormalised scores, one per token;
+softmax turns them into a categorical distribution, temperature T rescales
+them to softmax(z / T), and sampling draws the next token from the result.
+Before reading on: what is the entropy of softmax(z / T) in the limits
+T → 0 and T → ∞, and why would transformer attention (a later step of this
+course) divide its scores by √d?
 
 softmax(z)_i = exp(z_i) / Σ_j exp(z_j) maps ℝ^V onto the interior of the
 probability simplex: all entries positive, summing to 1, order-preserving and

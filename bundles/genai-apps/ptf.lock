@@ -6,8 +6,8 @@
       "integrity": "sha256-EiZCfR+z5PtYCqNfXHyc85cSxCrOy8bZquMrj2pQuOg="
     },
     "ptf:sim/bigram-lab": {
-      "version": "1.1.0",
-      "integrity": "sha256-+EZMHQbMhPdr6GR+DXDDCj+KxiBSMnTMvanh6hKucZM="
+      "version": "1.2.0",
+      "integrity": "sha256-VkjFhgp4eELb9KMJ+KexTX4j9vkEKUKjeAlCERS/tVE="
     }
   }
 }

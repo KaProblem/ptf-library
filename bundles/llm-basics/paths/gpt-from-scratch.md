@@ -24,7 +24,7 @@ steps:
   - element: ptf:el/llm-basics/gpt-end-to-end
   - element: ptf:el/llm-basics/from-babbler-to-assistant
 status: draft
-version: 0.5.0
+version: 0.5.1
 license: CC-BY-SA-4.0
 generated: { by: claude/opus, at: 2026-10-26T12:30:00Z }
 sources:
@@ -70,7 +70,8 @@ three sessions of about an hour.
 - Levels are depths, not parts (ptf-spec SPEC.md §5.2): stay at the learner's level for the whole course. Every element covers its objectives at every level, and so do the simulator stations listed for that level, so a learner never has to repeat a step at another level to get the whole idea. "Go deeper" means the same step again one level up (more terms, formulas and harder questions); offer it, never require it. Stations listed only for higher levels are optional deepening.
 - Typical pace at highschool level: steps 1 to 5 in one session of about an hour, steps 6 and 7 in a second session (self-attention is the core and deserves time), steps 8 to 11 in a third.
 - Code (college and above, or whenever the learner wants to program): steps 1 to 10 list a step of the code lab `ptf:code/gpt-from-scratch` under `code`. Offer it after the simulator, never before. Copy the lab once (MCP `copy_code_lab`) and keep working in that copy, so the learner's changes carry over from step to step. Let the learner run the code themselves; suggest one of the step's `try` ideas, and compare their numbers with the reference losses below. The code for steps 1 to 6 runs within a minute on a laptop; steps 7 to 10 take a few minutes each, so start the run, then talk while it trains.
-- Step 5 is where "learning" stops being magic: insist that the learner sees one nudge in the simulator before the full training loop. Learners who already program can skip the highschool text and go straight to the code step.
+- Step 3: say where logits come from before any question (numbers the model learned, not counts). The counting simulator shows counted probabilities, which learners easily take for logits; say the difference when you use it.
+- Step 5 is where "learning" stops being magic: insist that the learner sees one nudge in the simulator before the full training loop, after gradient and learning rate have been introduced (what they are, and what too small / too large do). Say that the simulator's "step size" is the learning rate: the size of each step, not the number of steps. Learners who already program can skip the highschool text and go straight to the code step.
 - Step 6 is the bridge: make sure the learner has seen that masked softmax over all-zero scores reproduces the plain average, because self-attention only replaces those zeros with query · key.
 - In step 7, let the learner guess who "she" refers to before showing any weights; most pick the nearest noun first, which is the hook for "attention is learned, not distance".
 - Child level is available for tokenizer, self-attention and from-babbler-to-assistant; for a young learner, a short path tokenizer → self-attention → from-babbler-to-assistant works on its own.

@@ -13,6 +13,9 @@ objectives:
     text: Explain what top-p sampling, the output token limit and stop sequences do.
   - id: choose-settings
     text: Choose settings for a task (extraction or classification, chat, creative writing), knowing that low temperature makes outputs more repeatable but not more correct.
+terms:
+  introduces: [logit, softmax, temperature, top-p, sampling]
+  requires: [token, probability]
 tags: [generative-ai, llm, temperature, sampling, top-p]
 about:
   - wikidata: Q122237668
@@ -23,7 +26,7 @@ leads_to:
   - ptf:el/genai-apps/chat-apps
 duration_min: { highschool: 20, college: 25 }
 simulators:
-  - ref: ptf:sim/bigram-lab@^1.1.0
+  - ref: ptf:sim/bigram-lab@^1.2.0
     station: temperature
     levels: [highschool, college]
     role: explore
@@ -66,7 +69,7 @@ sources:
     title: "Microsoft, Generative AI for Beginners, lesson 5: Creating advanced prompts (MIT License)"
 generated: { by: claude/opus, at: 2026-11-05T23:20:00Z }
 status: draft
-version: 0.2.0
+version: 0.3.0
 license: CC-BY-SA-4.0
 ---
 

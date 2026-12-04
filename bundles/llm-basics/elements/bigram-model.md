@@ -13,6 +13,9 @@ objectives:
     text: "Describe one training step: loss, gradient, a small step, and what the learning rate does."
   - id: generation
     text: Explain how the model generates text one token at a time.
+terms:
+  introduces: [bigram model, training step, gradient, learning rate, generation, greedy decoding]
+  requires: [token, logit, softmax, sampling, loss]
 tags: [llm, bigram, training-loop, gradient-descent, learning-rate, generation]
 about:
   - wikidata: Q2773912
@@ -27,22 +30,22 @@ leads_to:
   - ptf:el/llm-basics/causal-mask
 duration_min: { highschool: 20, college: 25, expert: 15 }
 simulators:
-  - ref: ptf:sim/training-loop@^1.0.0
+  - ref: ptf:sim/training-loop@^1.3.0
     station: lookup
     levels: [highschool, college, expert]
     role: explore
     use_when: the learner needs to see that the model is just a table lookup
-  - ref: ptf:sim/training-loop@^1.0.0
+  - ref: ptf:sim/training-loop@^1.3.0
     station: nudge
     levels: [highschool, college, expert]
     role: explore
-    use_when: the learner cannot picture what one gradient step changes
-  - ref: ptf:sim/training-loop@^1.0.0
+    use_when: the learner cannot picture what one gradient step changes; only after gradient and learning rate have been introduced (the simulator also says step size)
+  - ref: ptf:sim/training-loop@^1.3.0
     station: train
     levels: [highschool, college, expert]
     role: practice
-    use_when: the learner should compare learning rates that are too small, good and too large
-  - ref: ptf:sim/training-loop@^1.0.0
+    use_when: the learner should compare learning rates that are too small, good and too large, after hearing what the learning rate is
+  - ref: ptf:sim/training-loop@^1.3.0
     station: generate
     levels: [highschool, college, expert]
     role: practice
@@ -58,7 +61,7 @@ sources:
     title: "Andrej Karpathy: Let's build GPT: from scratch, in code, spelled out"
 generated: { by: claude/opus, at: 2026-10-26T14:30:00Z }
 status: draft
-version: 0.4.0
+version: 0.5.0
 license: CC-BY-SA-4.0
 ---
 
@@ -91,11 +94,11 @@ token, appends it and repeats.
 
 # Level: highschool
 
-<!-- ptf:text v2 -->
+<!-- ptf:text v3 -->
 
-Picture the simplest possible language model: a table with one row for
-every character and, in each row, a score for every character that could
-come next. Look up two rows of a fresh table (in a tiny alphabet of five
+Picture the simplest possible language model, the **bigram model**: a table
+with one row for every character and, in each row, a score (a logit) for
+every character that could come next. Look up two rows of a fresh table (in a tiny alphabet of five
 characters): every row says the same thing, 20 % for everything, because
 softmax turns equal scores into equal shares. The model knows nothing yet.
 
@@ -105,28 +108,42 @@ step nudges the numbers in the row of "b": the score for "a" goes up a bit,
 the scores for the others go down a bit. Press the button a few times and
 "a" climbs to 50 %, 70 %, 90 %.
 
-Each step has the same three moves: measure the loss, work out in which
-direction each number should move to lower it (the gradient), and move it a
-small step that way. Real training does this for all examples at once, again
-and again. The
-step size matters. Tiny steps learn, but painfully slowly. Huge steps
-overshoot: the model swings from one extreme to the other and the loss
-jumps around. In between, the loss drops quickly and then flattens out.
+Each **training step** has the same three moves: measure the loss, work out
+in which direction each number should move to lower it (that direction is
+the **gradient**), and move it a small step that way. How big that step is
+is set by one number, the **learning rate**; the simulator calls it the step
+size. It is the size of each step, not the number of steps. Real training
+does this for all examples at once, again and again.
+
+Now predict, before you try it: with a tiny learning rate, and with a huge
+one, what does the loss do over many steps? Tiny steps learn, but painfully
+slowly. Huge steps overshoot: the model swings from one extreme to the other
+and the loss jumps around. In between, the loss drops quickly and then
+flattens out.
 
 Where does it flatten? At the point where the table matches how often each
-pair really occurs. That is all this model can ever learn. Let it write
-and you see why that is not enough: "anana nd ba", pieces that look right,
+pair really occurs. That is all this model can ever learn. Writing text,
+called **generation**, takes the row of the last character, samples the
+next one and repeats; always taking the most likely character instead,
+called greedy decoding, gets stuck in loops. Let it write and you see why that is not enough: "anana nd ba", pieces that look right,
 but no words. It forgets everything except the last character.
 
 # Level: college
 
-<!-- ptf:text v2 -->
+<!-- ptf:text v3 -->
 
-Start in the simulator with the nudge station at a larger step size, and
-read the score changes under each bar: the correct character gains
-step × (1 − p), every other character loses step × p. That is the whole
-gradient of softmax plus cross-entropy, and it is why confident wrong
-answers are corrected hardest.
+The bigram model is a table of logits, one row per token. A training step
+computes the loss, its gradient with respect to every logit (the direction
+in which the loss grows), and moves every logit a small step against it; the
+learning rate, which the simulator also calls step size, scales that step.
+For softmax with cross-entropy the gradient is simple: the correct
+character's logit gains learning rate × (1 − p), every other character's
+loses learning rate × p.
+
+Predict before you open the nudge station: which wrong character is pushed
+down hardest in one step? Then read the score changes under each bar. It is
+the one the model believed in most, which is why confident wrong answers
+are corrected hardest.
 
 In code, the model is `nn.Embedding(65, 65)`. A batch of shape (B, T) is
 looked up to give logits (B, T, 65); for the loss you flatten to (B·T, 65)
@@ -144,13 +161,17 @@ feed it the whole sequence. That waste is the starting point for attention.
 
 # Level: expert
 
-<!-- ptf:text v2 -->
+<!-- ptf:text v3 -->
 
-Predict first: to what loss does a converged character bigram converge on
-Shakespeare, and what quantity of the data is that? (About 2.5 nats: the
-conditional entropy of the next character given the current one.)
+The bigram model is a V × V matrix W of learned logits, trained by gradient
+descent: each training step follows the negative gradient of the mean
+cross-entropy, scaled by the learning rate; generation samples from the row
+of the last token. Predict first: to what loss does a converged character
+bigram model converge on Shakespeare, and what quantity of the data is
+that? (About 2.5 nats: the conditional entropy of the next character given
+the current one.)
 
-The model is a V × V matrix W of logits; row x_t gives softmax(W[x_t]) as
+In detail, W is a V × V matrix of logits; row x_t gives softmax(W[x_t]) as
 P(x_{t+1} | x_t). One training step evaluates the mean cross-entropy on a
 batch of (B, T) positions, backpropagates (per row the gradient is
 softmax − onehot, so the target gains lr · (1 − p) and every other token
