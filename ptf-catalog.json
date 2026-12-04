@@ -48,7 +48,7 @@
       "title": "Building with generative AI",
       "summary": "How to use and build applications on large language models, from prompts and sampling settings to chat apps, semantic search, retrieval-augmented generation, function calling and agents, and how to ship them responsibly, securely and with evaluation.",
       "path": "bundles/genai-apps",
-      "digest": "sha256-uPwDH2IriN8R3LCEkGu6bsMBcgyXHETvy1KXf7g3t5A="
+      "digest": "sha256-RpTCaJrCrFEv3Q1fFWZy9wyRN1CWsCx+C0Q2dzsFrtI="
     },
     {
       "kind": "bundle",
@@ -66,7 +66,7 @@
       "title": "How large language models work",
       "summary": "From \"guess the next character\" to the transformer, built up step by step with hands-on simulators.",
       "path": "bundles/llm-basics",
-      "digest": "sha256-YyvZA/umARX4vkDrsV0h7ZbQMd8XUsgw6vAD79cohcQ="
+      "digest": "sha256-wp9+g/xy72U0LkGgsqNSBZUlfAURi0YIAjLCRuayDV8="
     },
     {
       "kind": "bundle",
@@ -75,7 +75,7 @@
       "title": "Working with large language models",
       "summary": "Twenty learning elements on using and adapting large language models, from pipelines, tokenizers and fine-tuning to decoding, chat models, LoRA, evaluation, preference training and GRPO, with one learning path.",
       "path": "bundles/llm-in-practice",
-      "digest": "sha256-jxkJrolmzMKiSv+0LMwXC+MwfQ5jFFXU+SoecemVPug="
+      "digest": "sha256-MUnBnrhG9UTYZq6IjlyzzILBmb2Vft8//KIawqMQdQ0="
     },
     {
       "kind": "bundle",
