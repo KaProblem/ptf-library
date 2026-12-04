@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.600
+Exponentielles Wachstum: gleicher Faktor bei jedem Schritt.
+
+2
+00:00:01.600 --> 00:00:04.100
+f(x) = 2 · 1,5^x startet bei 2 und wird immer steiler.
+
+3
+00:00:04.100 --> 00:00:06.667
+Von x = 1 auf 2: aus 3 wird 4,5, also mal 1,5.
+
+4
+00:00:06.667 --> 00:00:09.600
+Von x = 5 auf 6: aus 15,2 wird 22,8, wieder mal 1,5.
+
+5
+00:00:09.600 --> 00:00:13.733
+Also gilt f(x + 1) = 1,5 · f(x).
+
+6
+00:00:13.733 --> 00:00:20.433
+Die Gerade g(x) = 2 + 3x addiert dagegen 3 pro Schritt.

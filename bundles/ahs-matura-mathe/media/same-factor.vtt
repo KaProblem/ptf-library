@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.600
+Exponential growth: the same factor every step.
+
+2
+00:00:01.600 --> 00:00:04.100
+f(x) = 2 · 1.5^x starts at 2 and gets steeper.
+
+3
+00:00:04.100 --> 00:00:06.667
+From x = 1 to 2: 3 becomes 4.5, times 1.5.
+
+4
+00:00:06.667 --> 00:00:09.600
+From x = 5 to 6: 15.2 becomes 22.8, again times 1.5.
+
+5
+00:00:09.600 --> 00:00:13.733
+So f(x + 1) = 1.5 · f(x).
+
+6
+00:00:13.733 --> 00:00:20.433
+The line g(x) = 2 + 3x adds 3 per step instead.

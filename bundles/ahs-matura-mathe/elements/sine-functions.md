@@ -24,13 +24,42 @@ about:
   - wikidata: Q13647261
     label: sine and cosine
 duration_min: { highschool: 75 }
+media:
+  - id: sine-from-circle
+    kind: video
+    title: "The sine comes from the circle"
+    src: media/sine-from-circle.mp4
+    sha256: fce0d6323c0bdfba9ee98966feb1e2399ccbe514792762fcfcf1ab52d366935f
+    bytes: 336297
+    duration_s: 18.5
+    transcript: media/sine-from-circle.vtt
+    language: en-GB
+    generator: { tool: manim-community 0.22.1, script: media/src/matura_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [fa-6-1, fa-6-4]
+    levels: [highschool]
+    use_when: After the learner has predicted where sin α is largest and where it repeats, or when sine is only known from right triangles.
+  - id: sine-from-circle-de
+    kind: video
+    title: "Der Sinus kommt vom Kreis"
+    src: media/sine-from-circle.de.mp4
+    sha256: ce2812d3934526129cf4f587cd421ec2fdebfdd011bacb1805deae18816e1c66
+    bytes: 328895
+    duration_s: 18.5
+    transcript: media/sine-from-circle.de.vtt
+    language: de-AT
+    generator: { tool: manim-community 0.22.1, script: media/src/matura_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [fa-6-1, fa-6-4]
+    levels: [highschool]
+    use_when: Same clip in German. After the learner has predicted where sin α is largest and where it repeats, or when sine is only known from right triangles.
 sources:
   - id: bmbwf-gk-2021
     resource: https://www.matura.gv.at/
     title: "BMBWF: Mathematische Grundkompetenzen für die SRP in Mathematik (AHS), Stand Februar 2021, Inhaltsbereich FA 6"
 generated: { by: claude/opus, at: 2026-11-05T23:55:00Z }
 status: draft
-version: 0.1.0
+version: 0.2.0
 license: CC-BY-SA-4.0
 ---
 

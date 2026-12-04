@@ -1,0 +1,13 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.200
+A point runs around the unit circle at angle α.
+
+2
+00:00:02.200 --> 00:00:12.000
+Its height is sin α; drawn over α, it traces the sine curve.
+
+3
+00:00:12.000 --> 00:00:18.500
+After a full turn of 2π it repeats: the period is 2π.

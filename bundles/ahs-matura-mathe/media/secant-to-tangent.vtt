@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.200
+Average rate of change of f(x) = x² between 1 and 1 + h.
+
+2
+00:00:02.200 --> 00:00:05.333
+For h = 1.5 the secant has slope 3.5.
+
+3
+00:00:05.333 --> 00:00:12.433
+h shrinks to 1, 0.5, 0.1: the slope becomes 3, 2.5, 2.1.
+
+4
+00:00:12.433 --> 00:00:16.033
+As h → 0 the secant becomes the tangent: f′(1) = 2.
+
+5
+00:00:16.033 --> 00:00:21.533
+Secant: average rate. Tangent: instantaneous rate.
