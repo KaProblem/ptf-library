@@ -21,6 +21,35 @@ requires:
   - ptf:el/llm-in-practice/decoding-strategies
   - ptf:el/llm-basics/self-attention
 duration_min: { highschool: 15, college: 25 }
+media:
+  - id: kv-cache
+    kind: video
+    title: "The KV cache: each key and value once"
+    src: media/kv-cache.mp4
+    sha256: ec74e8f54f29cd5e9642c3e5c637692454229402f2a6f786dcf0397d4b0a9ab9
+    bytes: 520216
+    duration_s: 25.9
+    transcript: media/kv-cache.vtt
+    language: en-GB
+    generator: { tool: manim-community 0.22.1, script: media/src/llm_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [two-phases, kv-cache]
+    levels: [highschool, college]
+    use_when: After the learner has guessed what a decode step recomputes without a cache, or before computing the cache size.
+  - id: kv-cache-de
+    kind: video
+    title: "Der KV-Cache: jeder Key und Value nur einmal"
+    src: media/kv-cache.de.mp4
+    sha256: e9707ec142c8b465dae9bcf791387e06da16b66696159da12804d33330edab76
+    bytes: 528240
+    duration_s: 25.9
+    transcript: media/kv-cache.de.vtt
+    language: de
+    generator: { tool: manim-community 0.22.1, script: media/src/llm_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [two-phases, kv-cache]
+    levels: [highschool, college]
+    use_when: Same clip in German. After the learner has guessed what a decode step recomputes without a cache, or before computing the cache size.
 sources:
   - id: hf-llm-course-1-8
     resource: https://huggingface.co/learn/llm-course/chapter1/8
@@ -29,7 +58,7 @@ sources:
     license: Apache-2.0
 generated: { by: claude/opus, at: 2026-11-06T00:20:00Z }
 status: draft
-version: 0.1.0
+version: 0.2.0
 license: CC-BY-SA-4.0
 ---
 

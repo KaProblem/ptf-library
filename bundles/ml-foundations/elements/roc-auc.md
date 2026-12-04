@@ -32,13 +32,42 @@ simulators:
     levels: [highschool, college]
     role: explore
     use_when: the learner should watch the ROC point move as the threshold slides, and see the area grow when the classes separate better
+media:
+  - id: roc-sweep
+    kind: video
+    title: "Sweeping the threshold: the ROC curve"
+    src: media/roc-sweep.mp4
+    sha256: 48c6a8a0005a68bfd0a7453fc29da74a817b469750c0952b700602ff31430900
+    bytes: 589531
+    duration_s: 24.1
+    transcript: media/roc-sweep.vtt
+    language: en-GB
+    generator: { tool: manim-community 0.22.1, script: media/src/ml_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [roc-points, auc-meaning]
+    levels: [highschool, college]
+    use_when: After the learner has computed one or two ROC points for the eight emails, to see the whole curve and the AUC appear.
+  - id: roc-sweep-de
+    kind: video
+    title: "Die Schwelle wandert: die ROC-Kurve"
+    src: media/roc-sweep.de.mp4
+    sha256: 20cbdcca29712c081df816877d2796e942e03fe31534d7c5b0052a511672de23
+    bytes: 600662
+    duration_s: 24.1
+    transcript: media/roc-sweep.de.vtt
+    language: de
+    generator: { tool: manim-community 0.22.1, script: media/src/ml_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [roc-points, auc-meaning]
+    levels: [highschool, college]
+    use_when: Same clip in German. After the learner has computed one or two ROC points for the eight emails, to see the whole curve and the AUC appear.
 sources:
   - id: google-mlcc
     resource: https://developers.google.com/machine-learning/crash-course
     title: "Google for Developers: Machine Learning Crash Course (text CC BY 4.0, code Apache 2.0), module Classification: ROC and AUC"
 generated: { by: claude/opus, at: 2026-11-06T02:00:00Z }
 status: draft
-version: 0.1.0
+version: 0.2.0
 license: CC-BY-SA-4.0
 ---
 

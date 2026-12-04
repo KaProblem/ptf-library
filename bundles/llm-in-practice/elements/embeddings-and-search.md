@@ -29,6 +29,35 @@ requires:
 leads_to:
   - ptf:el/llm-in-practice/llm-evaluation
 duration_min: { highschool: 15, college: 25 }
+media:
+  - id: cosine-angle
+    kind: video
+    title: "Cosine similarity is an angle"
+    src: media/cosine-angle.mp4
+    sha256: fa09805b04c62823a231c7ef3a4d427da05264805ed92df575d7901ad48c253f
+    bytes: 346975
+    duration_s: 20.3
+    transcript: media/cosine-angle.vtt
+    language: en-GB
+    generator: { tool: manim-community 0.22.1, script: media/src/llm_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [cosine]
+    levels: [highschool, college]
+    use_when: After the learner has computed a cosine similarity, or when they think a longer vector is more similar.
+  - id: cosine-angle-de
+    kind: video
+    title: "Kosinus-Ähnlichkeit ist ein Winkel"
+    src: media/cosine-angle.de.mp4
+    sha256: 0d55cea37e8af3786a977fa2cc75a5fce75a889f7a6534e1c70c2e5582c8e5e7
+    bytes: 354519
+    duration_s: 20.3
+    transcript: media/cosine-angle.de.vtt
+    language: de
+    generator: { tool: manim-community 0.22.1, script: media/src/llm_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [cosine]
+    levels: [highschool, college]
+    use_when: Same clip in German. After the learner has computed a cosine similarity, or when they think a longer vector is more similar.
 sources:
   - id: hf-llm-course-5-6
     resource: https://huggingface.co/learn/llm-course/chapter5/6
@@ -37,7 +66,7 @@ sources:
     license: Apache-2.0
 generated: { by: claude/opus, at: 2026-11-06T00:00:00Z }
 status: draft
-version: 0.1.0
+version: 0.2.0
 license: CC-BY-SA-4.0
 ---
 

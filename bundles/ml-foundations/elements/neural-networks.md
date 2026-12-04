@@ -30,13 +30,42 @@ figures:
   - id: tiny-network
     objectives: [forward-pass, architecture]
     use_when: when the learner computes the forward pass of the 2-2-1 network, to see which weight sits where
+media:
+  - id: relu-bump
+    kind: video
+    title: "Curves from ReLU pieces"
+    src: media/relu-bump.mp4
+    sha256: b4b31265a5eba3c5e1fdc0255b6f593570b841086bfda41c0935ad6620a9ccd3
+    bytes: 292765
+    duration_s: 21.1
+    transcript: media/relu-bump.vtt
+    language: en-GB
+    generator: { tool: manim-community 0.22.1, script: media/src/ml_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [why-nonlinear, architecture]
+    levels: [highschool, college]
+    use_when: When the learner asks how straight-line pieces can fit curves, or after the question why activation functions are needed.
+  - id: relu-bump-de
+    kind: video
+    title: "Kurven aus ReLU-Stücken"
+    src: media/relu-bump.de.mp4
+    sha256: e68cc6ec1b3dc0b9366c06c695f3238d9067a3b05b71716e37b99b04ee156c00
+    bytes: 297891
+    duration_s: 21.1
+    transcript: media/relu-bump.de.vtt
+    language: de
+    generator: { tool: manim-community 0.22.1, script: media/src/ml_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [why-nonlinear, architecture]
+    levels: [highschool, college]
+    use_when: Same clip in German. When the learner asks how straight-line pieces can fit curves, or after the question why activation functions are needed.
 sources:
   - id: google-mlcc
     resource: https://developers.google.com/machine-learning/crash-course
     title: "Google for Developers: Machine Learning Crash Course (text CC BY 4.0, code Apache 2.0), module Neural networks: nodes and hidden layers, activation functions"
 generated: { by: claude/opus, at: 2026-11-06T02:00:00Z }
 status: draft
-version: 0.1.0
+version: 0.2.0
 license: CC-BY-SA-4.0
 ---
 

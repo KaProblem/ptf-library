@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.133
+Eight emails with their spam scores. Filled = spam, open = normal.
+
+2
+00:00:03.133 --> 00:00:05.733
+Everything with a score at or above the threshold t counts as spam. Each t gives one point.
+
+3
+00:00:05.733 --> 00:00:15.767
+Lowering t catches more spam (up) and more normal mail (right): t = 0.8, 0.5, 0.3.
+
+4
+00:00:15.767 --> 00:00:17.567
+The area under the curve is the AUC: 13 of 16 spam–normal pairs are ranked right, 13/16 ≈ 0.81.
+
+5
+00:00:17.567 --> 00:00:24.100
+The dashed diagonal is guessing (AUC 0.5); a perfect ranking reaches the top-left corner (AUC 1).

@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.000
+Two embedding vectors, a = (3, 4) and b. Cosine similarity only looks at the angle between them.
+
+2
+00:00:02.000 --> 00:00:05.333
+b = (4, 3): a · b = 24, both lengths are 5, so cos = 24 / 25 = 0.96. Very similar.
+
+3
+00:00:05.333 --> 00:00:08.567
+Turn b to a right angle: cos = 0, unrelated.
+
+4
+00:00:08.567 --> 00:00:11.600
+Opposite direction: cos = −1.
+
+5
+00:00:11.600 --> 00:00:20.300
+Same direction, twice as long, b = (6, 8): cos = 1. Length does not matter, only direction.

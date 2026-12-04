@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.000
+Zwei Embedding-Vektoren, a = (3 | 4) und b. Die Kosinus-Ähnlichkeit schaut nur auf den Winkel dazwischen.
+
+2
+00:00:02.000 --> 00:00:05.333
+b = (4 | 3): a · b = 24, beide Längen 5, also cos = 24 / 25 = 0,96. Sehr ähnlich.
+
+3
+00:00:05.333 --> 00:00:08.567
+b auf einen rechten Winkel drehen: cos = 0, nichts gemeinsam.
+
+4
+00:00:08.567 --> 00:00:11.600
+Entgegengesetzt: cos = −1.
+
+5
+00:00:11.600 --> 00:00:20.300
+Gleiche Richtung, doppelt so lang, b = (6 | 8): cos = 1. Die Länge zählt nicht, nur die Richtung.

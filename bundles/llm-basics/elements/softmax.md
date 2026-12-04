@@ -42,13 +42,42 @@ code:
     step: bigram
     levels: [college, expert]
     note: Watch the samples before and after training; softmax turns each row into probabilities.
+media:
+  - id: temperature
+    kind: video
+    title: "Temperature: sharp or flat"
+    src: media/temperature.mp4
+    sha256: 82ae86d1edee8e27969376275e5cc09a7227c649aee4cafba80782817f3f00b5
+    bytes: 447938
+    duration_s: 23.1
+    transcript: media/temperature.vtt
+    language: en-GB
+    generator: { tool: manim-community 0.22.1, script: media/src/llm_basics_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [predict-change]
+    levels: [highschool, college]
+    use_when: After the learner has predicted how a low or high temperature changes the distribution.
+  - id: temperature-de
+    kind: video
+    title: "Temperatur: spitz oder flach"
+    src: media/temperature.de.mp4
+    sha256: 303ca731f131505b2192f6acf8b373e914384f0b882180e65fbebf3cc06f40e1
+    bytes: 464398
+    duration_s: 23.1
+    transcript: media/temperature.de.vtt
+    language: de
+    generator: { tool: manim-community 0.22.1, script: media/src/llm_basics_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [predict-change]
+    levels: [highschool, college]
+    use_when: Same clip in German. After the learner has predicted how a low or high temperature changes the distribution.
 sources:
   - id: karpathy-gpt
     resource: https://www.youtube.com/watch?v=kCc8FmEb1nY
     title: "Andrej Karpathy: Let's build GPT: from scratch, in code, spelled out"
 generated: { by: claude/opus, at: 2026-10-26T12:30:00Z }
 status: draft
-version: 0.5.0
+version: 0.6.0
 license: CC-BY-SA-4.0
 ---
 

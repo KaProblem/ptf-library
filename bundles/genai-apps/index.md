@@ -7,7 +7,7 @@ title: "Building with generative AI"
 description: How to use and build applications on large language models, from prompts and sampling settings to chat apps, semantic search, retrieval-augmented generation, function calling and agents, and how to ship them responsibly, securely and with evaluation.
 lang: en
 license: CC-BY-SA-4.0
-version: 0.1.0
+version: 0.2.0
 tags: [generative-ai, llm, prompt-engineering, rag, agents, ai-applications]
 generated: { by: claude/opus, at: 2026-11-05T22:30:00Z }
 ---

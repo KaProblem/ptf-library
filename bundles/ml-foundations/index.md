@@ -7,7 +7,7 @@ title: Machine learning foundations
 description: The foundations of supervised machine learning in 17 learning elements, from linear regression and gradient descent through classification metrics, data preparation and overfitting to neural networks, embeddings, language models, production systems and AutoML, and fairness, at highschool and college level.
 lang: en
 license: CC-BY-SA-4.0
-version: 0.1.0
+version: 0.2.0
 tags: [machine-learning, linear-regression, gradient-descent, classification, neural-networks, embeddings, fairness]
 generated: { by: claude/opus, at: 2026-11-06T02:00:00Z }
 ---

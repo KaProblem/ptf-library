@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.800
+Wir trainieren sechs Epochen und messen nach jeder den Verlust auf Trainings- und Validierungsdaten.
+
+2
+00:00:01.800 --> 00:00:05.667
+Zuerst fallen beide: das Modell lernt Muster, die auch für neue Daten gelten.
+
+3
+00:00:05.667 --> 00:00:09.867
+Nach Epoche 4 fällt der Trainingsverlust weiter, die Validierung steigt: 0,41, 0,43, 0,48. Überanpassung.
+
+4
+00:00:09.867 --> 00:00:16.267
+Early Stopping behält das Modell aus Epoche 4, wo der Validierungsverlust am kleinsten war (0,41).

@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.000
+Four positions. Row = the token that collects, column = the token it reads from.
+
+2
+00:00:02.000 --> 00:00:03.933
+Start with equal scores, all 0.
+
+3
+00:00:03.933 --> 00:00:06.733
+The future must stay hidden: every cell right of the diagonal gets −∞.
+
+4
+00:00:06.733 --> 00:00:12.600
+Softmax per row: e^(−∞) = 0, so row t spreads its weight evenly over positions 1 to t.
+
+5
+00:00:12.600 --> 00:00:18.100
+Each position averages only its past. With query · key scores instead of 0, the weights become uneven: self-attention.

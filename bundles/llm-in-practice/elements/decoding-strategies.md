@@ -40,6 +40,35 @@ figures:
   - id: top-k-top-p
     objectives: [filter-distribution]
     use_when: after the learner has guessed which words survive top-k and top-p, to show the cut and the renormalised shares
+media:
+  - id: temperature
+    kind: video
+    title: "Temperature: sharp or flat"
+    src: media/temperature.mp4
+    sha256: 2c572441308128f420b1805fa4987078aa7d2279b06b02aeb8d21d163f173619
+    bytes: 447911
+    duration_s: 23.1
+    transcript: media/temperature.vtt
+    language: en-GB
+    generator: { tool: manim-community 0.22.1, script: media/src/llm_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [filter-distribution]
+    levels: [highschool, college]
+    use_when: After the learner has guessed what T = 0.5 and T = 2 do to the scores 2, 1, 0, or before top-k and top-p.
+  - id: temperature-de
+    kind: video
+    title: "Temperatur: spitz oder flach"
+    src: media/temperature.de.mp4
+    sha256: 4b7fda09d490b5f94088a8f5a24cb2095ec122adff69354ca2c874f1e0a48068
+    bytes: 464314
+    duration_s: 23.1
+    transcript: media/temperature.de.vtt
+    language: de
+    generator: { tool: manim-community 0.22.1, script: media/src/llm_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [filter-distribution]
+    levels: [highschool, college]
+    use_when: Same clip in German. After the learner has guessed what T = 0.5 and T = 2 do to the scores 2, 1, 0, or before top-k and top-p.
 sources:
   - id: hf-llm-course-1-8
     resource: https://huggingface.co/learn/llm-course/chapter1/8
@@ -48,7 +77,7 @@ sources:
     license: Apache-2.0
 generated: { by: claude/opus, at: 2026-11-06T00:10:00Z }
 status: draft
-version: 0.1.0
+version: 0.2.0
 license: CC-BY-SA-4.0
 ---
 

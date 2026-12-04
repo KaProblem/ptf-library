@@ -41,13 +41,42 @@ code:
     step: averaging
     levels: [college, expert]
     note: The three versions of the average, and data-dependent weights at the end.
+media:
+  - id: causal-mask
+    kind: video
+    title: "The causal mask: no peeking ahead"
+    src: media/causal-mask.mp4
+    sha256: f31e01125970b9236ce26df6c7a8fe6c909d76e32a7ee92bd7fa2e432c94e1cb
+    bytes: 336123
+    duration_s: 18.1
+    transcript: media/causal-mask.vtt
+    language: en-GB
+    generator: { tool: manim-community 0.22.1, script: media/src/llm_basics_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [only-past, triangle-matrix]
+    levels: [highschool, college]
+    use_when: After the learner has said which positions token 3 may read, to see the triangle of weights appear.
+  - id: causal-mask-de
+    kind: video
+    title: "Die kausale Maske: nicht vorausschauen"
+    src: media/causal-mask.de.mp4
+    sha256: 0ac67a17e2d65bf2333c6d77d04bee39fef1e78f1a289441fd2b99343693eb3f
+    bytes: 336845
+    duration_s: 18.1
+    transcript: media/causal-mask.de.vtt
+    language: de
+    generator: { tool: manim-community 0.22.1, script: media/src/llm_basics_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [only-past, triangle-matrix]
+    levels: [highschool, college]
+    use_when: Same clip in German. After the learner has said which positions token 3 may read, to see the triangle of weights appear.
 sources:
   - id: karpathy-gpt
     resource: https://www.youtube.com/watch?v=kCc8FmEb1nY
     title: "Andrej Karpathy: Let's build GPT: from scratch, in code, spelled out"
 generated: { by: claude/opus, at: 2026-10-26T13:30:00Z }
 status: draft
-version: 0.5.0
+version: 0.6.0
 license: CC-BY-SA-4.0
 ---
 

@@ -52,6 +52,35 @@ code:
     step: self-attention
     levels: [college, expert]
     note: Try --no-mask and explain why the loss drops while the text gets worse.
+media:
+  - id: attention-weights
+    kind: video
+    title: "Self-attention: who does \"it\" listen to?"
+    src: media/attention-weights.mp4
+    sha256: 28d8375814a70e8f8d65cd72b82c37281138bd25f403dfa612f111fa1d021478
+    bytes: 332946
+    duration_s: 24.5
+    transcript: media/attention-weights.vtt
+    language: en-GB
+    generator: { tool: manim-community 0.22.1, script: media/src/llm_basics_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [query-key-value]
+    levels: [highschool, college]
+    use_when: After the learner has guessed which earlier word "it" should listen to, to see query, key, softmax and the weighted sum in one go.
+  - id: attention-weights-de
+    kind: video
+    title: "Self-Attention: auf wen hört „er“?"
+    src: media/attention-weights.de.mp4
+    sha256: 9b00d439ae77251fa3b444c14973a7af63350c74ab37f07d9690e8b48887be60
+    bytes: 335709
+    duration_s: 24.5
+    transcript: media/attention-weights.de.vtt
+    language: de
+    generator: { tool: manim-community 0.22.1, script: media/src/llm_basics_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [query-key-value]
+    levels: [highschool, college]
+    use_when: Same clip in German. After the learner has guessed which earlier word "it" should listen to, to see query, key, softmax and the weighted sum in one go.
 sources:
   - id: karpathy-gpt
     resource: https://www.youtube.com/watch?v=kCc8FmEb1nY
@@ -61,7 +90,7 @@ sources:
     title: "Vaswani et al.: Attention Is All You Need"
 generated: { by: claude/opus, at: 2026-10-26T13:30:00Z }
 status: draft
-version: 0.5.0
+version: 0.6.0
 license: CC-BY-SA-4.0
 ---
 

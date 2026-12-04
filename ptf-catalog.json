@@ -44,11 +44,11 @@
     {
       "kind": "bundle",
       "id": "genai-apps",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": "Building with generative AI",
       "summary": "How to use and build applications on large language models, from prompts and sampling settings to chat apps, semantic search, retrieval-augmented generation, function calling and agents, and how to ship them responsibly, securely and with evaluation.",
       "path": "bundles/genai-apps",
-      "digest": "sha256-01F6/whVaa4zyAN/3p0+5ppReYyHKOTGbpfoYIWHXow="
+      "digest": "sha256-T1rZHndc3hszhjQPjesK7LyX2IKpnv5FzkVEipJkRFQ="
     },
     {
       "kind": "bundle",
@@ -62,29 +62,29 @@
     {
       "kind": "bundle",
       "id": "llm-basics",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "title": "How large language models work",
       "summary": "From \"guess the next character\" to the transformer, built up step by step with hands-on simulators.",
       "path": "bundles/llm-basics",
-      "digest": "sha256-x37FZm6mqfoj2wTi0ZiGsFXUGLh+qNpBHAFd++a3fwo="
+      "digest": "sha256-6eIAW+g/95tAuNv9y0V18MDaSCtOJOpUNnI+ggPrskk="
     },
     {
       "kind": "bundle",
       "id": "llm-in-practice",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": "Working with large language models",
       "summary": "Twenty learning elements on using and adapting large language models, from pipelines, tokenizers and fine-tuning to decoding, chat models, LoRA, evaluation, preference training and GRPO, with one learning path.",
       "path": "bundles/llm-in-practice",
-      "digest": "sha256-NdOtcGTLX6cdfGAig3PbzjzHWTvpDX63WHpwtXOI4GA="
+      "digest": "sha256-41o2H4XQq7pdYyxlewLLixm67IuktLQRVOAJG9Z568o="
     },
     {
       "kind": "bundle",
       "id": "ml-foundations",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": "Machine learning foundations",
       "summary": "The foundations of supervised machine learning in 17 learning elements, from linear regression and gradient descent through classification metrics, data preparation and overfitting to neural networks, embeddings, language models, production systems and AutoML, and fairness, at highschool and college level.",
       "path": "bundles/ml-foundations",
-      "digest": "sha256-qQYFYAEdc5GM9D3lzXX764GtyOOKajFuSQy4Trvvp90="
+      "digest": "sha256-ZcyYbfwB76ATbcPmzI9tMeXTLcI88yt8E0qmz0NwAE8="
     },
     {
       "kind": "sim",

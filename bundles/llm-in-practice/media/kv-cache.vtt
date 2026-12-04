@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.600
+Generating text, the model reads the prompt once (prefill), then adds one token per step (decode).
+
+2
+00:00:01.600 --> 00:00:05.233
+Prefill: keys and values for all 4 prompt tokens. Both versions compute 4.
+
+3
+00:00:05.233 --> 00:00:08.300
+Decode: without a cache every step recomputes all earlier keys and values: 5, then 6, then 7.
+
+4
+00:00:08.300 --> 00:00:16.267
+With the cache the old ones are stored, since a causal model never changes them: 1 new per step.
+
+5
+00:00:16.267 --> 00:00:25.900
+The price is memory: in a 7-billion-parameter model 0.5 MiB per token, 2 GiB for 4,096 tokens.

@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.667
+ReLU(x) = max(0, x) is a straight line with one bend.
+
+2
+00:00:03.667 --> 00:00:06.867
+Shift it, scale it, add three of them: up from 0, down from 1, flat again from 2.
+
+3
+00:00:06.867 --> 00:00:10.400
+The sum is a bump: 0, up to 1 at x = 1, back to 0 at x = 2.
+
+4
+00:00:10.400 --> 00:00:14.033
+A hidden layer adds many such bumps. Three of them already trace a curve roughly.
+
+5
+00:00:14.033 --> 00:00:21.067
+Seven narrower bumps fit four times closer. More units, more capacity.

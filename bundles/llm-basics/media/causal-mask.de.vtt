@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.000
+Vier Positionen. Zeile = das Token, das sammelt, Spalte = das Token, von dem es liest.
+
+2
+00:00:02.000 --> 00:00:03.933
+Start mit gleichen Punktzahlen, alle 0.
+
+3
+00:00:03.933 --> 00:00:06.733
+Die Zukunft muss verborgen bleiben: jede Zelle rechts der Diagonale bekommt −∞.
+
+4
+00:00:06.733 --> 00:00:12.600
+Softmax pro Zeile: e^(−∞) = 0, also verteilt Zeile t ihr Gewicht gleichmäßig auf die Positionen 1 bis t.
+
+5
+00:00:12.600 --> 00:00:18.100
+Jede Position mittelt nur ihre Vergangenheit. Mit Query · Key statt 0 werden die Gewichte ungleich: Self-Attention.

@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.667
+ReLU(x) = max(0, x) ist eine Gerade mit einem Knick.
+
+2
+00:00:03.667 --> 00:00:06.867
+Verschieben, strecken, drei davon addieren: ab 0 hinauf, ab 1 hinunter, ab 2 wieder flach.
+
+3
+00:00:06.867 --> 00:00:10.400
+Die Summe ist ein Hügel: 0, bei x = 1 hinauf auf 1, bei x = 2 zurück auf 0.
+
+4
+00:00:10.400 --> 00:00:14.033
+Eine versteckte Schicht addiert viele solche Hügel. Drei davon zeichnen eine Kurve schon grob nach.
+
+5
+00:00:14.033 --> 00:00:21.067
+Sieben schmalere Hügel passen viermal genauer. Mehr Neuronen, mehr Kapazität.

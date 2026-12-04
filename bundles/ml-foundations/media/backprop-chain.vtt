@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.200
+A tiny network: x → h = ReLU(w₁x) → y′ = w₂h, with loss (y′ − y)² and target y = 0.
+
+2
+00:00:04.200 --> 00:00:09.433
+Forward: x = 2, h = ReLU(1.5 · 2) = 3, y′ = −2 · 3 = −6, loss 36.
+
+3
+00:00:09.433 --> 00:00:12.233
+Backward: the loss pulls on y′ with 2 · (−6 − 0) = −12.
+
+4
+00:00:12.233 --> 00:00:15.533
+Each step back multiplies by a local factor: w₂ gets −12 · 3 = −36, h gets −12 · (−2) = 24.
+
+5
+00:00:15.533 --> 00:00:18.700
+ReLU lets the signal through, so w₁ gets 24 · 1 · 2 = 48.
+
+6
+00:00:18.700 --> 00:00:27.100
+One gradient step with α = 0.01: w₁ = 1.02, w₂ = −1.64. The loss drops from 36 to 11.2.

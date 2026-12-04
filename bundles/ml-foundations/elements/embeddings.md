@@ -24,13 +24,42 @@ requires:
 leads_to:
   - ptf:el/ml-foundations/language-models
 duration_min: { highschool: 30, college: 35 }
+media:
+  - id: cosine-angle
+    kind: video
+    title: "Cosine similarity is an angle"
+    src: media/cosine-angle.mp4
+    sha256: bf5df3ae3a014436f0b10c5a09f5318f40ef5b1a9183fc1cd73c99a3f08f851c
+    bytes: 346952
+    duration_s: 20.3
+    transcript: media/cosine-angle.vtt
+    language: en-GB
+    generator: { tool: manim-community 0.22.1, script: media/src/ml_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [similarity]
+    levels: [highschool, college]
+    use_when: After the learner has computed a cosine similarity, or when they think a longer vector is more similar.
+  - id: cosine-angle-de
+    kind: video
+    title: "Kosinus-Ähnlichkeit ist ein Winkel"
+    src: media/cosine-angle.de.mp4
+    sha256: ecbadfccc37949aa6ae4cf6c1ae418d01dcac4fff38f20780c2e6df95d4767be
+    bytes: 354479
+    duration_s: 20.3
+    transcript: media/cosine-angle.de.vtt
+    language: de
+    generator: { tool: manim-community 0.22.1, script: media/src/ml_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [similarity]
+    levels: [highschool, college]
+    use_when: Same clip in German. After the learner has computed a cosine similarity, or when they think a longer vector is more similar.
 sources:
   - id: google-mlcc
     resource: https://developers.google.com/machine-learning/crash-course
     title: "Google for Developers: Machine Learning Crash Course (text CC BY 4.0, code Apache 2.0), module Embeddings"
 generated: { by: claude/opus, at: 2026-11-06T02:00:00Z }
 status: draft
-version: 0.1.0
+version: 0.2.0
 license: CC-BY-SA-4.0
 ---
 

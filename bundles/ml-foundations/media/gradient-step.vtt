@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.000
+The loss L(w) = (w − 3)². We start at w = 0 and do not know where the bottom is.
+
+2
+00:00:03.000 --> 00:00:05.133
+At w = 0 the slope is −6: the ground falls towards larger w.
+
+3
+00:00:05.133 --> 00:00:09.067
+Step against the slope with learning rate α = 0.1: w = 0 − 0.1 · (−6) = 0.6.
+
+4
+00:00:09.067 --> 00:00:15.667
+Repeat. Steep ground gives big steps, flat ground small ones.
+
+5
+00:00:15.667 --> 00:00:20.767
+The loss per step drops fast, then flattens out: training has converged.

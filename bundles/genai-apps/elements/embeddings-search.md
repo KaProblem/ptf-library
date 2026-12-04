@@ -30,13 +30,42 @@ figures:
   - id: embedding-map
     objectives: [what-embeddings, cosine-similarity]
     use_when: before the learner computes a cosine similarity, to see that meaning becomes direction
+media:
+  - id: cosine-angle
+    kind: video
+    title: "Cosine similarity is an angle"
+    src: media/cosine-angle.mp4
+    sha256: b945c80ed4c9b3e1fd0a71483231d6354f3ca7845509554fdb275f95b17630bf
+    bytes: 347022
+    duration_s: 20.3
+    transcript: media/cosine-angle.vtt
+    language: en-GB
+    generator: { tool: manim-community 0.22.1, script: media/src/genai_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [cosine-similarity]
+    levels: [highschool, college]
+    use_when: After the learner has computed the cosine of [3, 4] and [4, 3], or when they think a longer vector is more similar.
+  - id: cosine-angle-de
+    kind: video
+    title: "Kosinus-Ähnlichkeit ist ein Winkel"
+    src: media/cosine-angle.de.mp4
+    sha256: 7b0c816bae25b01a8662f5d665dda5d89c32976e176a39d76740cdf9bd7d0d4f
+    bytes: 354609
+    duration_s: 20.3
+    transcript: media/cosine-angle.de.vtt
+    language: de
+    generator: { tool: manim-community 0.22.1, script: media/src/genai_clips.py }
+    license: CC-BY-SA-4.0
+    objectives: [cosine-similarity]
+    levels: [highschool, college]
+    use_when: Same clip in German. After the learner has computed the cosine of [3, 4] and [4, 3], or when they think a longer vector is more similar.
 sources:
   - id: ms-genai-08
     resource: https://github.com/microsoft/generative-ai-for-beginners/tree/main/08-building-search-applications
     title: "Microsoft, Generative AI for Beginners, lesson 8: Building search applications (MIT License)"
 generated: { by: claude/opus, at: 2026-11-05T23:40:00Z }
 status: draft
-version: 0.1.0
+version: 0.2.0
 license: CC-BY-SA-4.0
 ---
 

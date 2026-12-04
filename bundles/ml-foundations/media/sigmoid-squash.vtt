@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.700
+A spam filter computes a score z = −2 + 0.8x, where x counts suspicious words.
+
+2
+00:00:01.700 --> 00:00:04.167
+The sigmoid bends every score into a probability between 0 and 1.
+
+3
+00:00:04.167 --> 00:00:06.500
+No suspicious words: z = −2, so p ≈ 0.12.
+
+4
+00:00:06.500 --> 00:00:12.367
+Each extra word raises z by 0.8. At five words z = 2 and p ≈ 0.88.
+
+5
+00:00:12.367 --> 00:00:18.867
+Far out, p comes close to 0 or 1 but never reaches it: a probability, not a certainty.
