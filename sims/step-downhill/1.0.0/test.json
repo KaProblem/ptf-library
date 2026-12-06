@@ -1,0 +1,63 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "Step downhill"
+    },
+    {
+      "click": "#p button:nth-child(2)"
+    },
+    {
+      "click": "#s1"
+    },
+    {
+      "expectText": "The step goes against the slope"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "step-downhill"
+      }
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "click": "#s5"
+    },
+    {
+      "click": "#s5"
+    },
+    {
+      "click": "#s5"
+    },
+    {
+      "expectText": "Less than 0.1 from the bottom after 16 steps"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "step-downhill"
+      }
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "predicted \"To the left, because the slope is negative\" (wrong)",
+          "16 steps taken"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

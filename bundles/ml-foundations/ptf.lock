@@ -1,9 +1,17 @@
 {
   "lockfileVersion": 1,
   "simulators": {
-    "ptf:sim/gradient-descent-lab": {
+    "ptf:sim/fit-a-line": {
       "version": "1.0.0",
-      "integrity": "sha256-yp+3tSmF8xY4Xo7chovrp4V6TYlqP6Fp9Mqsz6m3pR4="
+      "integrity": "sha256-3tH/VRWtpVAoq4vQq7dxhCyJTyrtoe3g98eVSx6O4a0="
+    },
+    "ptf:sim/pick-a-learning-rate": {
+      "version": "1.0.0",
+      "integrity": "sha256-7+XHTdGychkjKukJokhVeVXJM7XTgTw4akVTAA0wo38="
+    },
+    "ptf:sim/step-downhill": {
+      "version": "1.0.0",
+      "integrity": "sha256-XnvzdhPKPcarrxp2BDZ+fFMr4c8AZGqxZx2EWLw1I6E="
     },
     "ptf:sim/threshold-lab": {
       "version": "1.0.0",

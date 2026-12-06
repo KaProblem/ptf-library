@@ -7,7 +7,7 @@ title: How large language models work
 description: From "guess the next character" to the transformer, built up step by step with hands-on simulators.
 lang: en
 license: CC-BY-SA-4.0
-version: 0.12.0
+version: 0.13.0
 tags: [llm, machine-learning, gpt]
 generated: { by: claude/opus, at: 2026-10-26T12:30:00Z }
 ---
@@ -31,7 +31,7 @@ Python file per step, from the tokenizer to a trained GPT that writes text.
 | Element | Levels | Simulator |
 | --- | --- | --- |
 | [Tokenizer](elements/tokenizer.md) | child, highschool, college | guess-next-character, characters-to-numbers |
-| [Subword tokens](elements/subword-tokens.md) | highschool, college | none (explainer clip) |
+| [Subword tokens](elements/subword-tokens.md) | highschool, college | merge-the-pair |
 | [Training examples, context and batches](elements/training-examples.md) | highschool, college, expert | snippet-examples |
 | [Softmax](elements/softmax.md) | highschool, college, expert | what-follows-h, pair-count-table, row-probabilities, dice-text, temperature-dial |
 | [Cross-entropy loss](elements/cross-entropy.md) | highschool, college, expert | surprise-meter, text-loss, read-more-text |

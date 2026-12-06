@@ -1,0 +1,81 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "A line learns"
+    },
+    {
+      "click": "#p button:nth-child(2)"
+    },
+    {
+      "click": "#e1"
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "click": "#e10"
+    },
+    {
+      "expectText": "the loss levels off above zero"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "fit-a-line"
+      }
+    },
+    {
+      "click": "#e10"
+    },
+    {
+      "click": "#e10"
+    },
+    {
+      "click": "#e10"
+    },
+    {
+      "click": "#e10"
+    },
+    {
+      "click": "#e10"
+    },
+    {
+      "click": "#e10"
+    },
+    {
+      "click": "#e10"
+    },
+    {
+      "click": "#e10"
+    },
+    {
+      "click": "#e10"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "fit-a-line"
+      }
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "(wrong)",
+          "best possible loss"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

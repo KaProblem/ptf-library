@@ -1,0 +1,55 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/fit-a-line",
+  "version": "1.0.0",
+  "title": "A line learns",
+  "description": "Gradient descent on a real small model: a line y = w·x + b is fitted to eight points by minimising the mean squared error. The learner predicts the shape of the loss curve, then trains epoch by epoch and watches the line, the errors and the loss curve, which flattens out above zero.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "gradient-descent",
+    "linear-regression",
+    "mean-squared-error",
+    "loss-curve",
+    "epoch",
+    "convergence"
+  ],
+  "levels": [
+    "highschool",
+    "college"
+  ],
+  "stations": [
+    {
+      "id": "fit-a-line",
+      "title": "A line learns"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "terms": [
+    {
+      "ui": "loss",
+      "means": "loss",
+      "note": "The average squared distance between the line and the points; lower is better."
+    }
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/gradient-descent-lab@1.0.0",
+  "changelog": "First version.",
+  "integrity": "sha256-3tH/VRWtpVAoq4vQq7dxhCyJTyrtoe3g98eVSx6O4a0="
+}

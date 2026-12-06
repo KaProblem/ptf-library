@@ -15,6 +15,9 @@ objectives:
     text: Predict what a too small, a good and a too large learning rate do, and recognise each in a loss curve.
   - id: batches-epochs
     text: Explain batch size, iterations and epochs, compute how many iterations a training run takes, and compare full-batch, stochastic and mini-batch gradient descent.
+terms:
+  introduces: [gradient, gradient descent, learning rate, batch]
+  requires: [loss, validation loss]
 tags: [machine-learning, optimization, gradient-descent, learning-rate, hyperparameters, sgd]
 about:
   - wikidata: Q1199743
@@ -33,21 +36,24 @@ figures:
     objectives: [learning-rate]
     use_when: after the learner has predicted what a large learning rate does, to compare the three cases side by side
 simulators:
-  - ref: ptf:sim/gradient-descent-lab@^1.0.0
-    station: downhill
+  - ref: ptf:sim/step-downhill@^1.0.0
+    station: step-downhill
     levels: [highschool, college]
     role: explore
-    use_when: the learner should feel what a gradient step is by walking down a loss curve one step at a time
-  - ref: ptf:sim/gradient-descent-lab@^1.0.0
-    station: learning-rate
+    note: "College: the update rule is w ← w − α · L′(w) with L′(w) = 2(w − 3); each step multiplies the distance to the minimum by (1 − 2α) = 0.8."
+    use_when: "the learner should feel what a gradient step is by walking down a loss curve one step at a time"
+  - ref: ptf:sim/pick-a-learning-rate@^1.0.0
+    station: pick-a-learning-rate
     levels: [highschool, college]
     role: explore
-    use_when: the learner has predicted what a large or small learning rate does and wants to test it
-  - ref: ptf:sim/gradient-descent-lab@^1.0.0
-    station: fit-line
+    note: "College: the distance to the minimum is multiplied by (1 − 2α) per step, so it shrinks only for 0 < α < 1; at α = 0.5 one step lands on the minimum, which only works because this valley is a perfect parabola."
+    use_when: "the learner should find out what a too small, a good and a too large learning rate do"
+  - ref: ptf:sim/fit-a-line@^1.0.0
+    station: fit-a-line
     levels: [highschool, college]
     role: practice
-    use_when: the learner should watch a line fit itself to data and the loss curve flatten
+    note: "College: the gradients of the mean squared error are ∂L/∂w = (2/n) Σ (y′ − y)·x and ∂L/∂b = (2/n) Σ (y′ − y); the learning rate here is 0.15, and the best possible loss is 0.134."
+    use_when: "the learner should watch a real small model train and the loss curve flatten out above zero"
 media:
   - id: gradient-step
     kind: video
@@ -111,7 +117,7 @@ sources:
     title: "Google for Developers: Machine Learning Crash Course (text CC BY 4.0, code Apache 2.0), module Linear regression: gradient descent, hyperparameters"
 generated: { by: claude/opus, at: 2026-11-06T02:00:00Z }
 status: draft
-version: 0.2.0
+version: 0.3.0
 license: CC-BY-SA-4.0
 ---
 

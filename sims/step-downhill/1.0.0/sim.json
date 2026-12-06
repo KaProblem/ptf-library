@@ -1,0 +1,58 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/step-downhill",
+  "version": "1.0.0",
+  "title": "Step downhill",
+  "description": "Gradient descent on a one-weight loss valley L(w) = (w − 3)². The learner predicts the direction of the first step from the sign of the slope, then takes steps with learning rate 0.1 and sees w, slope and loss on a chart; the steps shrink by themselves near the bottom.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "gradient-descent",
+    "update-step",
+    "slope",
+    "loss"
+  ],
+  "levels": [
+    "highschool",
+    "college"
+  ],
+  "stations": [
+    {
+      "id": "step-downhill",
+      "title": "Step downhill"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "terms": [
+    {
+      "ui": "gradient descent",
+      "means": "gradient descent",
+      "note": "Repeatedly changing the weight a little in the direction that lowers the loss."
+    },
+    {
+      "ui": "learning rate",
+      "means": "learning rate",
+      "note": "The number the slope is multiplied by to get the size of a step."
+    }
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/gradient-descent-lab@1.0.0",
+  "changelog": "First version.",
+  "integrity": "sha256-XnvzdhPKPcarrxp2BDZ+fFMr4c8AZGqxZx2EWLw1I6E="
+}

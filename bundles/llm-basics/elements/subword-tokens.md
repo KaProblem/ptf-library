@@ -34,6 +34,13 @@ requires:
 leads_to:
   - ptf:el/llm-basics/training-examples
 duration_min: { highschool: 15, college: 20 }
+simulators:
+  - ref: ptf:sim/merge-the-pair@^1.0.0
+    station: merge-the-pair
+    levels: [highschool, college]
+    role: explore
+    note: "Same text and same three merges as the worked example in this element (26 → 20 → 15 → 11 tokens). College: this is byte-pair encoding; real tokenizers start from the 256 byte values and merge tens of thousands of times."
+    use_when: "the learner should carry out the first merges themselves, or asks where word pieces come from"
 media:
   - id: bpe-merges
     kind: video
@@ -69,7 +76,7 @@ sources:
     title: "Andrej Karpathy: Let's build the GPT Tokenizer"
 generated: { by: claude/fable-5.2, at: 2026-12-06T12:30:00Z }
 status: draft
-version: 0.1.0
+version: 0.2.0
 license: CC-BY-SA-4.0
 ---
 
