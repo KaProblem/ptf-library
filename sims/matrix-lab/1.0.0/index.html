@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The matrix lab</title>
+<style>
+:root{
+  --bg:#F3F5F7; --surface:#FFFFFF; --ink:#18212E; --muted:#5B6676; --line:#D9DFE6;
+  --accent:#0E6E68; --accent-soft:#D5ECEA; --warn:#C2410C; --warn-soft:#FBE3D6;
+  --f-display:"Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono:ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F151C; --surface:#18212B; --ink:#E6EBF0; --muted:#97A3B2; --line:#2B3744;
+  --accent:#4FC2B8; --accent-soft:#16383A; --warn:#FB8B55; --warn-soft:#3A2218; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F151C; --surface:#18212B; --ink:#E6EBF0; --muted:#97A3B2; --line:#2B3744;
+  --accent:#4FC2B8; --accent-soft:#16383A; --warn:#FB8B55; --warn-soft:#3A2218; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1,h2{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.3rem;font-weight:700}
+p{margin:0;max-width:65ch}
+.eyebrow{font:600 .75rem/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--f-mono)}
+header{display:flex;flex-direction:column;gap:12px}
+.levels{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;align-self:flex-start;background:var(--surface);max-width:100%}
+.levels button{font:600 1rem var(--f-body);border:0;background:transparent;color:var(--muted);padding:10px 16px;min-height:44px;cursor:pointer}
+.levels button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.station{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.station .num{font:600 .8rem var(--f-mono);color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button.btn{font:600 .95rem var(--f-body);min-height:44px;padding:8px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);cursor:pointer}
+button.btn.ghost{background:transparent;color:var(--accent)}
+button.btn[aria-pressed="true"]{background:var(--accent-soft);color:var(--ink)}
+input[type=range]{accent-color:var(--accent);flex:1 1 180px;min-height:44px;min-width:0}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
+label{color:var(--muted);font-size:.95rem}
+.note{color:var(--muted);font-size:.95rem}
+.stat{font:600 1.5rem var(--f-mono);font-variant-numeric:tabular-nums}
+.stats{display:flex;flex-wrap:wrap;gap:24px}
+.stats div{display:flex;flex-direction:column}
+.scroll{overflow-x:auto;max-width:100%}
+.out{font:.95rem/1.5 var(--f-mono);white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px}
+.feedback{border-left:4px solid var(--accent);padding:8px 12px;background:var(--accent-soft);border-radius:4px}
+.feedback.bad{border-color:var(--warn);background:var(--warn-soft)}
+.choices{display:flex;flex-direction:column;gap:8px}
+.choices button{text-align:left;font:1rem var(--f-body);min-height:44px;padding:10px 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.choices button.right{border-color:var(--accent);background:var(--accent-soft)}
+.choices button.wrong{border-color:var(--warn);background:var(--warn-soft)}
+table.grid{border-collapse:collapse;font:.85rem var(--f-mono);font-variant-numeric:tabular-nums}
+table.grid th{color:var(--muted);font-weight:600;padding:4px 6px}
+table.grid td{width:46px;height:40px;text-align:center;border:1px solid var(--line);padding:0}
+table.grid td button{width:100%;height:100%;min-height:40px;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.bars{display:flex;flex-direction:column;gap:4px;font:.9rem var(--f-mono)}
+.bar{display:grid;grid-template-columns:5.5em 1fr 4em;gap:8px;align-items:center}
+.bar .fill{height:18px;background:var(--accent);border-radius:3px;min-width:2px}
+.bar .v{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.tok{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font:1rem var(--f-mono);color:var(--ink);cursor:pointer}
+.tok[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+svg text{font-family:var(--f-mono)}
+details summary{cursor:pointer;font-weight:600;min-height:32px}
+footer{color:var(--muted);font-size:.85rem}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+html:not([lang="de"]) i-de,html[lang="de"] i-en{display:none!important}
+i-en,i-de{font-style:inherit}
+.focus-nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:sticky;bottom:0;background:var(--bg);padding:10px 0;border-top:1px solid var(--line)}
+.focus-nav #focusAll{margin-left:auto}
+.focus-nav button:disabled{opacity:.4;cursor:default}
+body.focused header > :not(.row){display:none}
+body.focused #focusStart{display:none}
+body.focused footer{display:none}
+
+@media (max-width:400px){.station{padding:14px}}
+.predict{display:flex;flex-wrap:wrap;gap:8px}
+.predict button{font:600 1rem var(--f-mono);min-width:64px;min-height:44px;padding:8px 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.predict button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.predict button.right{border-color:var(--accent);background:var(--accent-soft)}
+.predict button.wrong{border-color:var(--warn);background:var(--warn-soft)}
+button:disabled{opacity:.45;cursor:default}
+.take{border-left:4px solid var(--accent);padding:6px 12px}
+.txt{display:flex;flex-wrap:wrap;gap:2px;font:1.15rem var(--f-mono)}
+.txt span{min-width:1.25em;text-align:center;padding:4px 0;border-bottom:3px solid transparent;border-radius:3px}
+.txt span.done{color:var(--muted)}
+.txt span.cur{background:var(--accent-soft);border-bottom-color:var(--accent);font-weight:700}
+table.grid td{width:42px}
+table.grid td.sum{border-style:dashed;color:var(--muted)}
+table.grid tr.hot th{color:var(--accent)}
+table.grid td.hit{background:var(--accent-soft);font-weight:700}
+table.grid td.zero{color:var(--muted)}
+table.mx td{width:38px;font-size:.78rem}
+table.mx td.op{border:0;width:16px;color:var(--muted)}
+table.mx td.x{background:var(--bg)}
+table.mx td.res{width:50px;font-weight:700}
+table.mx tr.sel td.w,table.mx tr.sel td.res{outline:2px solid var(--accent);outline-offset:-2px}
+table.mx td.fut{background:repeating-linear-gradient(45deg,transparent 0 6px,var(--line) 6px 7px)}
+td.leak{outline:2px solid var(--warn);outline-offset:-2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="eyebrow"><i-en>How GPT works · Tables that compute</i-en><i-de>Wie GPT funktioniert · Tabellen, die rechnen</i-de></span>
+  <h1><i-en>The matrix lab</i-en><i-de>Das Matrix-Labor</i-de></h1>
+  <p><i-en>A language model is full of tables of numbers. A table with rows and columns is called a <b>matrix</b>. Here you fill one by hand, turn it into probabilities, and then let a second one do the work of the causal mask.</i-en><i-de>Ein Sprachmodell steckt voller Zahlentabellen. Eine Tabelle mit Zeilen und Spalten heißt <b>Matrix</b>. Hier füllst du eine von Hand, machst Wahrscheinlichkeiten daraus und lässt dann eine zweite die Arbeit der kausalen Maske erledigen.</i-de></p>
+  <div class="levels" role="group" aria-label="Level">
+    <button data-level="1" aria-pressed="true"><i-en>High school</i-en><i-de>Schule</i-de></button><button data-level="2" aria-pressed="false"><i-en>College</i-en><i-de>Studium</i-de></button><button data-level="3" aria-pressed="false"><i-en>Expert</i-en><i-de>Experte</i-de></button>
+  </div>
+</header>
+
+<section class="station" data-station="count-pairs" data-show="1 2 3">
+  <span class="num"><i-en>Station 1 · Fill it yourself</i-en><i-de>Station 1 · Selbst füllen</i-de></span>
+  <h2><i-en>Count pairs into a table</i-en><i-de>Paare in eine Tabelle zählen</i-de></h2>
+  <p><i-en>A <b>pair</b> is a character and the character right after it. Every character except the last starts a pair. The row is the first character, the column the one that follows (␣ is the space).</i-en><i-de>Ein <b>Paar</b> ist ein Zeichen und das Zeichen direkt danach. Jedes Zeichen außer dem letzten beginnt ein Paar. Die Zeile ist das erste Zeichen, die Spalte das, das folgt (␣ ist das Leerzeichen).</i-de></p>
+  <p><b><i-en>Guess first:</i-en><i-de>Erst schätzen:</i-de></b> <i-en>the text has 14 characters. How many pairs will you count?</i-en><i-de>Der Text hat 14 Zeichen. Wie viele Paare wirst du zählen?</i-de></p>
+  <div class="predict" id="p1" role="group" aria-label="Prediction">
+    <button data-fb-en="7 would be right if the pairs did not overlap. They do: the n of “an” is also the first character of the next pair." data-fb-de="7 würde stimmen, wenn sich die Paare nicht überlappen. Sie tun es aber: Das n von „an“ ist zugleich das erste Zeichen des nächsten Paars.">7</button>
+    <button data-ok data-fb-en="Right: 13. Every character except the last one starts a pair." data-fb-de="Richtig: 13. Jedes Zeichen außer dem letzten beginnt ein Paar.">13</button>
+    <button data-fb-en="Almost: the last character has nothing after it, so it starts no pair. 13 pairs." data-fb-de="Fast: Nach dem letzten Zeichen kommt nichts mehr, es beginnt also kein Paar. 13 Paare.">14</button>
+  </div>
+  <p class="feedback" hidden></p>
+  <div class="txt" id="cpText" aria-live="polite"></div>
+  <div class="scroll"><table class="grid" id="cpTable" aria-label="Count table"></table></div>
+  <p class="note" id="cpNote" aria-live="polite"></p>
+  <div class="row"><button class="btn ghost" id="cpRest" disabled><i-en>Count the rest for me</i-en><i-de>Den Rest für mich zählen</i-de></button></div>
+  <p class="take" id="cpTake" hidden><i-en><b>Takeaway:</b> the whole text has become one table. Each row answers one question: what came after this character, and how often?</i-en><i-de><b>Merke:</b> Aus dem ganzen Text ist eine Tabelle geworden. Jede Zeile beantwortet eine Frage: Was kam nach diesem Zeichen, und wie oft?</i-de></p>
+  <p class="note" data-show="2 3"><i-en>With V different characters the table is a V × V matrix: here 5 × 5 = 25 cells, for 65 characters 4,225.</i-en><i-de>Bei V verschiedenen Zeichen ist die Tabelle eine V × V-Matrix: hier 5 × 5 = 25 Felder, bei 65 Zeichen 4.225.</i-de></p>
+</section>
+
+<section class="station" data-station="rows-to-probabilities" data-show="1 2 3">
+  <span class="num"><i-en>Station 2 · Row by row</i-en><i-de>Station 2 · Zeile für Zeile</i-de></span>
+  <h2><i-en>From counts to probabilities</i-en><i-de>Von Zählungen zu Wahrscheinlichkeiten</i-de></h2>
+  <p><i-en>This is the finished count table for “banana bandana”: 13 pairs. Look at row a: after a came n four times and the space once.</i-en><i-de>Das ist die fertige Zähltabelle für „banana bandana“: 13 Paare. Schau auf Zeile a: Nach a kam viermal n und einmal das Leerzeichen.</i-de></p>
+  <p><b><i-en>Guess first:</i-en><i-de>Erst schätzen:</i-de></b> <i-en>the last character is a. How likely is n next?</i-en><i-de>Das letzte Zeichen ist a. Wie wahrscheinlich kommt als Nächstes n?</i-de></p>
+  <div class="predict" id="p2" role="group" aria-label="Prediction">
+    <button data-fb-en="That is 4 out of all 13 pairs. But once the last character is a, only row a counts: 4 out of 5." data-fb-de="Das sind 4 von allen 13 Paaren. Wenn das letzte Zeichen aber a ist, zählt nur Zeile a: 4 von 5.">31 %</button>
+    <button data-ok data-fb-en="Right: 4 out of the 5 times that a was followed by something, so 80 %." data-fb-de="Richtig: 4 von den 5 Malen, in denen auf a etwas folgte, also 80 %.">80 %</button>
+    <button data-fb-en="All 5 would mean n always follows a. Once it was the space: 4 out of 5." data-fb-de="100 % hieße, auf a folgt immer n. Einmal war es das Leerzeichen: 4 von 5.">100 %</button>
+  </div>
+  <p class="feedback" hidden></p>
+  <div class="scroll"><table class="grid" id="rpTable" aria-label="Counts or probabilities"></table></div>
+  <div class="row"><button class="btn" id="rpNorm" disabled><i-en>Divide each row by its sum</i-en><i-de>Jede Zeile durch ihre Summe teilen</i-de></button><button class="btn ghost" id="rpDraw" disabled><i-en>Draw 20 times after a</i-en><i-de>20-mal nach a ziehen</i-de></button></div>
+  <div class="out" id="rpOut" hidden></div>
+  <p class="take" id="rpTake" hidden><i-en><b>Takeaway:</b> every row adds up to 100 % on its own. The last character picks the row, and the next character is drawn from it. A language model does not count; it learns the numbers of such a table.</i-en><i-de><b>Merke:</b> Jede Zeile ergibt für sich 100 %. Das letzte Zeichen wählt die Zeile, und daraus wird das nächste Zeichen gezogen. Ein Sprachmodell zählt nicht, es lernt die Zahlen einer solchen Tabelle.</i-de></p>
+  <p class="note" data-show="2 3"><i-en>As a formula: P[i, j] = N[i, j] / Σ<sub>k</sub> N[i, k]. Row d has one single count, so it says 100 % for a: a table from so little text is very sure about things it saw once.</i-en><i-de>Als Formel: P[i, j] = N[i, j] / Σ<sub>k</sub> N[i, k]. Zeile d hat eine einzige Zählung und sagt deshalb 100 % für a: Eine Tabelle aus so wenig Text ist sich bei Dingen, die sie einmal gesehen hat, sehr sicher.</i-de></p>
+  <pre class="code" data-show="3">P = N.float()
+P = P / P.sum(dim=1, keepdim=True)   # (V, V) / (V, 1): each row sums to 1
+nxt = torch.multinomial(P[ix], 1)    # draw from the row of the last token</pre>
+</section>
+
+<section class="station" data-station="matrix-times-values" data-show="1 2 3">
+  <span class="num"><i-en>Station 3 · One step for all rows</i-en><i-de>Station 3 · Ein Schritt für alle Zeilen</i-de></span>
+  <h2><i-en>A table that gathers</i-en><i-de>Eine Tabelle, die einsammelt</i-de></h2>
+  <p><i-en>Four positions each carry a number (column “x”). The table of <b>weights</b> says how much of each position a row takes: multiply along the row, then add up. A 1 takes the number, a 0 skips it. Rows 1 and 2 are done.</i-en><i-de>Vier Stellen tragen je eine Zahl (Spalte „x“). Die Tabelle der <b>Gewichte</b> sagt, wie viel eine Zeile von jeder Stelle nimmt: entlang der Zeile malnehmen, dann zusammenzählen. Eine 1 nimmt die Zahl, eine 0 lässt sie aus. Zeile 1 und 2 sind fertig.</i-de></p>
+  <div class="scroll"><table class="grid mx" id="mvTable" aria-label="Weights times values"></table></div>
+  <div class="out" id="mvCalc" aria-live="polite"></div>
+  <p><b><i-en>Guess first:</i-en><i-de>Erst schätzen:</i-de></b> <i-en>what does row 3 give?</i-en><i-de>Was ergibt Zeile 3?</i-de></p>
+  <div class="predict" id="p3" role="group" aria-label="Prediction">
+    <button data-mis="only-current-token" data-fb-en="4 is only the number of position 3 itself. Row 3 has three ones: 2 + 6 + 4 = 12." data-fb-de="4 ist nur die Zahl von Stelle 3 selbst. Zeile 3 hat drei Einsen: 2 + 6 + 4 = 12.">4</button>
+    <button data-ok data-fb-en="Right: 1·2 + 1·6 + 1·4 + 0·8 = 12. The 0 keeps position 4, the future, out." data-fb-de="Richtig: 1·2 + 1·6 + 1·4 + 0·8 = 12. Die 0 hält Stelle 4, die Zukunft, draußen.">12</button>
+    <button data-mis="attention-sees-future" data-fb-en="20 is the sum of all four. Row 3 has a 0 in column 4, so the 8 is skipped: 12." data-fb-de="20 ist die Summe aller vier. Zeile 3 hat in Spalte 4 eine 0, die 8 wird also ausgelassen: 12.">20</button>
+  </div>
+  <p class="feedback" hidden></p>
+  <div class="row" role="group" aria-label="Weights">
+    <button class="btn ghost" data-preset="tri" aria-pressed="true" disabled><i-en>Triangle of ones</i-en><i-de>Dreieck aus Einsen</i-de></button>
+    <button class="btn ghost" data-preset="avg" aria-pressed="false" disabled><i-en>Divide each row by its sum</i-en><i-de>Jede Zeile durch ihre Summe</i-de></button>
+    <button class="btn ghost" data-preset="all" aria-pressed="false" disabled><i-en>Ones everywhere</i-en><i-de>Überall Einsen</i-de></button>
+  </div>
+  <p class="take" id="mvTake" hidden><i-en><b>Takeaway:</b> the triangle of ones adds up the past, and dividing each row by its sum turns that into the average of the past. One table does it for every position at once. Tap a result to see its sum.</i-en><i-de><b>Merke:</b> Das Dreieck aus Einsen summiert die Vergangenheit, und jede Zeile durch ihre Summe geteilt macht daraus den Mittelwert der Vergangenheit. Eine Tabelle erledigt das für alle Stellen auf einmal. Tipp ein Ergebnis an, um seine Rechnung zu sehen.</i-de></p>
+  <p class="note" data-show="2 3"><i-en>This is a matrix multiplication: weights (4 × 4) times x (4 × 1) gives 4 × 1. In the model each position carries C numbers instead of one, and the same weights work on all of them: (T × T) times (T × C) gives (T × C).</i-en><i-de>Das ist eine Matrixmultiplikation: Gewichte (4 × 4) mal x (4 × 1) ergibt 4 × 1. Im Modell trägt jede Stelle C Zahlen statt einer, und dieselben Gewichte wirken auf alle: (T × T) mal (T × C) ergibt (T × C).</i-de></p>
+  <pre class="code" data-show="3">wei = torch.tril(torch.ones(T, T))        # triangle of ones
+wei = wei / wei.sum(1, keepdim=True)      # each row sums to 1
+out = wei @ x                             # (T, T) @ (B, T, C) -> (B, T, C)</pre>
+</section>
+
+<section class="station" data-station="mask-softmax-matrix" data-show="1 2 3">
+  <span class="num"><i-en>Station 4 · Three steps, whole table</i-en><i-de>Station 4 · Drei Schritte, ganze Tabelle</i-de></span>
+  <h2><i-en>Scores, mask, softmax</i-en><i-de>Punkte, Maske, Softmax</i-de></h2>
+  <p><i-en>Even weights treat every earlier position alike. A model wants to choose. It starts from a table of <b>scores</b> (higher = more interesting), the <b>causal mask</b> sets every future cell to −∞, and <b>softmax</b> turns each row into weights that add up to 100 %.</i-en><i-de>Gleiche Gewichte behandeln jede frühere Stelle gleich. Ein Modell will auswählen. Es beginnt mit einer Tabelle von <b>Punkten</b> (Scores; höher = interessanter), die <b>kausale Maske</b> setzt jedes Zukunftsfeld auf −∞, und <b>Softmax</b> macht aus jeder Zeile Gewichte, die zusammen 100 % ergeben.</i-de></p>
+  <div class="row" role="group" aria-label="Step">
+    <button class="btn ghost" data-step="1" aria-pressed="true"><i-en>1 Scores</i-en><i-de>1 Punkte</i-de></button>
+    <button class="btn ghost" data-step="2" aria-pressed="false"><i-en>2 Mask</i-en><i-de>2 Maske</i-de></button>
+    <button class="btn ghost" data-step="3" aria-pressed="false" disabled><i-en>3 Softmax</i-en><i-de>3 Softmax</i-de></button>
+  </div>
+  <div class="scroll"><table class="grid mx" id="msTable" aria-label="Scores, mask, weights"></table></div>
+  <p class="note" id="msNote" aria-live="polite"></p>
+  <p><b><i-en>Guess before step 3:</i-en><i-de>Vor Schritt 3 schätzen:</i-de></b> <i-en>row 1 has the lowest score of the table, −1. Which weight does softmax give that cell?</i-en><i-de>Zeile 1 hat mit −1 die niedrigste Punktzahl der Tabelle. Welches Gewicht gibt Softmax diesem Feld?</i-de></p>
+  <div class="predict" id="p4" role="group" aria-label="Prediction">
+    <button data-mis="softmax-makes-zeros" data-fb-en="No: softmax shares 100 % among the open cells of a row. Row 1 has one open cell, so it gets everything, whatever its score." data-fb-de="Nein: Softmax verteilt 100 % auf die offenen Felder einer Zeile. Zeile 1 hat ein offenes Feld, also bekommt es alles, egal mit welcher Punktzahl.">0 %</button>
+    <button data-fb-en="The cells are not treated alike across rows. Softmax works inside one row, and row 1 has only one open cell: 100 %." data-fb-de="Die Felder werden nicht über Zeilen hinweg verglichen. Softmax arbeitet innerhalb einer Zeile, und Zeile 1 hat nur ein offenes Feld: 100 %.">25 %</button>
+    <button data-ok data-fb-en="Right. Softmax compares scores only inside a row. Row 1 has a single open cell, so it gets 100 %, whatever its score." data-fb-de="Richtig. Softmax vergleicht Punkte nur innerhalb einer Zeile. Zeile 1 hat ein einziges offenes Feld, also bekommt es 100 %, egal mit welcher Punktzahl.">100 %</button>
+  </div>
+  <p class="feedback" hidden></p>
+  <div class="row"><button class="btn ghost" id="msZero" aria-pressed="false"><i-en>Set all scores to 0</i-en><i-de>Alle Punkte auf 0</i-de></button></div>
+  <p class="take" id="msTake" hidden><i-en><b>Takeaway:</b> the mask decides who may be read, the scores decide how much. With all scores at 0 you get the plain average of station 3 back.</i-en><i-de><b>Merke:</b> Die Maske entscheidet, wer gelesen werden darf, die Punkte entscheiden, wie stark. Mit allen Punkten auf 0 kommt wieder der einfache Mittelwert aus Station 3 heraus.</i-de></p>
+  <p class="note" data-show="2 3"><i-en>Softmax per row: weight = e<sup>score</sup> divided by the sum of e<sup>score</sup> over the row. e<sup>−∞</sup> = 0, so a masked cell gets exactly 0; a score of 0 would not block it, because e<sup>0</sup> = 1.</i-en><i-de>Softmax pro Zeile: Gewicht = e<sup>Punkte</sup> geteilt durch die Summe von e<sup>Punkte</sup> über die Zeile. e<sup>−∞</sup> = 0, ein maskiertes Feld bekommt also genau 0; eine Punktzahl von 0 würde es nicht sperren, denn e<sup>0</sup> = 1.</i-de></p>
+  <pre class="code" data-show="3">wei = scores.masked_fill(tril == 0, float("-inf"))
+wei = F.softmax(wei, dim=-1)     # each row sums to 1
+out = wei @ x</pre>
+</section>
+
+<section class="station" data-station="check" data-show="1 2 3">
+  <span class="num"><i-en>Check yourself</i-en><i-de>Prüf dich</i-de></span>
+  <h2><i-en>Two short questions</i-en><i-de>Zwei kurze Fragen</i-de></h2>
+  <p><i-en>One row of a count table reads 2, 1, 1. How likely is the first column?</i-en><i-de>Eine Zeile einer Zähltabelle lautet 2, 1, 1. Wie wahrscheinlich ist die erste Spalte?</i-de></p>
+  <div class="choices">
+    <button data-fb-en="A third would be right for three equal counts. Here the first column has 2 of the 4 counts." data-fb-de="Ein Drittel würde bei drei gleichen Zählungen stimmen. Hier hat die erste Spalte 2 der 4 Zählungen.">33 %</button>
+    <button data-ok data-fb-en="Right: 2 out of 2 + 1 + 1 = 4." data-fb-de="Richtig: 2 von 2 + 1 + 1 = 4.">50 %</button>
+    <button data-fb-en="2 is the count. A probability is the count divided by the sum of its row: 2 / 4." data-fb-de="2 ist die Zählung. Eine Wahrscheinlichkeit ist die Zählung geteilt durch die Summe ihrer Zeile: 2 / 4.">2</button>
+  </div>
+  <p class="feedback" hidden></p>
+  <p><i-en>A row of weights reads 50 %, 50 %, 0 %, 0 %. The positions carry 4, 8, 1, 3. What does the row give?</i-en><i-de>Eine Gewichtszeile lautet 50 %, 50 %, 0 %, 0 %. Die Stellen tragen 4, 8, 1, 3. Was ergibt die Zeile?</i-de></p>
+  <div class="choices">
+    <button data-mis="attention-sees-future" data-fb-en="4 is the average of all four numbers. The last two have weight 0: 0.5·4 + 0.5·8 = 6." data-fb-de="4 ist der Mittelwert aller vier Zahlen. Die letzten beiden haben Gewicht 0: 0,5·4 + 0,5·8 = 6.">4</button>
+    <button data-ok data-fb-en="Right: 0.5·4 + 0.5·8 + 0·1 + 0·3 = 6." data-fb-de="Richtig: 0,5·4 + 0,5·8 + 0·1 + 0·3 = 6.">6</button>
+    <button data-mis="only-current-token" data-fb-en="8 is only the second number. The row takes half of the first and half of the second: 6." data-fb-de="8 ist nur die zweite Zahl. Die Zeile nimmt die Hälfte der ersten und die Hälfte der zweiten: 6.">8</button>
+  </div>
+  <p class="feedback" hidden></p>
+</section>
+<footer><i-en>Simulator "The matrix lab"</i-en><i-de>Simulator „Das Matrix-Labor“</i-de> · Personal Tutor Format</footer>
+</div>
+
+<script src="ptf-sim.js"></script>
+<script>
+const SIM_ID = "ptf:sim/matrix-lab", SIM_VERSION = "1.0.0";
+const SIM_LOCALES = ["en", "de"];
+const PTF_LEVELS = {"1": "highschool", "2": "college", "3": "expert"};
+/* Shared PTF glue: levels, stations, snapshot (SIMULATOR-SPEC.md §4) */
+function setLevel(l){
+  document.querySelectorAll(".levels button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.level===l));
+  CURRENT_LEVEL=l;
+  if (FOCUS && !stationsAtLevel().includes(FOCUS)) FOCUS = stationsAtLevel()[0] || null;
+  applyVisibility();
+}
+const stationsAtLevel = () => [...document.querySelectorAll("section[data-station]")].filter(s => s.dataset.show.split(" ").includes(CURRENT_LEVEL)).map(s => s.dataset.station);
+/* Focus mode (SIMULATOR-SPEC.md §4.7): one station at a time with Back / Next. */
+let FOCUS = null;
+function applyVisibility() {
+  document.querySelectorAll("[data-show]").forEach(s => {
+    const lvl = s.dataset.show.split(" ").includes(CURRENT_LEVEL);
+    s.hidden = !lvl || (FOCUS !== null && s.matches("section[data-station]") && s.dataset.station !== FOCUS);
+  });
+  document.body.classList.toggle("focused", FOCUS !== null);
+  const nav = document.getElementById("focusNav");
+  if (!nav) return;
+  nav.hidden = FOCUS === null;
+  if (FOCUS === null) return;
+  const list = stationsAtLevel(), i = list.indexOf(FOCUS);
+  document.getElementById("focusBack").disabled = i <= 0;
+  document.getElementById("focusNext").disabled = i >= list.length - 1;
+  document.getElementById("focusPos").textContent = `${i + 1} / ${list.length}`;
+}
+function setFocus(id) { FOCUS = id; applyVisibility(); }
+function moveFocus(step) {
+  const list = stationsAtLevel(), i = list.indexOf(FOCUS), next = list[i + step];
+  if (!next) return;
+  setFocus(next);
+  ptf.event("experienced", { station: next, level: PTF_LEVELS[CURRENT_LEVEL], data: { focus: next } });
+  window.scrollTo({ top: 0, behavior: "auto" });
+}
+(function buildFocusNav() {
+  const nav = document.createElement("nav");
+  nav.id = "focusNav"; nav.className = "focus-nav"; nav.hidden = true;
+  nav.setAttribute("aria-label", "Stations");
+  nav.innerHTML = `<button class="btn ghost" id="focusBack"><i-en>Back</i-en><i-de>Zurück</i-de></button><span class="mono note" id="focusPos"></span><button class="btn" id="focusNext"><i-en>Next</i-en><i-de>Weiter</i-de></button><button class="btn ghost" id="focusAll"><i-en>Show all</i-en><i-de>Alles zeigen</i-de></button>`;
+  const footer = document.querySelector(".wrap > footer");
+  footer ? footer.before(nav) : document.querySelector(".wrap").append(nav);
+  nav.querySelector("#focusBack").onclick = () => moveFocus(-1);
+  nav.querySelector("#focusNext").onclick = () => moveFocus(1);
+  nav.querySelector("#focusAll").onclick = () => setFocus(null);
+  const start = document.createElement("button");
+  start.id = "focusStart"; start.className = "btn ghost";
+  start.innerHTML = "<i-en>Step by step</i-en><i-de>Schritt für Schritt</i-de>";
+  start.onclick = () => { setFocus(stationsAtLevel()[0]); ptf.event("experienced", { station: FOCUS, data: { focus: FOCUS } }); };
+  const levels = document.querySelector("header .levels");
+  const row = document.createElement("div"); row.className = "row";
+  levels.before(row); row.append(levels, start);
+})();
+let CURRENT_LEVEL="1", LOCALE="en", READY=false;
+/* UI language (en, de): static text as <i-en>/<i-de> pairs, dynamic text via L(en, de). */
+const L = (en, de) => LOCALE === "de" ? de : en;
+const fmt = (x, d = 2) => x.toLocaleString(LOCALE === "de" ? "de-DE" : "en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+/* Each simulator declares SIM_LOCALES (matching "lang" in sim.json); unsupported locales fall back to English. */
+function setLocale(loc) {
+  LOCALE = /^de/i.test(loc || "") && SIM_LOCALES.includes("de") ? "de" : "en";
+  document.documentElement.lang = LOCALE;
+  if (READY && typeof rerender === "function") rerender();
+}
+setLocale(navigator.language);
+const completed=new Set();
+const ptf = PTF.connect({
+  id: SIM_ID, version: SIM_VERSION, defaultLevel: PTF_LEVELS["1"],
+  onInit(ctx) {
+    if (ctx.locale) setLocale(ctx.locale);
+    const lvl = ctx.level || (ctx.state && ctx.state.level);
+    if (lvl) applyLevel(lvl);
+    if (ctx.station) gotoStation(ctx.station, { focus: ctx.focus === true });
+  },
+  onSetLevel: applyLevel,
+  onGoto: gotoStation,
+  snapshot() {
+    const shown = [...document.querySelectorAll("[data-station]")].filter(s => !s.hidden).map(s => s.dataset.station);
+    const parts = [`Level: ${PTF_LEVELS[CURRENT_LEVEL]}`, `UI language: ${LOCALE}`, `Visible stations: ${shown.join(", ")}`];
+    if (FOCUS) parts.push(`Focus mode on station: ${FOCUS}`);
+    if (completed.size) parts.push(`Completed: ${[...completed].join(", ")}`);
+    if (typeof simSnapshot === "function") parts.push(simSnapshot());
+    return parts.join(". ");
+  }
+});
+function applyLevel(level) {
+  const n = Object.keys(PTF_LEVELS).find(k => PTF_LEVELS[k] === level);
+  if (n) setLevel(n);
+}
+function gotoStation(id, opts) {
+  const s = id ? document.querySelector(`section[data-station="${id}"]`) : null;
+  if (opts && opts.focus === false) setFocus(null);
+  if (!s) return;
+  if (!s.dataset.show.split(" ").includes(CURRENT_LEVEL)) setLevel(s.dataset.show.split(" ")[0]);
+  if (opts && opts.focus === true) { setFocus(id); window.scrollTo({ top: 0, behavior: "auto" }); return; }
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  s.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+}
+document.querySelectorAll(".levels button").forEach(b => b.addEventListener("click", () => {
+  setLevel(b.dataset.level);
+  const level = PTF_LEVELS[b.dataset.level];
+  ptf.event("level_changed", { level });
+  ptf.saveState({ level });
+}));
+function answered(station, correct, misconception, response) {
+  const result = { correct };
+  if (misconception && !correct) result.misconception = misconception;
+  if (response !== undefined) result.response = String(response);
+  ptf.event("answered", { station, level: PTF_LEVELS[CURRENT_LEVEL], result });
+}
+function done(station) {
+  if (completed.has(station)) return;
+  completed.add(station);
+  ptf.stationCompleted(station, { level: PTF_LEVELS[CURRENT_LEVEL] });
+}
+/* Multiple-choice boxes: <div class="choices"> with buttons carrying data-ok / data-mis / data-fb-en / data-fb-de,
+   followed by <p class="feedback" hidden>. A station completes when all its visible boxes are answered correctly. Call initChoices() once the DOM is built. */
+function initChoices() {
+document.querySelectorAll("[data-station] .choices").forEach(box => {
+  const sec = box.closest("[data-station]"), station = sec.dataset.station, fb = box.nextElementSibling;
+  box.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    const ok = b.hasAttribute("data-ok");
+    box.querySelectorAll("button").forEach(x => x.classList.remove("right", "wrong"));
+    b.classList.add(ok ? "right" : "wrong");
+    if (fb && fb.classList.contains("feedback")) { fb.hidden = false; fb.classList.toggle("bad", !ok); fb.textContent = (LOCALE === "de" ? b.dataset.fbDe : b.dataset.fbEn) || L(ok ? "Right." : "Not quite.", ok ? "Richtig." : "Nicht ganz."); }
+    answered(station, ok, b.dataset.mis, (b.querySelector(LOCALE === "de" ? "i-de" : "i-en") || b).textContent.trim());
+    if (ok) box.dataset.solved = "1";
+    if ([...sec.querySelectorAll(".choices")].filter(x => !x.closest("[hidden]")).every(x => x.dataset.solved)) done(station);
+  }));
+});
+}
+setLevel("1");
+
+const $ = id => document.getElementById(id);
+/* Predictions (SIMULATOR-SPEC.md §7 rule 5): picking gives no hint; judge(id) marks the pick after the result. */
+const PICK = {};
+function initPredict(id, onPick) {
+  const box = $(id);
+  box.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    if (box.dataset.judged) return;
+    box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    PICK[id] = b.textContent.trim();
+    onPick();
+  }));
+}
+function judge(id, station) {
+  const box = $(id), b = box.querySelector('button[aria-pressed="true"]'), fb = box.nextElementSibling;
+  if (!b || box.dataset.judged) return;
+  box.dataset.judged = "1";
+  const ok = b.hasAttribute("data-ok");
+  b.classList.add(ok ? "right" : "wrong");
+  if (!ok) box.querySelector("[data-ok]").classList.add("right");
+  fb.hidden = false; fb.classList.toggle("bad", !ok); fb.dataset.from = id;
+  fb.textContent = LOCALE === "de" ? b.dataset.fbDe : b.dataset.fbEn;
+  PICK[id + "ok"] = ok;
+  answered(station, ok, b.dataset.mis, b.textContent.trim());
+}
+function refreshFeedback() {
+  document.querySelectorAll(".feedback[data-from]").forEach(fb => {
+    const b = $(fb.dataset.from).querySelector('button[aria-pressed="true"]');
+    if (b) fb.textContent = LOCALE === "de" ? b.dataset.fbDe : b.dataset.fbEn;
+  });
+}
+const pct = x => fmt(x * 100, 0) + " %";
+
+/* Stations 1 and 2: the count table of a short text */
+const TEXT = "banana bandana", CH = ["a", "b", "d", "n", " "], V = CH.length;
+const show = c => c === " " ? "␣" : c;
+const PAIRS = [...TEXT].slice(0, -1).map((c, i) => [CH.indexOf(c), CH.indexOf(TEXT[i + 1])]);
+const FULL = CH.map(() => CH.map(() => 0));
+PAIRS.forEach(([i, j]) => FULL[i][j]++);
+const rowSum = r => r.reduce((a, b) => a + b, 0);
+
+let cpCounts = CH.map(() => CH.map(() => 0)), cpPos = 0, cpWrong = 0, cpMsg = null, cpAuto = false;
+function headRow(extra) {
+  return `<tr><th></th>${CH.map(c => `<th scope="col">${show(c)}</th>`).join("")}${extra || ""}</tr>`;
+}
+function renderCp() {
+  const end = cpPos >= PAIRS.length, open = !!PICK.p1 && !end;
+  $("cpText").innerHTML = [...TEXT].map((c, i) =>
+    `<span class="${!end && (i === cpPos || i === cpPos + 1) ? "cur" : i < cpPos ? "done" : ""}">${show(c)}</span>`).join("");
+  let h = headRow();
+  CH.forEach((c, i) => {
+    h += `<tr><th scope="row">${show(c)}</th>` + CH.map((d, j) =>
+      `<td class="${cpCounts[i][j] ? "hit" : ""}"><button data-c="${i},${j}" ${open ? "" : "disabled"} aria-label="${L(`Row ${show(c)}, column ${show(d)}`, `Zeile ${show(c)}, Spalte ${show(d)}`)}: ${cpCounts[i][j]}">${cpCounts[i][j] || ""}</button></td>`).join("") + "</tr>";
+  });
+  $("cpTable").innerHTML = h;
+  $("cpRest").disabled = !open || cpPos < 3;
+  $("cpTake").hidden = !end;
+  let n;
+  if (end) n = L(`Done: ${PAIRS.length} pairs counted.`, `Fertig: ${PAIRS.length} Paare gezählt.`);
+  else if (!PICK.p1) n = L("Pick your guess, then tap the cell for the marked pair.", "Wähl deine Schätzung, dann tipp das Feld für das markierte Paar an.");
+  else {
+    const [i, j] = PAIRS[cpPos], pair = `“${show(CH[i])}${show(CH[j])}”`;
+    n = (cpMsg ? L(cpMsg[0], cpMsg[1]) + " " : "") + L(`Pair ${cpPos + 1} of ${PAIRS.length}: ${pair}. Tap its cell.`, `Paar ${cpPos + 1} von ${PAIRS.length}: ${pair}. Tipp sein Feld an.`) +
+      (cpPos < 3 ? "" : L(" From here you may let the rest be counted.", " Ab hier kannst du den Rest zählen lassen."));
+  }
+  $("cpNote").textContent = n;
+}
+function cpFinish() { judge("p1", "count-pairs"); done("count-pairs"); }
+$("cpTable").addEventListener("click", e => {
+  const b = e.target.closest("button[data-c]"); if (!b || b.disabled) return;
+  const [r, c] = b.dataset.c.split(",").map(Number), [i, j] = PAIRS[cpPos], ok = r === i && c === j;
+  const name = `${show(CH[i])}${show(CH[j])}`;
+  if (ok) { cpCounts[i][j]++; cpPos++; cpMsg = ["Right.", "Richtig."]; }
+  else {
+    cpWrong++;
+    cpMsg = r === j && c === i && i !== j
+      ? ["Other way round: the row is the first character, the column the one after it.", "Andersherum: Die Zeile ist das erste Zeichen, die Spalte das danach."]
+      : [`Not this cell: row ${show(CH[i])} (first character), column ${show(CH[j])} (the one after it).`, `Nicht dieses Feld: Zeile ${show(CH[i])} (erstes Zeichen), Spalte ${show(CH[j])} (das danach).`];
+  }
+  answered("count-pairs", ok, undefined, `pair ${name} -> row ${show(CH[r])}, column ${show(CH[c])}`);
+  renderCp();
+  if (cpPos >= PAIRS.length) cpFinish();
+});
+$("cpRest").onclick = () => {
+  for (; cpPos < PAIRS.length; cpPos++) cpCounts[PAIRS[cpPos][0]][PAIRS[cpPos][1]]++;
+  cpAuto = true; cpMsg = null; renderCp(); cpFinish();
+};
+initPredict("p1", () => renderCp());
+
+let rpProb = false, rpDraws = null;
+function renderRp() {
+  let h = headRow(`<th scope="col">${L("Sum", "Summe")}</th>`);
+  CH.forEach((c, i) => {
+    const s = rowSum(FULL[i]);
+    h += `<tr class="${i === 0 ? "hot" : ""}"><th scope="row">${show(c)}</th>` + FULL[i].map(n => {
+      const p = n / s, bg = rpProb && n ? `background:color-mix(in srgb, var(--accent) ${Math.round(12 + p * 60)}%, transparent)` : "";
+      return `<td class="${n ? "" : "zero"}" style="${bg}">${rpProb ? fmt(p * 100, 0) + "%" : n}</td>`;
+    }).join("") + `<td class="sum">${rpProb ? "100%" : s}</td></tr>`;
+  });
+  $("rpTable").innerHTML = h;
+  $("rpNorm").innerHTML = rpProb ? L("Show counts again", "Wieder Zählungen zeigen") : L("Divide each row by its sum", "Jede Zeile durch ihre Summe teilen");
+  $("rpNorm").disabled = !PICK.p2;
+  $("rpDraw").disabled = !PICK.p2ok && PICK.p2ok !== false;
+  $("rpTake").hidden = PICK.p2ok === undefined;
+  $("rpOut").hidden = !rpDraws;
+  if (rpDraws) $("rpOut").textContent = L(`20 draws after a: ${rpDraws.seq}\nn: ${rpDraws.n} times, ␣: ${rpDraws.sp} times. Expected about 16 and 4; every draw is chance.`,
+    `20 Züge nach a: ${rpDraws.seq}\nn: ${rpDraws.n}-mal, ␣: ${rpDraws.sp}-mal. Erwartet etwa 16 und 4; jeder Zug ist Zufall.`);
+}
+$("rpNorm").onclick = () => {
+  rpProb = !rpProb;
+  if (rpProb) { judge("p2", "rows-to-probabilities"); done("rows-to-probabilities"); }
+  renderRp();
+};
+$("rpDraw").onclick = () => {
+  const p = FULL[0].map(n => n / rowSum(FULL[0])), out = [];
+  for (let k = 0; k < 20; k++) { let r = Math.random(), j = 0; while (j < V - 1 && r >= p[j]) { r -= p[j]; j++; } out.push(j); }
+  rpDraws = { seq: out.map(j => show(CH[j])).join(" "), n: out.filter(j => CH[j] === "n").length, sp: out.filter(j => CH[j] === " ").length };
+  ptf.event("experienced", { station: "rows-to-probabilities", data: { draws_after_a: { n: rpDraws.n, space: rpDraws.sp } } });
+  renderRp();
+};
+initPredict("p2", () => renderRp());
+
+/* Stations 3 and 4: weights times values */
+const X = [2, 6, 4, 8], T = X.length;
+const PRESETS = {
+  tri: (i, j) => j <= i ? 1 : 0,
+  avg: (i, j) => j <= i ? 1 / (i + 1) : 0,
+  all: () => 1
+};
+const PRESET_NAMES = { tri: "triangle of ones", avg: "triangle with each row divided by its sum", all: "ones everywhere" };
+let mvPreset = "tri", mvSel = 1, mvOpen = false, mvSeen = new Set(["tri"]);
+const frac = w => w === 0 ? "0" : w === 1 ? "1" : "1/" + Math.round(1 / w);
+const num = x => Number.isInteger(x) ? String(x) : fmt(x, 2);
+function mvRow(i) { return [...Array(T).keys()].map(j => PRESETS[mvPreset](i, j)); }
+function mvOut(i) { return Math.round(mvRow(i).reduce((a, w, j) => a + w * X[j], 0) * 1000) / 1000; }
+function renderMv() {
+  let h = `<tr><th></th>${X.map((_, j) => `<th scope="col">${j + 1}</th>`).join("")}<td class="op"></td><th scope="col">x</th><td class="op"></td><th scope="col">${L("Result", "Ergebnis")}</th></tr>`;
+  for (let i = 0; i < T; i++) {
+    const known = mvOpen || i < 2, w = mvRow(i);
+    h += `<tr class="${i === mvSel ? "sel" : ""}"><th scope="row">${i + 1}</th>` +
+      w.map((v, j) => `<td class="w ${v === 0 ? "zero" : ""} ${mvPreset === "all" && j > i ? "leak" : ""}">${frac(v)}</td>`).join("") +
+      `<td class="op">·</td><td class="x">${X[i]}</td><td class="op">=</td>` +
+      `<td class="res"><button data-r="${i}" ${known ? "" : "disabled"} aria-label="${L(`Result of row ${i + 1}`, `Ergebnis von Zeile ${i + 1}`)}">${known ? num(mvOut(i)) : "?"}</button></td></tr>`;
+  }
+  $("mvTable").innerHTML = h;
+  const w = mvRow(mvSel);
+  $("mvCalc").textContent = L(`Row ${mvSel + 1}: `, `Zeile ${mvSel + 1}: `) + w.map((v, j) => `${frac(v)}·${X[j]}`).join(" + ") + ` = ${num(mvOut(mvSel))}` +
+    (mvPreset === "all" && mvOpen ? L("\nEvery row now reads all four positions, also the later ones: the future leaks in.", "\nJede Zeile liest jetzt alle vier Stellen, auch die späteren: Die Zukunft sickert herein.")
+      : mvPreset === "avg" ? L("\nEach result is the average of the position and everything before it.", "\nJedes Ergebnis ist der Mittelwert aus der Stelle und allem davor.") : "");
+  document.querySelectorAll("[data-preset]").forEach(b => { b.disabled = !mvOpen; b.setAttribute("aria-pressed", b.dataset.preset === mvPreset); });
+  $("mvTake").hidden = !mvOpen;
+}
+$("mvTable").addEventListener("click", e => { const b = e.target.closest("button[data-r]"); if (!b || b.disabled) return; mvSel = +b.dataset.r; renderMv(); });
+document.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => {
+  mvPreset = b.dataset.preset; mvSeen.add(mvPreset);
+  ptf.event("experienced", { station: "matrix-times-values", data: { weights: PRESET_NAMES[mvPreset], results: X.map((_, i) => mvOut(i)) } });
+  renderMv();
+  if (mvPreset === "avg") done("matrix-times-values");
+}));
+initPredict("p3", () => { mvOpen = true; mvSel = 2; judge("p3", "matrix-times-values"); renderMv(); });
+
+const SCORES = [[-1, 2, 0, 1], [1, 1, 3, 0], [0, 2, 0, 1], [1, 0, 1, 3]];
+let msStep = 1, msZero = false;
+function softmax(a) { const m = Math.max(...a), e = a.map(x => Math.exp(x - m)), s = e.reduce((x, y) => x + y, 0); return e.map(x => x / s); }
+const msScore = (i, j) => msZero ? 0 : SCORES[i][j];
+function msWeights(i) { const p = softmax([...Array(i + 1).keys()].map(j => msScore(i, j))); return [...Array(T).keys()].map(j => j <= i ? p[j] : 0); }
+function msOut(i) { return msWeights(i).reduce((a, w, j) => a + w * X[j], 0); }
+function renderMs() {
+  const s3 = msStep === 3;
+  let h = `<tr><th></th>${X.map((_, j) => `<th scope="col">${j + 1}</th>`).join("")}${s3 ? `<td class="op"></td><th scope="col">x</th><td class="op"></td><th scope="col">${L("Result", "Ergebnis")}</th>` : ""}</tr>`;
+  for (let i = 0; i < T; i++) {
+    const w = msWeights(i);
+    h += `<tr><th scope="row">${i + 1}</th>` + [...Array(T).keys()].map(j => {
+      const fut = j > i;
+      if (msStep === 1) return `<td class="w">${String(msScore(i, j)).replace("-", "−")}</td>`;
+      if (msStep === 2) return `<td class="w ${fut ? "fut zero" : ""}">${fut ? "−∞" : String(msScore(i, j)).replace("-", "−")}</td>`;
+      return `<td class="w ${fut ? "fut zero" : ""}" style="${fut ? "" : `background:color-mix(in srgb, var(--accent) ${Math.round(12 + w[j] * 60)}%, transparent)`}">${fmt(w[j] * 100, 0)}%</td>`;
+    }).join("") + (s3 ? `<td class="op">·</td><td class="x">${X[i]}</td><td class="op">=</td><td class="res">${fmt(msOut(i), 2)}</td>` : "") + "</tr>";
+  }
+  $("msTable").innerHTML = h;
+  document.querySelectorAll("[data-step]").forEach(b => { b.setAttribute("aria-pressed", +b.dataset.step === msStep); if (b.dataset.step === "3") b.disabled = !PICK.p4; });
+  $("msZero").setAttribute("aria-pressed", msZero);
+  $("msZero").innerHTML = msZero ? L("Bring the scores back", "Punkte zurückholen") : L("Set all scores to 0", "Alle Punkte auf 0");
+  $("msTake").hidden = PICK.p4ok === undefined;
+  $("msNote").textContent = msStep === 1 ? L("Step 1: one score for every pair of positions, also for the future ones (top right).", "Schritt 1: eine Punktzahl für jedes Paar von Stellen, auch für die zukünftigen (oben rechts).")
+    : msStep === 2 ? L("Step 2: every cell above the diagonal is the future and is set to −∞.", "Schritt 2: Jedes Feld über der Diagonale ist Zukunft und wird auf −∞ gesetzt.")
+    : msZero ? L("Step 3 with equal scores: even weights. The results 2, 4, 4, 5 are the averages of the past.", "Schritt 3 mit gleichen Punkten: gleichmäßige Gewichte. Die Ergebnisse 2, 4, 4, 5 sind die Mittelwerte der Vergangenheit.")
+    : L("Step 3: each row adds up to 100 %. Row 3 puts 79 % on position 2, its highest score; the future stays at 0 %.", "Schritt 3: Jede Zeile ergibt 100 %. Zeile 3 legt 79 % auf Stelle 2, ihre höchste Punktzahl; die Zukunft bleibt bei 0 %.");
+}
+document.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => {
+  msStep = +b.dataset.step;
+  if (msStep === 3) { judge("p4", "mask-softmax-matrix"); done("mask-softmax-matrix"); }
+  renderMs();
+}));
+$("msZero").onclick = () => {
+  msZero = !msZero;
+  ptf.event("experienced", { station: "mask-softmax-matrix", data: { all_scores_zero: msZero, step: msStep } });
+  renderMs();
+};
+initPredict("p4", () => renderMs());
+
+function simSnapshot() {
+  const said = (id, what) => PICK[id] ? `${what}: predicted ${PICK[id]}${PICK[id + "ok"] === undefined ? " (not judged yet)" : PICK[id + "ok"] ? " (right)" : " (wrong)"}` : `${what}: no prediction yet`;
+  return [
+    `Count table for "${TEXT}": ${Math.min(cpPos, PAIRS.length)} of ${PAIRS.length} pairs placed, ${cpWrong} wrong taps${cpAuto ? ", rest counted automatically" : ""}`,
+    said("p1", "number of pairs (13)"),
+    said("p2", "probability of n after a (80 %)") + `; table shows ${rpProb ? "probabilities" : "counts"}` + (rpDraws ? `; 20 draws after a gave n ${rpDraws.n} times and space ${rpDraws.sp} times` : ""),
+    said("p3", "row 3 of triangle of ones times x = [2, 6, 4, 8] (12)") + `; weights shown: ${PRESET_NAMES[mvPreset]}, results ${X.map((_, i) => num(mvOut(i))).join(", ")}; weight tables tried: ${[...mvSeen].map(k => PRESET_NAMES[k]).join(" / ")}`,
+    said("p4", "softmax weight of the single open cell in row 1 (100 %)") + `; step ${msStep} of 3 (scores, mask, softmax)${msZero ? ", all scores set to 0" : ""}`
+  ].join(". ");
+}
+function rerender() { renderCp(); renderRp(); renderMv(); renderMs(); refreshFeedback(); }
+rerender(); initChoices(); READY = true;
+</script>
+</body>
+</html>

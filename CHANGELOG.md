@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 ### Added
+- Simulator `matrix-lab` 1.0.0 (en, de; highschool, college, expert): the tables of the LLM course in a size a learner can compute by hand. Stations `count-pairs` (fill the count table of a 14-character text pair by pair), `rows-to-probabilities` (each row divided by its sum; draw from a row), `matrix-times-values` (a 4 × 4 table of weights times a column of numbers: triangle of ones, averages of the past, ones everywhere and the leak) and `mask-softmax-matrix` (scores, mask, softmax as three steps on a whole table), plus two check questions. Every station asks for a prediction before the result and reports it with the learner's taps in events and snapshot. `llm-basics` 0.10.0 offers the stations from softmax, bigram-model and causal-mask (path `gpt-from-scratch` 0.6.1).
+
 - `llm-basics`: optional element `subword-tokens` 0.1.0 after the tokenizer (highschool, college), grounded in Andrej Karpathy's "Let's build the GPT Tokenizer" (all text, examples and questions original): byte-pair encoding by hand on "that hat that cat that mat", why word pieces beat characters and whole words, and what the cut into tokens explains about chat models. 15 questions with `checks/subword-tokens.js`; reuses the explainer clip `bpe-merges` (en, de); no simulator.
 
 - `llm-basics`: first figures (ptf-spec SPEC.md §6.8), each in English and German: `causal-mask-triangle` and `chunk-examples`, step by step, as the simpler medium before a simulator.

@@ -62,6 +62,12 @@ simulators:
     levels: [highschool, college, expert]
     role: practice
     use_when: the learner wants to see text come out of the trained table
+  - ref: ptf:sim/matrix-lab@^1.0.0
+    station: count-pairs
+    levels: [highschool, college, expert]
+    role: explore
+    note: The hand-made table holds counts; the bigram model has the same shape but holds learned scores. Say the difference.
+    use_when: the learner cannot picture a table with one row per token and one column per next token; filling one by hand makes the shape concrete
 code:
   - ref: ptf:code/gpt-from-scratch@^1.0.0
     step: bigram
@@ -73,7 +79,7 @@ sources:
     title: "Andrej Karpathy: Let's build GPT: from scratch, in code, spelled out"
 generated: { by: claude/opus, at: 2026-10-26T14:30:00Z }
 status: draft
-version: 0.6.0
+version: 0.7.0
 license: CC-BY-SA-4.0
 ---
 
