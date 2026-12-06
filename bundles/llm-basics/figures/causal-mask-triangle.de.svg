@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 252" role="img" data-ptf-figure="1">
+  <title>Die kausale Maske als Tabelle von Gewichten</title>
+  <desc>Eine Tabelle mit vier Zeilen und vier Spalten. Zeile r zeigt, von welchen Positionen Position r liest. Die erlaubten Zellen bilden ein unteres Dreieck: Position 1 liest nur sich selbst, Position 2 liest 1 und 2, Position 3 liest 1 bis 3, Position 4 liest alle vier. Die Zellen über der Diagonale, die Zukunft, sind durchgestrichen. Beim einfachen Durchschnitt sind die Gewichte 1 in Zeile 1, ½ und ½ in Zeile 2, dreimal ⅓ in Zeile 3 und viermal ¼ in Zeile 4; jede Zeile ergibt zusammen 1.</desc>
+  <g>
+    <text class="t-s f-muted" x="218" y="20" text-anchor="middle">liest von Position</text>
+    <text class="t-s f-muted" x="8" y="50" text-anchor="start">Position</text>
+    <text class="t-s bold f-ink" x="143.0" y="44" text-anchor="middle">1</text>
+    <text class="t-s bold f-ink" x="193.0" y="44" text-anchor="middle">2</text>
+    <text class="t-s bold f-ink" x="243.0" y="44" text-anchor="middle">3</text>
+    <text class="t-s bold f-ink" x="293.0" y="44" text-anchor="middle">4</text>
+    <text class="t-s bold f-ink" x="104" y="90" text-anchor="end">1</text>
+    <rect class="s-line w1 f-none" x="118" y="62" width="50" height="44"/>
+    <rect class="s-line w1 f-none" x="168" y="62" width="50" height="44"/>
+    <rect class="s-line w1 f-none" x="218" y="62" width="50" height="44"/>
+    <rect class="s-line w1 f-none" x="268" y="62" width="50" height="44"/>
+    <text class="t-s bold f-ink" x="104" y="134" text-anchor="end">2</text>
+    <rect class="s-line w1 f-none" x="118" y="106" width="50" height="44"/>
+    <rect class="s-line w1 f-none" x="168" y="106" width="50" height="44"/>
+    <rect class="s-line w1 f-none" x="218" y="106" width="50" height="44"/>
+    <rect class="s-line w1 f-none" x="268" y="106" width="50" height="44"/>
+    <text class="t-s bold f-ink" x="104" y="178" text-anchor="end">3</text>
+    <rect class="s-line w1 f-none" x="118" y="150" width="50" height="44"/>
+    <rect class="s-line w1 f-none" x="168" y="150" width="50" height="44"/>
+    <rect class="s-line w1 f-none" x="218" y="150" width="50" height="44"/>
+    <rect class="s-line w1 f-none" x="268" y="150" width="50" height="44"/>
+    <text class="t-s bold f-ink" x="104" y="222" text-anchor="end">4</text>
+    <rect class="s-line w1 f-none" x="118" y="194" width="50" height="44"/>
+    <rect class="s-line w1 f-none" x="168" y="194" width="50" height="44"/>
+    <rect class="s-line w1 f-none" x="218" y="194" width="50" height="44"/>
+    <rect class="s-line w1 f-none" x="268" y="194" width="50" height="44"/>
+  </g>
+  <g data-step="1" data-caption="Jede Position darf sich selbst und alles davor lesen: Die erlaubten Zellen bilden ein Dreieck.">
+    <rect class="f-accent-soft" x="121" y="65" width="44" height="38" rx="3"/>
+    <rect class="f-accent-soft" x="121" y="109" width="44" height="38" rx="3"/>
+    <rect class="f-accent-soft" x="171" y="109" width="44" height="38" rx="3"/>
+    <rect class="f-accent-soft" x="121" y="153" width="44" height="38" rx="3"/>
+    <rect class="f-accent-soft" x="171" y="153" width="44" height="38" rx="3"/>
+    <rect class="f-accent-soft" x="221" y="153" width="44" height="38" rx="3"/>
+    <rect class="f-accent-soft" x="121" y="197" width="44" height="38" rx="3"/>
+    <rect class="f-accent-soft" x="171" y="197" width="44" height="38" rx="3"/>
+    <rect class="f-accent-soft" x="221" y="197" width="44" height="38" rx="3"/>
+    <rect class="f-accent-soft" x="271" y="197" width="44" height="38" rx="3"/>
+  </g>
+  <g data-step="2" data-caption="Die Zellen über der Diagonale sind die Zukunft. Sie sind gesperrt.">
+    <text class="t f-warn" x="193.0" y="90" text-anchor="middle">✕</text>
+    <text class="t f-warn" x="243.0" y="90" text-anchor="middle">✕</text>
+    <text class="t f-warn" x="293.0" y="90" text-anchor="middle">✕</text>
+    <text class="t f-warn" x="243.0" y="134" text-anchor="middle">✕</text>
+    <text class="t f-warn" x="293.0" y="134" text-anchor="middle">✕</text>
+    <text class="t f-warn" x="293.0" y="178" text-anchor="middle">✕</text>
+  </g>
+  <g data-step="3" data-caption="Ein einfacher Durchschnitt: Jede erlaubte Zelle einer Zeile bekommt dasselbe Gewicht, und jede Zeile ergibt zusammen 1.">
+    <text class="t bold f-accent" x="143.0" y="91" text-anchor="middle">1</text>
+    <text class="t bold f-accent" x="143.0" y="135" text-anchor="middle">½</text>
+    <text class="t bold f-accent" x="193.0" y="135" text-anchor="middle">½</text>
+    <text class="t bold f-accent" x="143.0" y="179" text-anchor="middle">⅓</text>
+    <text class="t bold f-accent" x="193.0" y="179" text-anchor="middle">⅓</text>
+    <text class="t bold f-accent" x="243.0" y="179" text-anchor="middle">⅓</text>
+    <text class="t bold f-accent" x="143.0" y="223" text-anchor="middle">¼</text>
+    <text class="t bold f-accent" x="193.0" y="223" text-anchor="middle">¼</text>
+    <text class="t bold f-accent" x="243.0" y="223" text-anchor="middle">¼</text>
+    <text class="t bold f-accent" x="293.0" y="223" text-anchor="middle">¼</text>
+  </g>
+</svg>

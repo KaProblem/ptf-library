@@ -29,6 +29,10 @@ requires:
 leads_to:
   - ptf:el/llm-basics/self-attention
 duration_min: { highschool: 15, college: 20, expert: 10 }
+figures:
+  - id: causal-mask-triangle
+    objectives: [only-past, triangle-matrix]
+    use_when: to show which positions each position may read and the average over them, before or instead of the simulator
 simulators:
   - ref: ptf:sim/causal-mask@^1.1.0
     station: average-past
@@ -87,7 +91,7 @@ sources:
     title: "Andrej Karpathy: Let's build GPT: from scratch, in code, spelled out"
 generated: { by: claude/opus, at: 2026-10-26T13:30:00Z }
 status: draft
-version: 0.7.0
+version: 0.7.1
 license: CC-BY-SA-4.0
 ---
 
