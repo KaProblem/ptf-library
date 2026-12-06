@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed
+- `llm-basics` 0.9.0, brought up to the current rules of the format (ptf-spec SPEC.md §6.1, §7, §8, PEDAGOGY.md §7): misconceptions on the wrong option that shows them (57 multiple-choice questions; a wrong pick booked no misconception since ptf-spec #28), `terms` on the seven remaining elements, `criteria` per level on all 23 objectives, `hints` on the 23 questions that need working out, a `probe` question per element and a `transfer` question for each objective that had none (22 new questions), `# Prior knowledge` in the path `gpt-from-scratch` 0.6.0. Four questions and one expert text no longer use a term before the course introduces it.
+
 ### Added
 - Terms before guesses (ptf-spec SPEC.md §6.1 `terms`, SIMULATOR-SPEC.md §2.2; from LLM-course sessions where the learner was asked to guess with words nobody had introduced). `llm-basics` 0.8.0: `terms` on tokenizer, softmax, cross-entropy and bigram-model; the level texts of softmax and bigram-model (all levels, `ptf:text v3`) and cross-entropy (college) name each term before the first prediction: logits are learned scores, not counts; the learning rate is the size of each step, which the simulator also calls step size, with what too small and too large do. Path tutor notes for steps 3 and 5. `llm-in-practice` 0.3.0 and `genai-apps` 0.3.0: `terms` on the elements that use these simulators. A cross-entropy question option no longer uses the learning rate before it is introduced.
 - Simulators `training-loop` 1.3.0 (says learning rate everywhere: "Learning rate (step size)" on the slider, a definition with too small and too large before the prediction), `bigram-lab` 1.2.0 and `next-char-basics` 1.1.0, each with `terms` in `sim.json`. All three apply the level the host asks for over a level saved in their state (the training-loop opened at college showed high school). Element ranges and lockfiles point to them.

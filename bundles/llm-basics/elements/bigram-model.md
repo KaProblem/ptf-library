@@ -9,10 +9,22 @@ levels: [highschool, college, expert]
 objectives:
   - id: score-table
     text: Explain the bigram model as a table of scores, one row per token.
+    criteria:
+      highschool: "Says that the model is a table with one row of scores per token and that only the last token chooses the row."
+      college: "Describes the table as a V × V matrix of learned logits and counts its parameters."
+      expert: "Relates the trained rows to the conditional distribution of the next token and says what loss a converged model reaches and why."
   - id: training-step
     text: "Describe one training step: loss, gradient, a small step, and what the learning rate does."
+    criteria:
+      highschool: "Puts the parts of a step in order (loss, direction, small step) and says what a too small and a too large learning rate do."
+      college: "Writes the loop (logits, loss, backward, optimizer step) and explains the learning rate as the size of the update."
+      expert: "Gives the gradient of the loss with respect to the logits (softmax − one-hot) and reasons about what one update changes."
   - id: generation
     text: Explain how the model generates text one token at a time.
+    criteria:
+      highschool: "Describes the loop: take the row of the last token, turn scores into probabilities, draw one token, append, repeat."
+      college: "Writes the generation loop with softmax and sampling at the last position."
+      expert: "Explains generation as sampling from P(next | last token) and why the samples show no structure beyond pairs."
 terms:
   introduces: [bigram model, training step, gradient, learning rate, generation, greedy decoding]
   requires: [token, logit, softmax, sampling, loss]
@@ -61,7 +73,7 @@ sources:
     title: "Andrej Karpathy: Let's build GPT: from scratch, in code, spelled out"
 generated: { by: claude/opus, at: 2026-10-26T14:30:00Z }
 status: draft
-version: 0.5.0
+version: 0.6.0
 license: CC-BY-SA-4.0
 ---
 
@@ -210,8 +222,8 @@ script will change when attention is added: only the model class.
   "question": "What does one training step change?",
   "options": [
     { "text": "Every number in the table moves a little, in the direction that lowers the loss", "correct": true, "feedback": "Right. Training only ever adjusts the parameters." },
-    { "text": "The model stores the example so it can look it up later", "correct": false, "feedback": "No. The model never stores text, only its numbers." },
-    { "text": "The right answer is set to 100 %", "correct": false, "feedback": "No. It is a small nudge, not a jump." }
+    { "text": "The model stores the example so it can look it up later", "correct": false, "misconception": "training-stores-text", "feedback": "No. The model never stores text, only its numbers." },
+    { "text": "The right answer is set to 100 %", "correct": false, "misconception": "one-step-learns", "feedback": "No. It is a small nudge, not a jump." }
   ],
   "explanation": "A training step is: measure the loss, compute the direction that lowers it, move every parameter a little that way."
 }
@@ -228,7 +240,7 @@ script will change when attention is added: only the model class.
   "question": "With a very large learning rate, the loss goes 1.6, 0.8, 1.4, 1.2, 0.7, 1.3 … What is happening?",
   "options": [
     { "text": "The steps overshoot: the model swings past the good values again and again", "correct": true, "feedback": "Right. Smaller steps would settle." },
-    { "text": "The model is learning especially fast", "correct": false, "feedback": "No. A good run falls and flattens; this one jumps." },
+    { "text": "The model is learning especially fast", "correct": false, "misconception": "bigger-lr-faster", "feedback": "No. A good run falls and flattens; this one jumps." },
     { "text": "The text is too short", "correct": false, "feedback": "No. The same text trains smoothly with a smaller learning rate." }
   ],
   "explanation": "Too large a learning rate makes training unstable; too small makes it slow."
@@ -245,7 +257,7 @@ script will change when attention is added: only the model class.
   "question": "A freshly initialised bigram model on a vocabulary of 65 characters gives every character roughly the same probability. What loss do you expect before training?",
   "answer": 4.17,
   "tolerance": 0.3,
-  "explanation": "−ln(1/65) = ln 65 ≈ 4.17. If your untrained model is far above this, its initial scores are too large and it is confidently wrong."
+  "hints": ["With 65 equally likely characters, which probability does the right one get?", "The loss is −ln of that probability: −ln(1/65) = ln 65."], "explanation": "−ln(1/65) = ln 65 ≈ 4.17. If your untrained model is far above this, its initial scores are too large and it is confidently wrong."
 }
 ```
 
@@ -277,8 +289,8 @@ script will change when attention is added: only the model class.
   "question": "A trained bigram model writes 'anana nd ba'. What keeps it from writing real words?",
   "options": [
     { "text": "It only sees the last character, so it cannot know where in a word it is", "correct": true, "feedback": "Right. Seeing further back is what attention adds." },
-    { "text": "It has not been trained long enough", "correct": false, "feedback": "No. Once the loss has flattened, more training does not help this model." },
-    { "text": "Sampling adds errors; it should always take the most likely character", "correct": false, "feedback": "No. Always taking the maximum gives endless repetition instead." }
+    { "text": "It has not been trained long enough", "correct": false, "misconception": "bigram-sees-context", "feedback": "No. Once the loss has flattened, more training does not help this model." },
+    { "text": "Sampling adds errors; it should always take the most likely character", "correct": false, "misconception": "sampling-is-error", "feedback": "No. Always taking the maximum gives endless repetition instead." }
   ],
   "explanation": "The bigram model's whole knowledge is 'what usually follows this one character'."
 }
@@ -296,7 +308,7 @@ script will change when attention is added: only the model class.
     { "answer": "backward" },
     { "answer": "step" }
   ],
-  "explanation": "Forward, backward, step; zero_grad clears the old gradients before the next backward pass."
+  "hints": ["One call sends the loss backwards through the model to get the gradients; the other lets the optimizer take one update."], "explanation": "Forward, backward, step; zero_grad clears the old gradients before the next backward pass."
 }
 ```
 
@@ -339,7 +351,7 @@ script will change when attention is added: only the model class.
     },
     {
       "text": "A copy of the training text that it searches for matches",
-      "correct": false,
+      "correct": false, "misconception": "training-stores-text",
       "feedback": "No. The text is not kept; only the scores in the table are."
     },
     {
@@ -376,7 +388,7 @@ script will change when attention is added: only the model class.
     },
     {
       "text": "It always takes the most likely next character",
-      "correct": false,
+      "correct": false, "misconception": "sampling-is-error",
       "feedback": "That would give the same text every time and get stuck in loops; the model draws at random with the probabilities."
     }
   ],
@@ -396,7 +408,7 @@ script will change when attention is added: only the model class.
   "question": "How many parameters does a character bigram model have for a vocabulary of V = 65 (nn.Embedding(V, V))?",
   "answer": 4225,
   "tolerance": 0,
-  "explanation": "One row of V logits for each of the V tokens: 65 × 65 = 4,225. Row i, after softmax, is the distribution over what follows token i."
+  "hints": ["nn.Embedding(V, V) is a table with V rows and V columns.", "65 · 65."], "explanation": "One row of V logits for each of the V tokens: 65 × 65 = 4,225. Row i, after softmax, is the distribution over what follows token i."
 }
 ```
 
@@ -433,7 +445,7 @@ script will change when attention is added: only the model class.
       ]
     }
   ],
-  "explanation": "Only the last position predicts the next token. Sampling with multinomial instead of argmax keeps the text varied."
+  "hints": ["Which position's logits predict the token that comes after the text so far?", "Scores become probabilities with the function from the softmax step; PyTorch draws from them with a function named after the multinomial distribution."], "explanation": "Only the last position predicts the next token. Sampling with multinomial instead of argmax keeps the text varied."
 }
 ```
 
@@ -456,6 +468,61 @@ script will change when attention is added: only the model class.
   ],
   "sample_answer": "With argmax, each character has exactly one successor, so after at most V steps the text repeats a fixed cycle. Sampling draws from p(next | current), which matches the corpus' pair frequencies, so the letter pairs look right; but because the model sees only one character, nothing ties a sequence of pairs into a real word.",
   "explanation": "Generation quality is limited by the context the model sees; every later step of the path adds more context."
+}
+```
+
+```ptf-question
+{
+  "kind": "multiple_choice",
+  "id": "probe-the-quee",
+  "level": "highschool",
+  "purpose": "probe",
+  "objectives": [
+    "score-table",
+    "generation"
+  ],
+  "question": "A trained bigram model is given the text \"The quee\". What does it base the next character on?",
+  "options": [
+    {
+      "text": "Only on the last \"e\": it takes the row of scores that belongs to \"e\"",
+      "correct": true,
+      "feedback": "Right. Everything before the last character is ignored."
+    },
+    {
+      "text": "On the whole text \"The quee\", so it will most likely write \"n\"",
+      "correct": false,
+      "misconception": "bigram-sees-context",
+      "feedback": "It cannot use the whole text; it only looks at the last character."
+    },
+    {
+      "text": "On a search for \"The quee\" in the training text",
+      "correct": false,
+      "misconception": "training-stores-text",
+      "feedback": "The model has no copy of the text, only a table of numbers."
+    }
+  ],
+  "explanation": "A bigram model is a table: the last character chooses a row, and the row holds a score for every possible next character."
+}
+```
+
+```ptf-question
+{
+  "kind": "free_text",
+  "id": "transfer-next-two",
+  "level": "highschool",
+  "purpose": "transfer",
+  "objectives": [
+    "generation"
+  ],
+  "question": "A trained bigram model has written \"th\" so far. Describe step by step how the next two characters come about.",
+  "rubric": [
+    "Takes the row of scores of the last character only (\"h\")",
+    "Turns the scores into probabilities",
+    "Draws one character from them instead of always taking the top one",
+    "Appends it and repeats with the new last character"
+  ],
+  "sample_answer": "The model takes the row of scores for \"h\", turns it into probabilities and draws one character, say \"e\". It appends the \"e\" and does the same again with the row for \"e\". The \"t\" plays no part any more.",
+  "explanation": "Generation is the same small loop for every character: row of the last character, probabilities, draw, append."
 }
 ```
 

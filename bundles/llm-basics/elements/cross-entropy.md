@@ -9,8 +9,16 @@ levels: [highschool, college, expert]
 objectives:
   - id: surprise
     text: Explain the loss as the model's surprise at the real next token, and compute −ln p for an example.
+    criteria:
+      highschool: "Says that the loss is small when the real next token got a high probability, and computes −ln p for one example with a calculator."
+      college: "Computes −ln p and the loss of a uniform guess, and explains why a probability of 0 is fatal."
+      expert: "Converts between nats, bits and perplexity and relates the loss to entropy plus KL divergence."
   - id: average-loss
     text: Explain why training means making the average loss smaller.
+    criteria:
+      highschool: "Explains that training lowers the average loss over many examples and why the loss on unseen text is the honest number."
+      college: "Distinguishes training and validation loss and reads overfitting from the two curves."
+      expert: "Explains minimising the mean cross-entropy as maximum likelihood and what bounds the loss from below."
 terms:
   introduces: [loss, cross-entropy, validation loss, overfitting]
   requires: [logit, softmax, probability]
@@ -51,7 +59,7 @@ sources:
     title: "Andrej Karpathy: Let's build GPT: from scratch, in code, spelled out"
 generated: { by: claude/opus, at: 2026-10-26T12:30:00Z }
 status: draft
-version: 0.6.0
+version: 0.7.0
 license: CC-BY-SA-4.0
 ---
 
@@ -169,7 +177,7 @@ after fine-tuning.
   "options": [
     { "text": "Model A", "correct": true, "feedback": "Right: −ln(0.45) ≈ 0.80 versus −ln(0.02) ≈ 3.91." },
     { "text": "Model B", "correct": false, "feedback": "No. B was far more surprised by the real 'e'." },
-    { "text": "Both the same, because both picked the wrong top character", "correct": false, "feedback": "No. The loss looks at the probability of the right answer, not at the top pick." }
+    { "text": "Both the same, because both picked the wrong top character", "correct": false, "misconception": "loss-counts-errors", "feedback": "No. The loss looks at the probability of the right answer, not at the top pick." }
   ],
   "explanation": "Cross-entropy rewards giving the right answer a high probability, even if something else was ranked first."
 }
@@ -185,7 +193,7 @@ after fine-tuning.
   "question": "A model that knows nothing gives each of 65 characters the same probability. What is its loss per character (−ln of 1/65)?",
   "answer": 4.17,
   "tolerance": 0.3,
-  "explanation": "ln 65 ≈ 4.17. This is the baseline every trained model has to beat."
+  "hints": ["Each character gets the probability 1/65.", "−ln(1/65) is the same as ln 65."], "explanation": "ln 65 ≈ 4.17. This is the baseline every trained model has to beat."
 }
 ```
 
@@ -202,7 +210,7 @@ after fine-tuning.
     { "answer": "0", "accepted": ["zero", "0.0"] },
     { "answer": "infinite", "accepted": ["infinity", "∞", "infinitely large"] }
   ],
-  "explanation": "−ln(1) = 0 and −ln(p) grows without bound as p approaches 0."
+  "hints": ["What is −ln 1?", "What happens to −ln p as p gets closer and closer to 0?"], "explanation": "−ln(1) = 0 and −ln(p) grows without bound as p approaches 0."
 }
 ```
 
@@ -217,7 +225,7 @@ after fine-tuning.
   "question": "Training loss keeps falling to 0.9 while validation loss rises from 1.6 to 1.9. What is happening?",
   "options": [
     { "text": "The model is memorising the training text (overfitting)", "correct": true, "feedback": "Right. Stop earlier, add dropout or use more data." },
-    { "text": "The model is improving; validation loss lags behind", "correct": false, "feedback": "No. Rising validation loss means it gets worse on unseen text." },
+    { "text": "The model is improving; validation loss lags behind", "correct": false, "misconception": "training-loss-enough", "feedback": "No. Rising validation loss means it gets worse on unseen text." },
     { "text": "The text is too short for the model to learn anything", "correct": false, "feedback": "No. The training loss falls, so the model learns; what it learns does not carry over to new text." }
   ],
   "explanation": "Only held-out data tells you whether the model generalises."
@@ -241,12 +249,12 @@ after fine-tuning.
     },
     {
       "text": "Because loss counts the number of wrong top guesses",
-      "correct": false,
+      "correct": false, "misconception": "loss-counts-errors",
       "feedback": "No. Cross-entropy only looks at the probability of the true token, not at which token was ranked first."
     },
     {
       "text": "It cannot; one position does not change an average",
-      "correct": false,
+      "correct": false, "misconception": "zero-probability-ok",
       "feedback": "It can: averages are sensitive to large terms, and −ln p is unbounded."
     }
   ],
@@ -271,7 +279,7 @@ after fine-tuning.
     },
     {
       "text": "The model keeps getting better, because training loss is what matters",
-      "correct": false,
+      "correct": false, "misconception": "training-loss-enough",
       "feedback": "No. Training loss can be driven down by memorising."
     },
     {
@@ -303,7 +311,7 @@ after fine-tuning.
     },
     {
       "text": "The model now makes 2.5 mistakes instead of 4.2",
-      "correct": false,
+      "correct": false, "misconception": "loss-counts-errors",
       "feedback": "No. The loss is not a count of mistakes but −ln of the probability for the right answer, averaged."
     },
     {
@@ -328,7 +336,40 @@ after fine-tuning.
   "question": "A character model reaches an average validation loss of 1.48 nats. What is its perplexity, the effective number of characters it is choosing between?",
   "answer": 4.4,
   "tolerance": 0.2,
-  "explanation": "Perplexity = e^loss = e^1.48 ≈ 4.4, against 65 for uniform guessing (loss 4.17) and about 12 for a bigram model (loss 2.5)."
+  "hints": ["Perplexity is e to the power of the loss.", "e^1.48."], "explanation": "Perplexity = e^loss = e^1.48 ≈ 4.4, against 65 for uniform guessing (loss 4.17) and about 12 for a bigram model (loss 2.5)."
+}
+```
+
+```ptf-question
+{
+  "kind": "multiple_choice",
+  "id": "probe-right-more-often",
+  "level": "highschool",
+  "purpose": "probe",
+  "objectives": [
+    "surprise"
+  ],
+  "question": "Model A guesses the right next character 60 % of the time, but when it is wrong it has given the real character almost 0 %. Model B is right 55 % of the time and always leaves the real character at least a few percent. Which one has the lower loss, and why?",
+  "options": [
+    {
+      "text": "B: the loss looks at the probability given to the real character, and a probability near 0 costs very much",
+      "correct": true,
+      "feedback": "Right. A few very confident mistakes outweigh being right slightly more often."
+    },
+    {
+      "text": "A, because it is right more often",
+      "correct": false,
+      "misconception": "loss-counts-errors",
+      "feedback": "The loss does not count hits. It asks how much probability the real character got."
+    },
+    {
+      "text": "About the same: a few extreme cases do not move an average",
+      "correct": false,
+      "misconception": "zero-probability-ok",
+      "feedback": "They do: −ln p grows without limit as p goes to 0."
+    }
+  ],
+  "explanation": "The loss is −ln of the probability of the real next token. Near 0 it becomes huge, so one confident mistake can cost more than many small ones."
 }
 ```
 

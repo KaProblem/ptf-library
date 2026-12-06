@@ -9,8 +9,16 @@ levels: [highschool, college, expert]
 objectives:
   - id: probabilities
     text: Turn a list of scores into probabilities and explain why they are all positive and add up to 1.
+    criteria:
+      highschool: "Computes the probabilities for three scores step by step and says why none is 0 and why they add up to 1."
+      college: "Writes the formula, computes it and explains the role of the exponential and of shifting all logits."
+      expert: "States the invariances of softmax and its gradient together with cross-entropy."
   - id: predict-change
     text: Predict how raising one score or changing the temperature changes the distribution.
+    criteria:
+      highschool: "Predicts what raising one score does to the others, and what a low or a high temperature does to the text."
+      college: "Computes softmax(z / T) for two temperatures and explains sampling versus taking the maximum."
+      expert: "Gives the limits T → 0 and T → ∞ and their entropy."
 terms:
   introduces: [logit, softmax, temperature, sampling]
   requires: [token, vocabulary, probability]
@@ -80,7 +88,7 @@ sources:
     title: "Andrej Karpathy: Let's build GPT: from scratch, in code, spelled out"
 generated: { by: claude/opus, at: 2026-10-26T12:30:00Z }
 status: draft
-version: 0.7.0
+version: 0.8.0
 license: CC-BY-SA-4.0
 ---
 
@@ -215,8 +223,8 @@ which temperature scaling can partly correct.
   "question": "The scores for three characters are [2, 1, 0]. What is true after softmax?",
   "options": [
     { "text": "The three values add up to 1", "correct": true, "feedback": "Yes, softmax normalises so all probabilities add up to 1." },
-    { "text": "The character with score 0 gets probability 0", "correct": false, "feedback": "No: e^0 = 1, so it keeps a share (about 9 %)." },
-    { "text": "The order of the characters can change", "correct": false, "feedback": "No: a higher score always gives a higher probability." }
+    { "text": "The character with score 0 gets probability 0", "correct": false, "misconception": "softmax-makes-zeros", "feedback": "No: e^0 = 1, so it keeps a share (about 9 %)." },
+    { "text": "The order of the characters can change", "correct": false, "misconception": "softmax-changes-order", "feedback": "No: a higher score always gives a higher probability." }
   ],
   "explanation": "e^2 ≈ 7.39, e^1 ≈ 2.72, e^0 = 1; sum ≈ 11.1; probabilities ≈ 67 %, 24 %, 9 %."
 }
@@ -234,7 +242,7 @@ which temperature scaling can partly correct.
   "columns": ["Character", "Logit z", "e^z", "Probability"],
   "rows": [["e", "2", "7.39", "7.39 / 11.11 = 0.665"], ["a", "1", "2.72", "2.72 / 11.11 = 0.245"], ["x", "0", "1.00", "1.00 / 11.11 = 0.090"]],
   "result": { "label": "Sum of probabilities", "value": "1.000" },
-  "explanation": "Exponentiate, add up, divide. The biggest logit gets the biggest share, the smallest still gets 9 %."
+  "hints": ["Start with e^2, e^1 and e^0.", "e^2 ≈ 7.39, e^1 ≈ 2.72, e^0 = 1; divide each by their sum, 11.11."], "explanation": "Exponentiate, add up, divide. The biggest logit gets the biggest share, the smallest still gets 9 %."
 }
 ```
 
@@ -250,7 +258,7 @@ which temperature scaling can partly correct.
   "options": [
     { "text": "It samples the next token from a probability distribution", "correct": true, "feedback": "Right. A weighted random choice at every step leads to different texts." },
     { "text": "It learned something new between the two questions", "correct": false, "feedback": "No. The model's parameters do not change while you use it." },
-    { "text": "It is broken", "correct": false, "feedback": "No, this is intended behaviour." }
+    { "text": "It is broken", "correct": false, "misconception": "always-picks-top", "feedback": "No, this is intended behaviour." }
   ],
   "explanation": "With temperature 0 (always the top token) the answers would be identical."
 }
@@ -290,7 +298,6 @@ which temperature scaling can partly correct.
   "level": "highschool",
   "purpose": "check",
   "objectives": ["predict-change"],
-  "misconception": "always-picks-top",
   "question": "You lower the temperature from 1.0 to 0.3. What happens to the generated text?",
   "options": [
     {
@@ -320,7 +327,6 @@ which temperature scaling can partly correct.
   "level": "college",
   "purpose": "check",
   "objectives": ["predict-change"],
-  "misconception": "softmax-changes-order",
   "question": "Logits (2, 1, 0) give probabilities (0.67, 0.24, 0.09). What do the logits (12, 11, 10) give?",
   "options": [
     {
@@ -387,7 +393,7 @@ which temperature scaling can partly correct.
     },
     {
       "text": "The last token gets exactly 0",
-      "correct": false,
+      "correct": false, "misconception": "softmax-makes-zeros",
       "feedback": "No. Only a logit of −∞ gives exactly 0."
     }
   ],
@@ -413,6 +419,39 @@ which temperature scaling can partly correct.
   ],
   "sample_answer": "exp makes every score positive and dividing by the sum makes the values add up to 1, so any vector in ℝ^V becomes a point inside the simplex; order is kept and only differences count. It is the gradient of log-sum-exp, and with cross-entropy its gradient is simply p − onehot(y). Because adding a constant changes nothing, implementations subtract max z first, so the largest exponent is e^0 = 1 and nothing overflows.",
   "explanation": "Shift invariance is both a property and the trick that makes softmax numerically safe."
+}
+```
+
+```ptf-question
+{
+  "kind": "multiple_choice",
+  "id": "probe-close-scores",
+  "level": "highschool",
+  "purpose": "probe",
+  "objectives": [
+    "predict-change"
+  ],
+  "question": "A model's scores for the next character are almost the same for \"a\" and \"e\", and much lower for all others. You let it continue the same text twice. What do you expect, and why?",
+  "options": [
+    {
+      "text": "Sometimes \"a\", sometimes \"e\": the scores become probabilities, and the next character is drawn from them",
+      "correct": true,
+      "feedback": "Right. Two almost equal scores give two almost equal chances."
+    },
+    {
+      "text": "Both times the one with the slightly higher score",
+      "correct": false,
+      "misconception": "always-picks-top",
+      "feedback": "Only if the model always took the top one. Usually it draws from the probabilities."
+    },
+    {
+      "text": "Neither: scores that close cancel each other out",
+      "correct": false,
+      "misconception": "softmax-makes-zeros",
+      "feedback": "Nothing cancels. Every score gives a positive probability."
+    }
+  ],
+  "explanation": "Softmax turns scores into probabilities; generation normally draws from them, so close scores lead to different outcomes."
 }
 ```
 

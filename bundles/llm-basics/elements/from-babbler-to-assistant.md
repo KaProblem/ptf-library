@@ -9,8 +9,21 @@ levels: [child, highschool, college, expert]
 objectives:
   - id: document-completer
     text: Explain why a pretrained model continues documents instead of answering questions.
+    criteria:
+      child: "Says, with an example, that a model that has only read texts goes on with the text instead of helping."
+      highschool: "Predicts what a model that was only pretrained does with a question, and says why."
+      college: "Explains the behaviour from the training objective and the data, not from model size or architecture."
+      expert: "Explains why a prompt that looks like a page of solved questions gets answers out of a base model, and what that implies."
   - id: training-stages
     text: Describe the training stages that turn it into an assistant, and how large real models are.
+    criteria:
+      child: "Says that people show the model good answers and tell it which answers they like better."
+      highschool: "Names the stages in order (pretraining, example conversations, feedback on answers) and the gap in size to a toy model."
+      college: "Describes pretraining, supervised fine-tuning, the reward model and reinforcement learning, with their relative data sizes."
+      expert: "Explains the role of the reward model and of the KL term, and names an alternative to the classic pipeline."
+terms:
+  introduces: [pretraining, fine-tuning, document completer, decoder-only]
+  requires: [token, transformer block, causal mask]
 tags: [llm, pretraining, fine-tuning, rlhf, decoder-only, encoder-decoder, scale]
 about:
   - wikidata: Q117286419
@@ -49,7 +62,7 @@ sources:
     title: "Andrej Karpathy: Let's build GPT: from scratch, in code, spelled out"
 generated: { by: claude/opus, at: 2026-10-26T13:30:00Z }
 status: draft
-version: 0.5.0
+version: 0.6.0
 license: CC-BY-SA-4.0
 ---
 
@@ -189,7 +202,7 @@ careful few-shot prompting.
   "question": "A model has only read lots of texts. You type \"How do you bake a cake?\". What might it do?",
   "options": [
     { "text": "Write more questions, like a list it has seen before", "correct": true, "feedback": "Yes! It continues the text the way texts often continue." },
-    { "text": "Always give you a recipe", "correct": false, "feedback": "Not necessarily. It has not yet learned that it should help; it only continues text." },
+    { "text": "Always give you a recipe", "correct": false, "misconception": "pretraining-makes-assistant", "feedback": "Not necessarily. It has not yet learned that it should help; it only continues text." },
     { "text": "Ask you to bake together", "correct": false, "feedback": "That would be cute, but it just continues text the way it has seen it." }
   ],
   "explanation": "Being helpful is learned later, from good examples and feedback."
@@ -221,7 +234,7 @@ careful few-shot prompting.
   "answer": 17500,
   "tolerance": 2500,
   "unit": "times",
-  "explanation": "175,000,000,000 / 10,000,000 = 17,500."
+  "hints": ["Write both numbers in millions: 10 and 175,000.", "175,000 ÷ 10."], "explanation": "175,000,000,000 / 10,000,000 = 17,500."
 }
 ```
 
@@ -236,7 +249,7 @@ careful few-shot prompting.
   "options": [
     { "text": "Encoder / encoder-decoder / decoder-only", "correct": true, "feedback": "Right. No generation, distinct input and output sequences, open-ended generation." },
     { "text": "Decoder-only / encoder / encoder-decoder", "correct": false, "feedback": "No. An encoder alone cannot generate a translation, and a chat model is typically decoder-only." },
-    { "text": "Decoder-only for all three, nothing else works", "correct": false, "feedback": "Decoder-only models can do all three, but the claim that nothing else works is wrong: encoders are standard for classification." }
+    { "text": "Decoder-only for all three, nothing else works", "correct": false, "misconception": "decoder-needed-everywhere", "feedback": "Decoder-only models can do all three, but the claim that nothing else works is wrong: encoders are standard for classification." }
   ],
   "explanation": "The mask and the source of keys and values define the architecture's role."
 }
@@ -273,12 +286,12 @@ careful few-shot prompting.
     },
     {
       "text": "Nothing, reading more texts is enough",
-      "correct": false,
+      "correct": false, "misconception": "pretraining-makes-assistant",
       "feedback": "Reading more makes it a better parrot, but not a helper. It needs examples of helping."
     },
     {
       "text": "Build a completely new computer brain",
-      "correct": false,
+      "correct": false, "misconception": "chatgpt-different-architecture",
       "feedback": "No. It keeps the same brain; it only practises in a new way."
     }
   ],
@@ -324,7 +337,7 @@ careful few-shot prompting.
     },
     {
       "text": "It does not know the answer",
-      "correct": false,
+      "correct": false, "misconception": "pretraining-makes-assistant",
       "feedback": "It may well 'know' Paris; it just was never taught to answer instead of continuing."
     },
     {
@@ -356,12 +369,12 @@ careful few-shot prompting.
     },
     {
       "text": "A friendly step-by-step recipe with a short introduction",
-      "correct": false,
+      "correct": false, "misconception": "pretraining-makes-assistant",
       "feedback": "That is the behaviour fine-tuning adds; pretraining alone does not aim for it."
     },
     {
       "text": "\"I am a language model and cannot bake.\"",
-      "correct": false,
+      "correct": false, "misconception": "pretraining-makes-assistant",
       "feedback": "Such answers are also learned in post-training; a base model has no idea it is an assistant."
     }
   ],
@@ -378,7 +391,6 @@ careful few-shot prompting.
   "objectives": [
     "document-completer"
   ],
-  "misconception": "chatgpt-different-architecture",
   "question": "Why does next-token prediction on internet text produce a document completer rather than an assistant?",
   "options": [
     {
@@ -419,6 +431,104 @@ careful few-shot prompting.
   ],
   "sample_answer": "Write a prompt that looks like a document where the answer comes next, e.g. a FAQ with three solved question–answer pairs and then my question with 'A:'. The base model continues the pattern because that is the likely continuation. Fine-tuning makes this the default behaviour without framing, and RLHF further shapes which answers are preferred.",
   "explanation": "A base model's capabilities are there after pretraining; post-training changes which behaviour is the most likely one."
+}
+```
+
+```ptf-question
+{
+  "kind": "multiple_choice",
+  "id": "probe-decline-meeting",
+  "level": "highschool",
+  "purpose": "probe",
+  "objectives": [
+    "document-completer"
+  ],
+  "question": "A model was trained on a huge amount of web text and on nothing else. A user types: \"Write me a polite email declining a meeting.\" What is a likely output?",
+  "options": [
+    {
+      "text": "Text that continues the request, for example more requests of this kind or a forum page, and not necessarily the email",
+      "correct": true,
+      "feedback": "Right. It goes on with the document; it was never taught to carry out a request."
+    },
+    {
+      "text": "A polite email, because it has read millions of emails",
+      "correct": false,
+      "misconception": "pretraining-makes-assistant",
+      "feedback": "It can write emails, but it has not learned that a request should be answered."
+    },
+    {
+      "text": "An error message, because only chat models are built in a way that can produce text",
+      "correct": false,
+      "misconception": "chatgpt-different-architecture",
+      "feedback": "The way it is built is the same; what differs is the further training."
+    }
+  ],
+  "explanation": "A model that was only pretrained completes documents. Answering requests is taught in later training stages."
+}
+```
+
+```ptf-question
+{
+  "kind": "multiple_choice",
+  "id": "transfer-recipe-page",
+  "level": "highschool",
+  "purpose": "transfer",
+  "objectives": [
+    "document-completer"
+  ],
+  "question": "You only have a pretrained model without any assistant training, and you want a pancake recipe. Which input is most likely to get you one?",
+  "options": [
+    {
+      "text": "The beginning of a recipe page: \"Grandma's pancakes. Ingredients:\"",
+      "correct": true,
+      "feedback": "Right. The most likely continuation of that page is the recipe."
+    },
+    {
+      "text": "The question \"Can you give me a pancake recipe?\"",
+      "correct": false,
+      "misconception": "pretraining-makes-assistant",
+      "feedback": "It may continue with more questions or a forum reply; nothing makes it answer."
+    },
+    {
+      "text": "The command \"RECIPE MODE ON\"",
+      "correct": false,
+      "misconception": "pretraining-makes-assistant",
+      "feedback": "It knows no commands; it continues whatever text it gets."
+    }
+  ],
+  "explanation": "With a document completer you get what you want by starting the document that would contain it."
+}
+```
+
+```ptf-question
+{
+  "kind": "multiple_choice",
+  "id": "transfer-how-much-data",
+  "level": "highschool",
+  "purpose": "transfer",
+  "objectives": [
+    "training-stages"
+  ],
+  "question": "After pretraining on billions of tokens comes the stage with example conversations written by people. How much data does it need, and what does it teach?",
+  "options": [
+    {
+      "text": "Far less, thousands of examples: it teaches the form \"question, then helpful answer\"",
+      "correct": true,
+      "feedback": "Right. The knowledge is there already; this stage teaches the behaviour."
+    },
+    {
+      "text": "About as much again: helpfulness has to be learned from scratch",
+      "correct": false,
+      "feedback": "No. It builds on what pretraining learned and needs only a small fraction of the data."
+    },
+    {
+      "text": "None: reading still more web text makes the model helpful by itself",
+      "correct": false,
+      "misconception": "pretraining-makes-assistant",
+      "feedback": "More of the same text gives a better completer, not an assistant."
+    }
+  ],
+  "explanation": "Pretraining is by far the largest and most expensive stage. The later stages are small by comparison and change how the model behaves."
 }
 ```
 

@@ -9,8 +9,19 @@ levels: [highschool, college, expert]
 objectives:
   - id: many-examples
     text: Explain how one chunk of text contains many training examples at once.
+    criteria:
+      highschool: "Lists the examples contained in a short chunk and counts them."
+      college: "Writes x and y for a chunk and reads off the context and target of one position."
+      expert: "Counts the supervised targets of a batch and explains why they do not leak into each other."
   - id: context-and-batches
     text: Describe what the context length limits and why batches do not influence each other.
+    criteria:
+      highschool: "Says what the model cannot see beyond its context length and that chunks in a batch do not influence each other."
+      college: "Gives the shape of a batch, why batching exists and what cropping does at generation time."
+      expert: "Explains what makes the context length a hard limit and a limit of cost."
+terms:
+  introduces: [training example, context length, context window, batch]
+  requires: [token]
 tags: [llm, training, context-window, block-size, batch]
 about:
   - wikidata: Q125619872
@@ -39,7 +50,7 @@ sources:
     title: "Andrej Karpathy: Let's build GPT: from scratch, in code, spelled out"
 generated: { by: claude/opus, at: 2026-10-26T13:30:00Z }
 status: draft
-version: 0.5.0
+version: 0.6.0
 license: CC-BY-SA-4.0
 ---
 
@@ -54,7 +65,8 @@ license: CC-BY-SA-4.0
 A model learns from pairs "text so far → next token". A chunk of T + 1
 tokens contains T such pairs at once: after the first token, after the first
 two, and so on up to T tokens of context. T is the context length (block
-size): the model never looks further back than that. Many chunks are
+size), also called the context window: the model never looks further back
+than that. Many chunks are
 processed side by side in a batch, but they never influence each other.
 
 # Key facts
@@ -113,9 +125,10 @@ evaluated the same way, averaged over several batches to reduce noise.
 
 <!-- ptf:text v2 -->
 
-Predict the number of supervised targets in one batch of B = 64 chunks with
-block_size T = 256 (answer: 64 · 256 = 16,384), and why none of them leaks
-information into another.
+B = 64 chunks of text, each with block_size T = 256, are processed together;
+such a group is called a batch. Predict the number of supervised targets in
+it (answer: 64 · 256 = 16,384), and why none of them leaks information into
+another.
 
 Next-token training turns every chunk of T + 1 tokens into T examples with
 contexts of length 1…T, trained in one pass with x and y = x shifted by
@@ -152,7 +165,7 @@ because otherwise packed documents would interact.
   "answer": 8,
   "tolerance": 0,
   "unit": "examples",
-  "explanation": "Context of 1, 2, … 8 characters, each with the following character as the target: 8 examples."
+  "hints": ["After the 1st character you guess the 2nd, after the first two the 3rd, and so on.", "The last character has nothing after it to guess."], "explanation": "Context of 1, 2, … 8 characters, each with the following character as the target: 8 examples."
 }
 ```
 
@@ -167,8 +180,8 @@ because otherwise packed documents would interact.
   "question": "A model has a context window of 256 characters. In a long chat you mentioned your name 2,000 characters ago. What happens when it writes its next reply?",
   "options": [
     { "text": "It cannot see your name any more", "correct": true, "feedback": "Right. Only the last 256 characters go into the model." },
-    { "text": "It remembers, because it learned your name", "correct": false, "feedback": "No. The model does not learn while you chat; it only sees what is in the window." },
-    { "text": "It sees a summary of everything earlier", "correct": false, "feedback": "Not by itself. Some apps add summaries, but the model only sees what is put into the window." }
+    { "text": "It remembers, because it learned your name", "correct": false, "misconception": "unlimited-memory", "feedback": "No. The model does not learn while you chat; it only sees what is in the window." },
+    { "text": "It sees a summary of everything earlier", "correct": false, "misconception": "unlimited-memory", "feedback": "Not by itself. Some apps add summaries, but the model only sees what is put into the window." }
   ],
   "explanation": "The context window is a hard limit: tokens outside it do not exist for the model."
 }
@@ -185,8 +198,8 @@ because otherwise packed documents would interact.
   "question": "A batch has shape (4, 8). How many independent sequences are processed, and can a token in sequence 1 attend to sequence 3?",
   "options": [
     { "text": "4 sequences; no", "correct": true, "feedback": "Right: 4 sequences of 8 tokens, each a separate pool." },
-    { "text": "32 tokens in one sequence; yes", "correct": false, "feedback": "No. The batch dimension only stacks independent examples." },
-    { "text": "8 sequences; only within the same column", "correct": false, "feedback": "No. Shape (B, T) = (4, 8) means 4 sequences of length 8." }
+    { "text": "32 tokens in one sequence; yes", "correct": false, "misconception": "batch-elements-interact", "feedback": "No. The batch dimension only stacks independent examples." },
+    { "text": "8 sequences; only within the same column", "correct": false, "misconception": "batch-elements-interact", "feedback": "No. Shape (B, T) = (4, 8) means 4 sequences of length 8." }
   ],
   "explanation": "Batched matrix multiplications run the same computation for each of the B sequences separately."
 }
@@ -205,7 +218,7 @@ because otherwise packed documents would interact.
     { "answer": "[18, 47, 56]", "accepted": ["18, 47, 56"] },
     { "answer": "57" }
   ],
-  "explanation": "y is x shifted by one. Position t (counting from 0) sees x[0..t] and must predict y[t]."
+  "hints": ["y is x shifted by one position.", "Position 2 (counting from 0) has seen x[0] to x[2] and must predict y[2]."], "explanation": "y is x shifted by one. Position t (counting from 0) sees x[0..t] and must predict y[t]."
 }
 ```
 
@@ -226,12 +239,12 @@ because otherwise packed documents would interact.
     },
     {
       "text": "It borrows words from Hamlet as extra context",
-      "correct": false,
+      "correct": false, "misconception": "batch-elements-interact",
       "feedback": "No. Each chunk is its own context; the batch only makes the computer faster."
     },
     {
       "text": "It averages its predictions with Hamlet's",
-      "correct": false,
+      "correct": false, "misconception": "batch-elements-interact",
       "feedback": "No. Only the losses are averaged at the end; the predictions stay separate."
     }
   ],
@@ -278,7 +291,7 @@ because otherwise packed documents would interact.
     },
     {
       "text": "Only one: hell → o",
-      "correct": false,
+      "correct": false, "misconception": "one-example-per-chunk",
       "feedback": "That is one of them, but every shorter prefix gives an example too."
     },
     {
@@ -301,10 +314,74 @@ because otherwise packed documents would interact.
     "many-examples"
   ],
   "misconception": "one-example-per-chunk",
-  "question": "A training step uses a batch of shape (64, 256). How many next-token predictions enter its loss?",
+  "question": "A batch has shape (64, 256): 64 chunks of 256 tokens. How many next-token examples does it contain?",
   "answer": 16384,
   "tolerance": 0,
-  "explanation": "Each of the 64 rows gives 256 examples (contexts of length 1 to 256): 64 · 256 = 16,384 predictions, all computed in one forward pass thanks to the causal mask."
+  "hints": ["Each row of 256 tokens gives one example per position.", "64 · 256."], "explanation": "Each of the 64 rows gives 256 examples (contexts of length 1 to 256): 64 · 256 = 16,384 examples, all trained at the same time."
+}
+```
+
+```ptf-question
+{
+  "kind": "multiple_choice",
+  "id": "probe-short-start",
+  "level": "highschool",
+  "purpose": "probe",
+  "objectives": [
+    "many-examples"
+  ],
+  "question": "A model is always trained on chunks of 9 tokens. Why can it later continue a text that is only 3 tokens long?",
+  "options": [
+    {
+      "text": "Every chunk also held examples with 1, 2, 3 … tokens of text before the token to guess, so short starts were practised too",
+      "correct": true,
+      "feedback": "Right. One chunk is many examples of growing length."
+    },
+    {
+      "text": "It cannot; it needs exactly the length it was trained on",
+      "correct": false,
+      "misconception": "one-example-per-chunk",
+      "feedback": "A chunk is not one example of fixed length; it contains an example for every length."
+    },
+    {
+      "text": "It fills in the missing tokens from texts it remembers",
+      "correct": false,
+      "feedback": "Nothing is filled in. The model predicts from whatever text it is given."
+    }
+  ],
+  "explanation": "A chunk of 9 tokens gives 8 examples: guess the 2nd token from the 1st, the 3rd from the first two, and so on."
+}
+```
+
+```ptf-question
+{
+  "kind": "multiple_choice",
+  "id": "transfer-row-row",
+  "level": "highschool",
+  "purpose": "transfer",
+  "objectives": [
+    "many-examples"
+  ],
+  "question": "A chunk consists of the four words \"row row row your\", and each word is one token. Which examples does it contain?",
+  "options": [
+    {
+      "text": "row → row; row row → row; row row row → your",
+      "correct": true,
+      "feedback": "Right: three examples, one for every length of the text so far."
+    },
+    {
+      "text": "Only one: row row row → your",
+      "correct": false,
+      "misconception": "one-example-per-chunk",
+      "feedback": "That is the longest example; the two shorter ones are in the chunk as well."
+    },
+    {
+      "text": "Four, one for each word",
+      "correct": false,
+      "feedback": "The last word has nothing after it to guess, so there are three."
+    }
+  ],
+  "explanation": "A chunk of 4 tokens holds 3 examples. It does not matter whether a token is a character or a word."
 }
 ```
 

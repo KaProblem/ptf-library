@@ -9,8 +9,19 @@ levels: [highschool, college, expert]
 objectives:
   - id: only-past
     text: Explain why a position may only use earlier positions, never later ones.
+    criteria:
+      highschool: "Says that later positions hold the answers the model must predict, and what goes wrong without the mask."
+      college: "Explains why an unmasked model reaches a loss near 0 in training and fails in generation."
+      expert: "States the factorisation of the sequence probability that the mask preserves and why it allows all positions to be trained in one pass."
   - id: triangle-matrix
     text: Describe how a lower-triangular weight matrix gathers the past in one step.
+    criteria:
+      highschool: "Marks which cells of a small weight table are allowed and computes an average over the past."
+      college: "Builds the weights with a masked softmax (−∞ for the future) and applies them as one matrix product."
+      expert: "Shows that a masked softmax over zero scores equals the row-normalised triangular matrix and how non-zero scores generalise it."
+terms:
+  introduces: [causal mask]
+  requires: [token, context length, softmax, loss]
 tags: [llm, attention, causal-mask, matrix-multiplication]
 requires:
   - ptf:el/llm-basics/training-examples
@@ -76,7 +87,7 @@ sources:
     title: "Andrej Karpathy: Let's build GPT: from scratch, in code, spelled out"
 generated: { by: claude/opus, at: 2026-10-26T13:30:00Z }
 status: draft
-version: 0.6.0
+version: 0.7.0
 license: CC-BY-SA-4.0
 ---
 
@@ -194,8 +205,8 @@ would break normalisation.
   "question": "The values at positions 1 to 8 are 3, 1, 4, 1, 5, 9, 2, 6. Each position takes the average of itself and the positions before it. What does position 5 get?",
   "options": [
     { "text": "2.8", "correct": true, "feedback": "Yes: (3 + 1 + 4 + 1 + 5) / 5 = 2.8." },
-    { "text": "3.875", "correct": false, "feedback": "That is the average of all eight; position 5 must not see positions 6 to 8." },
-    { "text": "5", "correct": false, "feedback": "That is only its own value; the average includes the past." }
+    { "text": "3.875", "correct": false, "misconception": "attention-sees-future", "feedback": "That is the average of all eight; position 5 must not see positions 6 to 8." },
+    { "text": "5", "correct": false, "misconception": "only-current-token", "feedback": "That is only its own value; the average includes the past." }
   ],
   "explanation": "Only the past and the position itself count, so the average runs over the first five values."
 }
@@ -212,7 +223,7 @@ would break normalisation.
   "question": "Someone trains a model without the mask. Its training loss drops almost to 0. What is going on?",
   "options": [
     { "text": "Each position can read the very token it should predict", "correct": true, "feedback": "Right. It copies the answer from the future." },
-    { "text": "The model has become excellent", "correct": false, "feedback": "No. It cheats, and when it has to write new text, there is no future to copy from." },
+    { "text": "The model has become excellent", "correct": false, "misconception": "attention-sees-future", "feedback": "No. It cheats, and when it has to write new text, there is no future to copy from." },
     { "text": "The training text is too short", "correct": false, "feedback": "A short text can cause memorising, but the near-zero loss here comes from seeing the answers." }
   ],
   "explanation": "The mask is what makes next-token prediction a real prediction."
@@ -231,7 +242,7 @@ would break normalisation.
   "columns": ["Column", "Score", "After mask", "e^score", "Weight"],
   "rows": [["1", "0", "0", "1", "1/3"], ["2", "0", "0", "1", "1/3"], ["3", "0", "0", "1", "1/3"], ["4", "0", "−∞", "0", "0"]],
   "result": { "label": "Row 3 of the weight matrix", "value": "[1/3, 1/3, 1/3, 0]" },
-  "explanation": "With all scores equal, masked softmax reproduces the uniform causal average."
+  "hints": ["Position 3 may read positions 1 to 3; position 4 is the future.", "After masking, three scores are 0 and one is −∞: e^0 = 1 three times, e^(−∞) = 0."], "explanation": "With all scores equal, masked softmax reproduces the uniform causal average."
 }
 ```
 
@@ -247,7 +258,7 @@ would break normalisation.
   "options": [
     { "text": "Only e^(−∞) = 0 gives a future position exactly zero weight", "correct": true, "feedback": "Right. A score of 0 would still get weight e^0 = 1 before normalising." },
     { "text": "0 would make the softmax undefined", "correct": false, "feedback": "No, softmax is defined for 0; it just would not remove the position." },
-    { "text": "It makes the computation faster", "correct": false, "feedback": "No, it is about correctness, not speed." }
+    { "text": "It makes the computation faster", "correct": false, "misconception": "mask-by-zero-scores", "feedback": "No, it is about correctness, not speed." }
   ],
   "explanation": "Masking must happen on the scores, before normalisation."
 }
@@ -260,7 +271,7 @@ would break normalisation.
   "level": "expert",
   "purpose": "transfer",
   "objectives": ["only-past", "triangle-matrix"],
-  "question": "Why do decoder-only models compute the loss for all T positions of a sequence in one forward pass, and what guarantees that this is equivalent to T separate predictions?",
+  "question": "Why can a model with a causal mask compute the loss for all T positions of a sequence in a single pass through the network, and what guarantees that this is equivalent to T separate predictions?",
   "rubric": ["Teacher forcing: the true prefix is the input", "The causal mask makes output t depend only on tokens ≤ t", "Hence all T conditionals p(x_t | x_<t) are computed in parallel", "Efficiency: one pass instead of T"],
   "sample_answer": "Training uses the true text as input (teacher forcing). The causal mask ensures that the representation at position t depends only on tokens up to t, so the logits at each position are exactly the conditional p(x_t+1 | x_≤t). All T of them come out of one parallel pass instead of T sequential ones.",
   "explanation": "The triangular mask is what makes next-token training parallel."
@@ -284,12 +295,12 @@ would break normalisation.
     },
     {
       "text": "All four columns, 25 % each",
-      "correct": false,
+      "correct": false, "misconception": "attention-sees-future",
       "feedback": "No. Columns 3 and 4 are later characters, the answers it is supposed to guess."
     },
     {
       "text": "Only column 2, its own position",
-      "correct": false,
+      "correct": false, "misconception": "only-current-token",
       "feedback": "It may also use the past: column 1 is allowed."
     }
   ],
@@ -336,7 +347,7 @@ would break normalisation.
     },
     {
       "text": "To save computation",
-      "correct": false,
+      "correct": false, "misconception": "attention-sees-future",
       "feedback": "No. The full matrix is computed anyway; the mask only sets the future to −∞."
     },
     {
@@ -368,7 +379,7 @@ would break normalisation.
     },
     {
       "text": "It learns better, because it sees more context",
-      "correct": false,
+      "correct": false, "misconception": "attention-sees-future",
       "feedback": "The extra context contains the answer, so the task becomes trivial copying."
     },
     {
@@ -378,6 +389,39 @@ would break normalisation.
     }
   ],
   "explanation": "Causal masking is what turns 'predict every next token in parallel' into a meaningful task. Encoders such as BERT hide input tokens instead."
+}
+```
+
+```ptf-question
+{
+  "kind": "multiple_choice",
+  "id": "probe-whole-sentence",
+  "level": "highschool",
+  "purpose": "probe",
+  "objectives": [
+    "only-past"
+  ],
+  "question": "Someone says: \"In training the model has the whole sentence, so every position can use every other position.\" What is wrong with that?",
+  "options": [
+    {
+      "text": "Each position may use only itself and earlier positions; a later token is the answer it has to predict",
+      "correct": true,
+      "feedback": "Right. Reading later tokens would be copying the answer."
+    },
+    {
+      "text": "Nothing; that is how it learns the connections in a sentence",
+      "correct": false,
+      "misconception": "attention-sees-future",
+      "feedback": "If it could read later tokens it would copy them and learn nothing it can use when writing."
+    },
+    {
+      "text": "Each position can use only its own token",
+      "correct": false,
+      "misconception": "only-current-token",
+      "feedback": "It may also use everything before it; only the tokens after it are hidden."
+    }
+  ],
+  "explanation": "When the model writes, later tokens do not exist yet. So in training each position is allowed to see only the past."
 }
 ```
 
