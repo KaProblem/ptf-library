@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.633
+A tiny corpus with word counts: snow 7, now 4, no 5, know 3, snowy 2. It starts as single letters.
+
+2
+00:00:03.633 --> 00:00:06.933
+Count every neighbouring pair, weighted by the word counts. n + o occurs 7 + 4 + 5 + 3 + 2 = 21 times: merge it into no.
+
+3
+00:00:06.933 --> 00:00:12.833
+Count again. Now no + w wins with 16, then s + now with 9.
+
+4
+00:00:12.833 --> 00:00:19.100
+Then k + now (3) and snow + y (2). Each merge adds one entry to the vocabulary.
+
+5
+00:00:19.100 --> 00:00:29.100
+A new word uses the merges in the learned order: snows → s n o w s → s no w s → s now s → snow s.

@@ -3,7 +3,7 @@ type: Learning Path
 ptf_version: "0.1"
 id: ptf:path/llm-basics/gpt-from-scratch
 title: How GPT works, from scratch
-description: Eleven steps from "predict the next character" to a small transformer that writes Shakespeare-like text, with runnable code for every step.
+description: Eleven steps (and one optional) from "predict the next character" to a small transformer that writes Shakespeare-like text, with runnable code for every step.
 lang: en
 goal: Understand how a GPT-style model is trained and how it generates text, well enough to explain it to someone else.
 objectives:
@@ -13,6 +13,7 @@ objectives:
 audience: [highschool, college]
 steps:
   - element: ptf:el/llm-basics/tokenizer
+  - { element: ptf:el/llm-basics/subword-tokens, optional: true }
   - element: ptf:el/llm-basics/training-examples
   - element: ptf:el/llm-basics/softmax
   - element: ptf:el/llm-basics/cross-entropy
@@ -50,6 +51,7 @@ three sessions of about an hour.
 | # | Goal | Element | Simulator | Code step |
 | --- | --- | --- | --- | --- |
 | 1 | A language model predicts the next token; text becomes numbers | [Tokenizer](../elements/tokenizer.md) | next-char-basics: guess, tokenizer | tokenizer |
+| 1b | Optional: how real models cut text into word pieces, and what that explains | [Subword tokens](../elements/subword-tokens.md) | none; explainer clip bpe-merges | |
 | 2 | One chunk of text holds many examples; context length and batches | [Training examples](../elements/training-examples.md) | next-char-basics: context-window | batches |
 | 3 | Scores become probabilities; sampling and temperature | [Softmax](../elements/softmax.md) | next-char-basics: counted-probabilities, generate; bigram-lab: temperature | bigram |
 | 4 | Measuring how good a prediction is | [Cross-entropy loss](../elements/cross-entropy.md) | loss-lens; bigram-lab: loss, training-curve | bigram |
@@ -77,6 +79,7 @@ three sessions of about an hour.
 - Levels are depths, not parts (ptf-spec SPEC.md §5.2): stay at the learner's level for the whole course. Every element covers its objectives at every level, and so do the simulator stations listed for that level, so a learner never has to repeat a step at another level to get the whole idea. "Go deeper" means the same step again one level up (more terms, formulas and harder questions); offer it, never require it. Stations listed only for higher levels are optional deepening.
 - Typical pace at highschool level: steps 1 to 5 in one session of about an hour, steps 6 and 7 in a second session (self-attention is the core and deserves time), steps 8 to 11 in a third.
 - Code (college and above, or whenever the learner wants to program): steps 1 to 10 list a step of the code lab `ptf:code/gpt-from-scratch` under `code`. Offer it after the simulator, never before. Copy the lab once (MCP `copy_code_lab`) and keep working in that copy, so the learner's changes carry over from step to step. Let the learner run the code themselves; suggest one of the step's `try` ideas, and compare their numbers with the reference losses below. The code for steps 1 to 6 runs within a minute on a laptop; steps 7 to 10 take a few minutes each, so start the run, then talk while it trains.
+- Step 1b is optional and needs no simulator: one merge by hand on a short text is the experience. Offer it to learners who ask how real models cut text, who use language-model APIs (tokens are what they pay for), or who wonder why chat models miscount letters. The rest of the course stays at character level and does not depend on it.
 - Step 3: say where logits come from before any question (numbers the model learned, not counts). The counting simulator shows counted probabilities, which learners easily take for logits; say the difference when you use it.
 - Step 5 is where "learning" stops being magic: one nudge in the simulator before the full training loop helps most learners, after gradient and learning rate have been introduced (what they are, and what too small / too large do). Say that the simulator's "step size" is the learning rate: the size of each step, not the number of steps. Learners who already program can skip the highschool text and go straight to the code step.
 - Step 6 is the bridge: make sure the learner has seen that masked softmax over all-zero scores reproduces the plain average, because self-attention only replaces those zeros with query · key.

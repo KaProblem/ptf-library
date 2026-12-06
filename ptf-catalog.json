@@ -66,7 +66,7 @@
       "title": "How large language models work",
       "summary": "From \"guess the next character\" to the transformer, built up step by step with hands-on simulators.",
       "path": "bundles/llm-basics",
-      "digest": "sha256-PaqTCzwCzuHN6FVz+R9C/72RTYR2E9Rk+d74UA0iT0Q="
+      "digest": "sha256-9wclZExfdWCzV/oH0ZDDaSc2/TgFSMNBWRGPax+xpNs="
     },
     {
       "kind": "bundle",

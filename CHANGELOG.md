@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- `llm-basics`: optional element `subword-tokens` 0.1.0 after the tokenizer (highschool, college), grounded in Andrej Karpathy's "Let's build the GPT Tokenizer" (all text, examples and questions original): byte-pair encoding by hand on "that hat that cat that mat", why word pieces beat characters and whole words, and what the cut into tokens explains about chat models. 15 questions with `checks/subword-tokens.js`; reuses the explainer clip `bpe-merges` (en, de); no simulator.
+
 ### Changed
 - `llm-basics` 0.9.0, brought up to the current rules of the format (ptf-spec SPEC.md §6.1, §7, §8, PEDAGOGY.md §7): misconceptions on the wrong option that shows them (57 multiple-choice questions; a wrong pick booked no misconception since ptf-spec #28), `terms` on the seven remaining elements, `criteria` per level on all 23 objectives, `hints` on the 23 questions that need working out, a `probe` question per element and a `transfer` question for each objective that had none (22 new questions), `# Prior knowledge` in the path `gpt-from-scratch` 0.6.0. Four questions and one expert text no longer use a term before the course introduces it.
 

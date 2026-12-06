@@ -28,6 +28,7 @@ about:
   - wikidata: Q2143407
     label: lexical token
 leads_to:
+  - ptf:el/llm-basics/subword-tokens
   - ptf:el/llm-basics/training-examples
   - ptf:el/llm-basics/softmax
 duration_min: { child: 5, highschool: 10, college: 15 }

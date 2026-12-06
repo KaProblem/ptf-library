@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.633
+Ein winziges Korpus mit Wortzahlen: snow 7, now 4, no 5, know 3, snowy 2. Es beginnt mit einzelnen Buchstaben.
+
+2
+00:00:03.633 --> 00:00:06.933
+Jedes Nachbarpaar zählen, gewichtet mit den Wortzahlen. n + o kommt 7 + 4 + 5 + 3 + 2 = 21-mal vor: zu no verschmelzen.
+
+3
+00:00:06.933 --> 00:00:12.833
+Neu zählen. Jetzt gewinnt no + w mit 16, dann s + now mit 9.
+
+4
+00:00:12.833 --> 00:00:19.100
+Dann k + now (3) und snow + y (2). Jede Verschmelzung fügt dem Vokabular einen Eintrag hinzu.
+
+5
+00:00:19.100 --> 00:00:29.100
+Ein neues Wort nutzt die Verschmelzungen in gelernter Reihenfolge: snows → s n o w s → s no w s → s now s → snow s.
