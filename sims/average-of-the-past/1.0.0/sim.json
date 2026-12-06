@@ -1,0 +1,46 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/average-of-the-past",
+  "version": "1.0.0",
+  "title": "Average of the past",
+  "description": "Eight positions carry a number each; a position gathers the average of itself and everything before it and never reads what comes later.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "causal-mask",
+    "weighted-average",
+    "no-future"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "average-of-the-past",
+      "title": "Average of the past"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/causal-mask@1.1.0",
+  "changelog": "First version.",
+  "integrity": "sha256-+aUzYI1OFivCBJiNs6oERlQVkUKo7SWMFcp/6Ac6C/I="
+}

@@ -1,0 +1,47 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/row-probabilities",
+  "version": "1.0.0",
+  "title": "From counts to probabilities",
+  "description": "A finished count table of next characters becomes a table of probabilities: each row is divided by its own sum, and the next character is drawn from the row of the last one.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "probability",
+    "row-normalisation",
+    "bigram-counts",
+    "sampling"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "row-probabilities",
+      "title": "From counts to probabilities"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/matrix-lab@1.0.0",
+  "changelog": "First version.",
+  "integrity": "sha256-8cciGwXKmA/QUb1uRD2KGjrvwvDEuFKAV8wZbJi5f0o="
+}

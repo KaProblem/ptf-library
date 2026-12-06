@@ -1,0 +1,58 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/read-more-text",
+  "version": "1.0.0",
+  "title": "Read more, be less surprised",
+  "description": "A counting model reads more and more of a short English text; its loss is measured on a part of the text it never reads (validation). The learner predicts the loss before it has read anything and watches the curve fall.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "validation-loss",
+    "training",
+    "loss-curve"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "read-more-text",
+      "title": "Read more, be less surprised"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "terms": [
+    {
+      "ui": "loss",
+      "means": "loss",
+      "note": "How surprised the model was by the real next character, averaged over a text; lower is better."
+    },
+    {
+      "ui": "validation loss",
+      "means": "validation loss",
+      "note": "The loss on text the model has not learned from."
+    }
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/bigram-lab@1.2.0",
+  "changelog": "First version.",
+  "integrity": "sha256-tkEKv6Gfxz7lgW3GTVuHCqBm6VKogwBgrhV7FJ3RRh8="
+}

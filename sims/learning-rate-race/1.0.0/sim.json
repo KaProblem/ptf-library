@@ -1,0 +1,59 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/learning-rate-race",
+  "version": "1.0.0",
+  "title": "Three learning rates",
+  "description": "The full training loop on a tiny bigram table (13 examples from \"banana bandana\"): average loss, a step for every row, repeat. The learner predicts which of three learning rates reaches a low loss fastest and watches small steps crawl, medium steps converge and huge steps jump around.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "training-loop",
+    "learning-rate",
+    "gradient-descent",
+    "loss-curve"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "learning-rate-race",
+      "title": "Three learning rates"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "terms": [
+    {
+      "ui": "learning rate",
+      "means": "learning rate",
+      "note": "The size of every training step; too small crawls, too large overshoots."
+    },
+    {
+      "ui": "loss",
+      "means": "loss",
+      "note": "Average surprise of the model over all examples; lower is better."
+    }
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/training-loop@1.3.0",
+  "changelog": "First version.",
+  "integrity": "sha256-9E2DxBkOQYEVhY7KriWJyVLTbihGb+ByxWOYbeOxkI0="
+}

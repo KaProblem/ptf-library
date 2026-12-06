@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three learning rates</title>
+<style>
+:root{
+  --bg:#F3F5F7; --surface:#FFFFFF; --ink:#18212E; --muted:#5B6676; --line:#D9DFE6;
+  --accent:#0E6E68; --accent-soft:#D5ECEA; --warn:#C2410C; --warn-soft:#FBE3D6;
+  --f-display:"Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono:ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F151C; --surface:#18212B; --ink:#E6EBF0; --muted:#97A3B2; --line:#2B3744;
+  --accent:#4FC2B8; --accent-soft:#16383A; --warn:#FB8B55; --warn-soft:#3A2218; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F151C; --surface:#18212B; --ink:#E6EBF0; --muted:#97A3B2; --line:#2B3744;
+  --accent:#4FC2B8; --accent-soft:#16383A; --warn:#FB8B55; --warn-soft:#3A2218; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--f-body);
+  padding:12px max(12px,env(safe-area-inset-right,0px)) 24px max(12px,env(safe-area-inset-left,0px))}
+.station{max-width:640px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+h1{font:700 1.35rem/1.15 var(--f-display);text-wrap:balance;margin:0}
+p{margin:0;max-width:65ch}
+.eyebrow{font:600 .75rem/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.mono{font-family:var(--f-mono)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font-family:var(--f-body)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+button.btn{font:600 .95rem var(--f-body);min-height:44px;padding:8px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);cursor:pointer}
+button.btn.ghost{background:transparent;color:var(--accent)}
+button.btn[aria-pressed="true"]{background:var(--accent-soft);color:var(--ink)}
+input[type=range]{accent-color:var(--accent);flex:1 1 160px;min-height:44px;min-width:0}
+label{color:var(--muted);font-size:.95rem}
+.note{color:var(--muted);font-size:.95rem}
+.q{font-weight:600}
+.scroll{overflow-x:auto;max-width:100%}
+.out{font:.92rem/1.5 var(--f-mono);white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px}
+.feedback{border-left:4px solid var(--accent);padding:8px 12px;background:var(--accent-soft);border-radius:4px}
+.feedback.bad{border-color:var(--warn);background:var(--warn-soft)}
+.take{border-left:4px solid var(--accent);padding:6px 12px}
+.predict{display:flex;flex-wrap:wrap;gap:8px}
+.predict.col{flex-direction:column}
+.predict button{font:600 1rem var(--f-body);text-align:left;min-width:64px;min-height:44px;padding:8px 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.predict button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.predict button.right{border-color:var(--accent);background:var(--accent-soft)}
+.predict button.wrong{border-color:var(--warn);background:var(--warn-soft)}
+table.grid{border-collapse:collapse;font:.85rem var(--f-mono);font-variant-numeric:tabular-nums}
+table.grid th{color:var(--muted);font-weight:600;padding:4px 6px}
+table.grid td{width:42px;height:40px;text-align:center;border:1px solid var(--line);padding:0}
+table.grid td button{width:100%;height:100%;min-height:40px;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer}
+table.grid td.hit{background:var(--accent-soft);font-weight:700}
+table.grid td.zero{color:var(--muted)}
+table.grid td.sum{border-style:dashed;color:var(--muted)}
+table.grid td.fut{background:repeating-linear-gradient(45deg,transparent 0 6px,var(--line) 6px 7px)}
+table.grid td.leak{outline:2px solid var(--warn);outline-offset:-2px}
+table.mx td{width:38px;font-size:.78rem}
+table.mx td.op{border:0;width:16px;color:var(--muted)}
+table.mx td.x{background:var(--bg)}
+table.mx td.res{width:50px;font-weight:700}
+table.mx tr.sel td.w,table.mx tr.sel td.res{outline:2px solid var(--accent);outline-offset:-2px}
+.bars{display:flex;flex-direction:column;gap:4px;font:.9rem var(--f-mono)}
+.bar{display:grid;grid-template-columns:3.2em 1fr 3.6em;gap:8px;align-items:center}
+.bar .fill{height:18px;background:var(--accent);border-radius:3px;min-width:2px}
+.bar .v{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.tok{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font:1rem var(--f-mono);color:var(--ink);cursor:pointer}
+.tok[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+svg text{font-family:var(--f-mono)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+html:not([lang="de"]) i-de,html[lang="de"] i-en{display:none!important}
+i-en,i-de{font-style:inherit}
+svg.curve{width:100%;height:auto;max-width:460px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font:.85rem var(--f-mono)}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px}
+</style>
+</head>
+<body>
+<section class="station" data-station="learning-rate-race">
+  <span class="eyebrow"><i-en>The training loop</i-en><i-de>Die Trainingsschleife</i-de></span>
+  <h1><i-en>Three learning rates</i-en><i-de>Drei Lernraten</i-de></h1>
+  <p><i-en>Training repeats one step over and over: measure the <b>loss</b> (the average surprise) on all 13 examples of “banana bandana”, then move every score in the table a little in the direction that lowers it. The <b>learning rate</b> is the size of that move. The dashed line is the lowest loss this kind of table can reach on this text.</i-en><i-de>Training wiederholt immer denselben Schritt: den <b>Loss</b> (die durchschnittliche Überraschung) über alle 13 Beispiele von „banana bandana“ messen, dann jede Punktzahl der Tabelle ein wenig in die Richtung verschieben, die ihn senkt. Die <b>Lernrate</b> ist die Größe dieser Verschiebung. Die gestrichelte Linie ist der niedrigste Loss, den eine solche Tabelle bei diesem Text erreichen kann.</i-de></p>
+  <p class="q"><i-en>Three learning rates train for 30 steps each: 0.1, 5 and 40. Which one reaches a low loss fastest?</i-en><i-de>Drei Lernraten trainieren je 30 Schritte: 0,1, 5 und 40. Welche erreicht am schnellsten einen niedrigen Loss?</i-de></p>
+  <div class="predict col" id="p" role="group" aria-label="Prediction">
+    <button data-fb-en="Small steps are safe but slow: after 30 steps the loss has hardly moved. The medium rate, 5, is fastest." data-fb-de="Kleine Schritte sind sicher, aber langsam: Nach 30 Schritten hat sich der Loss kaum bewegt. Die mittlere Rate, 5, ist am schnellsten."><i-en>0.1: small and careful</i-en><i-de>0,1: klein und vorsichtig</i-de></button>
+    <button data-ok data-fb-en="Right: medium steps get close to the dashed line within a few steps. 0.1 crawls, 40 jumps around." data-fb-de="Richtig: Mittlere Schritte kommen in wenigen Schritten nah an die gestrichelte Linie. 0,1 kriecht, 40 springt hin und her."><i-en>5: medium steps</i-en><i-de>5: mittlere Schritte</i-de></button>
+    <button data-mis="bigger-lr-faster" data-fb-en="Huge steps overshoot: the loss jumps up and down instead of settling. The medium rate, 5, is fastest." data-fb-de="Riesige Schritte schießen übers Ziel: Der Loss springt auf und ab, statt sich zu beruhigen. Die mittlere Rate, 5, ist am schnellsten."><i-en>40: the biggest steps</i-en><i-de>40: die größten Schritte</i-de></button>
+  </div>
+  <p class="feedback" hidden></p>
+  <div class="row"><button class="btn" id="run" disabled><i-en>Train 10 steps</i-en><i-de>10 Schritte trainieren</i-de></button><button class="btn ghost" id="reset" disabled><i-en>Start over</i-en><i-de>Von vorn</i-de></button><span class="mono" id="n"></span></div>
+  <svg class="curve" id="curve" viewBox="0 0 300 170" role="img" aria-label="Loss over training steps"></svg>
+  <div class="legend" id="legend"></div>
+  <p class="take" id="take" hidden><i-en><b>Takeaway:</b> a larger learning rate is faster only up to a point. Beyond it, every step jumps past the valley and the loss never settles.</i-en><i-de><b>Merke:</b> Eine größere Lernrate ist nur bis zu einem Punkt schneller. Darüber springt jeder Schritt über das Tal hinweg, und der Loss kommt nie zur Ruhe.</i-de></p>
+</section>
+<script src="ptf-sim.js"></script>
+<script>
+const SIM_ID = "ptf:sim/learning-rate-race", SIM_VERSION = "1.0.0", STATION = "learning-rate-race";
+/* Shared glue of an atomic PTF simulator (SIMULATOR-SPEC.md §7 rules 3 and 4): one station, no level switch. */
+const SIM_LOCALES = ["en", "de"];
+let LOCALE = "en", READY = false, DONE = false;
+const $ = id => document.getElementById(id);
+/* UI language: static text as <i-en>/<i-de> pairs, dynamic text via L(en, de). */
+const L = (en, de) => LOCALE === "de" ? de : en;
+const fmt = (x, d = 2) => x.toLocaleString(LOCALE === "de" ? "de-DE" : "en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+const pct = (x, d = 0) => fmt(x * 100, d) + " %";
+function setLocale(loc) {
+  LOCALE = /^de/i.test(loc || "") ? "de" : "en";
+  document.documentElement.lang = LOCALE;
+  if (READY) { rerender(); refreshFeedback(); }
+}
+setLocale(navigator.language);
+const ptf = PTF.connect({
+  id: SIM_ID, version: SIM_VERSION,
+  onInit(ctx) { if (ctx.locale) setLocale(ctx.locale); },
+  snapshot() { return [`UI language: ${LOCALE}`, DONE ? "Task completed" : "Task not completed yet", simSnapshot()].join(". "); }
+});
+const hostLevel = () => (ptf.context && ptf.context.level) || undefined;
+function answered(correct, misconception, response) {
+  const result = { correct };
+  if (misconception && !correct) result.misconception = misconception;
+  if (response !== undefined) result.response = String(response);
+  ptf.event("answered", { station: STATION, level: hostLevel(), result });
+}
+function experienced(data) { ptf.event("experienced", { station: STATION, level: hostLevel(), data }); }
+function done() { if (DONE) return; DONE = true; ptf.stationCompleted(STATION, { level: hostLevel() }); }
+/* Predictions (rule 5): <div class="predict" id="..."> with buttons carrying data-ok / data-mis / data-fb-en / data-fb-de,
+   followed by <p class="feedback" hidden>. Picking gives no hint; judge(id) marks the pick once the result is on screen. */
+const PICK = {};
+const label = b => (b.querySelector("i-en") || b).textContent.trim();
+function initPredict(id, onPick) {
+  const box = $(id);
+  box.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    if (box.dataset.judged) return;
+    box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    PICK[id] = label(b);
+    if (onPick) onPick(b);
+  }));
+}
+function judge(id) {
+  const box = $(id), b = box.querySelector('button[aria-pressed="true"]'), fb = box.nextElementSibling;
+  if (!b || box.dataset.judged) return;
+  box.dataset.judged = "1";
+  const ok = b.hasAttribute("data-ok");
+  b.classList.add(ok ? "right" : "wrong");
+  if (!ok) box.querySelectorAll("[data-ok]").forEach(x => x.classList.add("right"));
+  fb.hidden = false; fb.classList.toggle("bad", !ok); fb.dataset.from = id;
+  fb.textContent = LOCALE === "de" ? b.dataset.fbDe : b.dataset.fbEn;
+  PICK[id + "ok"] = ok;
+  answered(ok, b.dataset.mis, label(b));
+}
+function refreshFeedback() {
+  document.querySelectorAll(".feedback[data-from]").forEach(fb => {
+    const b = $(fb.dataset.from).querySelector('button[aria-pressed="true"]');
+    if (b) fb.textContent = LOCALE === "de" ? b.dataset.fbDe : b.dataset.fbEn;
+  });
+}
+const said = (id, what) => PICK[id] ? `${what}: predicted "${PICK[id]}"${PICK[id + "ok"] === undefined ? " (not judged yet)" : PICK[id + "ok"] ? " (right)" : " (wrong)"}` : `${what}: no prediction yet`;
+
+const TEXT = "banana bandana", CH = ["a", "b", "d", "n", " "];
+const PAIRS = [...TEXT].slice(0, -1).map((c, i) => [CH.indexOf(c), CH.indexOf(TEXT[i + 1])]);
+const LRS = [0.1, 5, 40], COL = ["var(--muted)", "var(--accent)", "var(--warn)"], MAXN = 30;
+const sm = a => { const m = Math.max(...a), e = a.map(x => Math.exp(x - m)), s = e.reduce((x, y) => x + y, 0); return e.map(x => x / s); };
+const N = CH.map(() => CH.map(() => 0)); PAIRS.forEach(([i, j]) => N[i][j]++);
+const FLOOR = PAIRS.reduce((a, [i, j]) => a - Math.log(N[i][j] / N[i].reduce((x, y) => x + y, 0)), 0) / PAIRS.length;
+function lossOf(W) { return PAIRS.reduce((a, [i, j]) => a - Math.log(sm(W[i])[j]), 0) / PAIRS.length; }
+function stepOf(W, lr) {
+  const G = CH.map(() => CH.map(() => 0));
+  for (const [i, j] of PAIRS) sm(W[i]).forEach((x, k) => G[i][k] += (x - (k === j ? 1 : 0)) / PAIRS.length);
+  return W.map((r, i) => r.map((x, k) => x - lr * G[i][k]));
+}
+let runs, n;
+function init() { runs = LRS.map(() => ({ W: CH.map(() => CH.map(() => 0)), hist: [Math.log(CH.length)] })); n = 0; }
+init();
+const X = k => 24 + k * (270 / MAXN), Y = l => 160 - Math.min(l, 2.2) * 68;
+function rerender() {
+  const open = !!PICK.p;
+  $("run").disabled = !open || n >= MAXN; $("reset").disabled = !open || !n; $("n").textContent = L(`${n} of ${MAXN} steps`, `${n} von ${MAXN} Schritten`);
+  $("curve").innerHTML = `<line x1="24" y1="160" x2="296" y2="160" stroke="var(--line)"/><line x1="24" y1="8" x2="24" y2="160" stroke="var(--line)"/>` +
+    `<line x1="24" y1="${Y(FLOOR)}" x2="296" y2="${Y(FLOOR)}" stroke="var(--muted)" stroke-dasharray="4 4"/>` +
+    `<text x="28" y="16" font-size="11" fill="var(--muted)">${L("loss", "Loss")}</text><text x="296" y="${Y(FLOOR) + 11}" font-size="11" text-anchor="end" fill="var(--muted)">${fmt(FLOOR, 2)}</text><text x="20" y="${Y(1.609) + 3}" font-size="11" text-anchor="end" fill="var(--muted)">1.6</text>` +
+    runs.map((r, a) => `<polyline fill="none" stroke="${COL[a]}" stroke-width="2" points="${r.hist.map((l, k) => `${X(k).toFixed(1)},${Y(l).toFixed(1)}`).join(" ")}"/>`).join("");
+  $("legend").innerHTML = runs.map((r, a) => `<span><i style="background:${COL[a]}"></i>${fmt(LRS[a], LRS[a] < 1 ? 1 : 0)}: ${fmt(r.hist[r.hist.length - 1], 2)}</span>`).join("");
+  $("take").hidden = PICK.pok === undefined;
+}
+$("run").onclick = () => {
+  for (let k = 0; k < 10 && n < MAXN; k++, n++) runs.forEach((r, a) => { r.W = stepOf(r.W, LRS[a]); r.hist.push(lossOf(r.W)); });
+  judge("p");
+  experienced({ steps: n, loss_by_learning_rate: Object.fromEntries(runs.map((r, a) => [LRS[a], Math.round(r.hist[n] * 100) / 100])) });
+  if (n >= MAXN) done();
+  rerender();
+};
+$("reset").onclick = () => { init(); rerender(); };
+initPredict("p", () => rerender());
+function simSnapshot() {
+  return said("p", "Which learning rate reaches a low loss fastest (5)") + `; ${n} of ${MAXN} steps trained; loss now ${runs.map((r, a) => `${LRS[a]}: ${r.hist[r.hist.length - 1].toFixed(2)}`).join(", ")}; best possible ${FLOOR.toFixed(2)}`;
+}
+rerender(); READY = true;
+</script>
+</body>
+</html>

@@ -5,45 +5,97 @@
       "version": "1.2.0",
       "integrity": "sha256-EgEXByLXEzSnwJgnWSBsLbH+kofO7Q+83qedClpdWB8="
     },
+    "ptf:sim/average-of-the-past": {
+      "version": "1.0.0",
+      "integrity": "sha256-+aUzYI1OFivCBJiNs6oERlQVkUKo7SWMFcp/6Ac6C/I="
+    },
     "ptf:sim/babbler-to-assistant": {
       "version": "1.0.0",
       "integrity": "sha256-EiZCfR+z5PtYCqNfXHyc85cSxCrOy8bZquMrj2pQuOg="
     },
-    "ptf:sim/bigram-lab": {
-      "version": "1.2.0",
-      "integrity": "sha256-VkjFhgp4eELb9KMJ+KexTX4j9vkEKUKjeAlCERS/tVE="
+    "ptf:sim/characters-to-numbers": {
+      "version": "1.0.0",
+      "integrity": "sha256-GhWwUwpJ5wtS/FrH7jwOS/FNSuXgWSe0kZzUp7fjVFU="
     },
-    "ptf:sim/causal-mask": {
-      "version": "1.1.0",
-      "integrity": "sha256-kR8mDAg0IzVEADebc/mnByQCJL4e10kt0RHzi++wEJo="
+    "ptf:sim/dice-text": {
+      "version": "1.0.0",
+      "integrity": "sha256-STXQjIj3XxPMwjrEFrGm1nGJG7FvDqS2sP1w0s9zrTg="
+    },
+    "ptf:sim/future-leak": {
+      "version": "1.0.0",
+      "integrity": "sha256-khlJzp+JTAk2nFuge2KmowbrZy/3mVtbtUL3R4k0Bic="
     },
     "ptf:sim/gpt-pipeline": {
       "version": "1.1.0",
       "integrity": "sha256-hxpwJzyQ0NSoQH2NTIJF0UYrIkWaipbZ/PvCvJBZgBU="
     },
-    "ptf:sim/loss-lens": {
-      "version": "1.3.0",
-      "integrity": "sha256-Czl4+QuTjziHnUVpgIGL7/Abmavq97HVP/9TU/16BQE="
-    },
-    "ptf:sim/matrix-lab": {
+    "ptf:sim/guess-next-character": {
       "version": "1.0.0",
-      "integrity": "sha256-Jm8Caq1iCraH5ycZb/6dauoSMgQgTN8+Q7trXxBMG0I="
+      "integrity": "sha256-3TWFIK1SeDLf7Qo45WY178078vBe1RBaiupa/R2bHUY="
     },
-    "ptf:sim/next-char-basics": {
-      "version": "1.1.0",
-      "integrity": "sha256-28M2UGjZ1RNAn1UV+QQDTz1vTc4numAzwsOKNWhE9Zg="
+    "ptf:sim/learning-rate-race": {
+      "version": "1.0.0",
+      "integrity": "sha256-9E2DxBkOQYEVhY7KriWJyVLTbihGb+ByxWOYbeOxkI0="
+    },
+    "ptf:sim/masked-softmax-table": {
+      "version": "1.0.0",
+      "integrity": "sha256-4+yrqmnO7HxNkDaOeaA8JSLpMV4Pr2hxOZZRTnw3EwU="
+    },
+    "ptf:sim/one-score-up": {
+      "version": "1.0.0",
+      "integrity": "sha256-hEcVK5gaWLuBj3h1YkD9zdkM6OCF/0Q7v3HTOtseExY="
+    },
+    "ptf:sim/one-training-step": {
+      "version": "1.0.0",
+      "integrity": "sha256-FzLR7wbVE+RAgts28eussORaYKNsZFX4xgpbVkXaE6w="
+    },
+    "ptf:sim/pair-count-table": {
+      "version": "1.0.0",
+      "integrity": "sha256-031eJnuky68Lf7rXmpU/eUSrRa+i+mTNav0Ey15HDUk="
+    },
+    "ptf:sim/read-more-text": {
+      "version": "1.0.0",
+      "integrity": "sha256-tkEKv6Gfxz7lgW3GTVuHCqBm6VKogwBgrhV7FJ3RRh8="
     },
     "ptf:sim/residual-stream": {
       "version": "1.2.0",
       "integrity": "sha256-tDr8LfOPqrXc8hBIsBDiro20szAZDpmdy7xcSVfRtxI="
     },
-    "ptf:sim/training-loop": {
-      "version": "1.3.0",
-      "integrity": "sha256-ra9TD6Cb7vlSVaATn7EVeT10/fsazdRR8JZr5i+uiWc="
+    "ptf:sim/row-probabilities": {
+      "version": "1.0.0",
+      "integrity": "sha256-8cciGwXKmA/QUb1uRD2KGjrvwvDEuFKAV8wZbJi5f0o="
+    },
+    "ptf:sim/snippet-examples": {
+      "version": "1.0.0",
+      "integrity": "sha256-cFeAT6tphlhNY2utSyqpHbp4Bhv5i7AnueSRhxSbbp4="
+    },
+    "ptf:sim/surprise-meter": {
+      "version": "1.0.0",
+      "integrity": "sha256-KDpBKkCknxsyRv5r1QnhQzlyeFl9EJU1Lha4mc+dlF8="
+    },
+    "ptf:sim/temperature-dial": {
+      "version": "1.0.0",
+      "integrity": "sha256-NbsbiL8dNwApdkaRxiJ9pgTIlSijP8aZb+mAxBEqZMc="
+    },
+    "ptf:sim/text-loss": {
+      "version": "1.0.0",
+      "integrity": "sha256-e2FD+wxNaYbuO6e1JsiepK/9nUPKkJJOvoHrL3JLcJI="
     },
     "ptf:sim/transformer-block": {
       "version": "1.1.0",
       "integrity": "sha256-TsFcpqrkxoHHzP+Jsu48NzRmAHTq0zC9qaoyJiYSUhM="
+    },
+    "ptf:sim/untrained-table": {
+      "version": "1.0.0",
+      "integrity": "sha256-nzl8GefPssRUs1gGHjy5NZ6DSINZzFnGpPloHVP3CbY="
+    },
+    "ptf:sim/weights-times-values": {
+      "version": "1.0.0",
+      "integrity": "sha256-IhKk41kxX6UhlR3e8nWuJAtg3WaT1vmEBKY2pvO2rFw="
+    },
+    "ptf:sim/what-follows-h": {
+      "version": "1.0.0",
+      "integrity": "sha256-zgNsk8FtzG0p484c98t74W4tY/c3rC9r76avjkN+cBc="
     }
   },
   "code": {

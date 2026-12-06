@@ -1,0 +1,53 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/future-leak",
+  "version": "1.0.0",
+  "title": "Open the future",
+  "description": "The averages over the past as a triangular table of weights for five positions. The learner opens a future cell and sees the leak: the row now reads a number it is supposed to predict.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "causal-mask",
+    "lower-triangular-matrix",
+    "leak"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "future-leak",
+      "title": "Open the future"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "terms": [
+    {
+      "ui": "causal mask",
+      "means": "causal mask",
+      "note": "The rule that blocks every later position, so a row reads only itself and the past."
+    }
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/causal-mask@1.1.0",
+  "changelog": "First version.",
+  "integrity": "sha256-khlJzp+JTAk2nFuge2KmowbrZy/3mVtbtUL3R4k0Bic="
+}

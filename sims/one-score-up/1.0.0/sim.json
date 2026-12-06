@@ -1,0 +1,53 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/one-score-up",
+  "version": "1.0.0",
+  "title": "Raise one score",
+  "description": "One row of a masked softmax: position 5 reads positions 1 to 5. Equal scores give the plain average; raising the score of one position moves weight to it and takes it from all others, and the blocked future stays at 0 %.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "masked-softmax",
+    "attention-weights",
+    "softmax"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "one-score-up",
+      "title": "Raise one score"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "terms": [
+    {
+      "ui": "softmax",
+      "means": "softmax",
+      "note": "Turns a row of scores into positive weights that add up to 100 %; a higher score gets a larger share."
+    }
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/causal-mask@1.1.0",
+  "changelog": "First version.",
+  "integrity": "sha256-hEcVK5gaWLuBj3h1YkD9zdkM6OCF/0Q7v3HTOtseExY="
+}

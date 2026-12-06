@@ -1,0 +1,61 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "Three learning rates"
+    },
+    {
+      "click": "#p button:nth-child(3)"
+    },
+    {
+      "click": "#run"
+    },
+    {
+      "expectText": "Huge steps overshoot"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "learning-rate-race"
+      }
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "click": "#run"
+    },
+    {
+      "click": "#run"
+    },
+    {
+      "expectText": "30 of 30 steps"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "learning-rate-race"
+      }
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "(wrong)",
+          "30 of 30 steps trained",
+          "best possible 0.37"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

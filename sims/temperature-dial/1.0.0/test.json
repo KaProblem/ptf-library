@@ -1,0 +1,57 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "Bold or careful"
+    },
+    {
+      "click": "#p button[data-ok]"
+    },
+    {
+      "click": "#gen"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "temperature-dial"
+      }
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "type": {
+        "selector": "#temp",
+        "text": "2.5"
+      }
+    },
+    {
+      "click": "#gen"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "temperature-dial"
+      }
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "(right)",
+          "texts written at temperatures: 0.1, 2.5"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

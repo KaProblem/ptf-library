@@ -1,0 +1,57 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "A table that gathers"
+    },
+    {
+      "click": "#p button[data-ok]"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "weights-times-values"
+      }
+    },
+    {
+      "click": "[data-preset='avg']"
+    },
+    {
+      "expectText": "1/3·2 + 1/3·6 + 1/3·4 + 0·8 = 4"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "weights-times-values"
+      }
+    },
+    {
+      "click": "[data-preset='all']"
+    },
+    {
+      "expectText": "the future leaks in"
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "predicted \"12\" (right)",
+          "ones everywhere"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

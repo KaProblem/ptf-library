@@ -42,32 +42,36 @@ leads_to:
   - ptf:el/llm-basics/causal-mask
 duration_min: { highschool: 20, college: 25, expert: 15 }
 simulators:
-  - ref: ptf:sim/training-loop@^1.3.0
-    station: lookup
+  - ref: ptf:sim/untrained-table@^1.0.0
+    station: untrained-table
     levels: [highschool, college, expert]
     role: explore
-    use_when: the learner needs to see that the model is just a table lookup
-  - ref: ptf:sim/training-loop@^1.3.0
-    station: nudge
+    note: "College and above: the table is `nn.Embedding(vocab_size, vocab_size)`; looking up row i equals multiplying a one-hot vector by the table."
+    use_when: "the learner needs to see that the model is just a table lookup, one row per token"
+  - ref: ptf:sim/one-training-step@^1.0.0
+    station: one-training-step
     levels: [highschool, college, expert]
     role: explore
-    use_when: the learner cannot picture what one gradient step changes; only after gradient and learning rate have been introduced (the simulator also says step size)
-  - ref: ptf:sim/training-loop@^1.3.0
-    station: train
+    note: "College and above: the step on the scores is −learning rate · (p − 1) for the right character and −learning rate · p for every other one."
+    use_when: "the learner cannot picture what one gradient step changes; only after gradient and learning rate have been introduced"
+  - ref: ptf:sim/learning-rate-race@^1.0.0
+    station: learning-rate-race
     levels: [highschool, college, expert]
     role: practice
-    use_when: the learner should compare learning rates that are too small, good and too large, after hearing what the learning rate is
-  - ref: ptf:sim/training-loop@^1.3.0
-    station: generate
+    note: "College and above: connect it to the loop in the code lab (logits and loss, backward, optimizer step)."
+    use_when: "the learner should compare learning rates that are too small, good and too large, after hearing what the learning rate is"
+  - ref: ptf:sim/dice-text@^1.0.0
+    station: dice-text
     levels: [highschool, college, expert]
     role: practice
-    use_when: the learner wants to see text come out of the trained table
-  - ref: ptf:sim/matrix-lab@^1.0.0
-    station: count-pairs
+    note: "The model in it was made by counting pairs; a trained bigram table approaches the same probabilities. Skip it if the learner did it in the softmax step."
+    use_when: "the learner wants to see text come out of such a table, one character at a time"
+  - ref: ptf:sim/pair-count-table@^1.0.0
+    station: pair-count-table
     levels: [highschool, college, expert]
     role: explore
-    note: The hand-made table holds counts; the bigram model has the same shape but holds learned scores. Say the difference.
-    use_when: the learner cannot picture a table with one row per token and one column per next token; filling one by hand makes the shape concrete
+    note: "The hand-made table holds counts; the bigram model has the same shape but holds learned scores. Say the difference."
+    use_when: "the learner cannot picture a table with one row per token and one column per next token; filling one by hand makes the shape concrete"
 code:
   - ref: ptf:code/gpt-from-scratch@^1.0.0
     step: bigram
@@ -79,7 +83,7 @@ sources:
     title: "Andrej Karpathy: Let's build GPT: from scratch, in code, spelled out"
 generated: { by: claude/opus, at: 2026-10-26T14:30:00Z }
 status: draft
-version: 0.7.0
+version: 0.8.0
 license: CC-BY-SA-4.0
 ---
 
@@ -129,8 +133,8 @@ the scores for the others go down a bit. Press the button a few times and
 Each **training step** has the same three moves: measure the loss, work out
 in which direction each number should move to lower it (that direction is
 the **gradient**), and move it a small step that way. How big that step is
-is set by one number, the **learning rate**; the simulator calls it the step
-size. It is the size of each step, not the number of steps. Real training
+is set by one number, the **learning rate**. It is the size of each step,
+not the number of steps. Real training
 does this for all examples at once, again and again.
 
 Now predict, before you try it: with a tiny learning rate, and with a huge
@@ -153,7 +157,7 @@ but no words. It forgets everything except the last character.
 The bigram model is a table of logits, one row per token. A training step
 computes the loss, its gradient with respect to every logit (the direction
 in which the loss grows), and moves every logit a small step against it; the
-learning rate, which the simulator also calls step size, scales that step.
+learning rate scales that step.
 For softmax with cross-entropy the gradient is simple: the correct
 character's logit gains learning rate × (1 − p), every other character's
 loses learning rate × p.

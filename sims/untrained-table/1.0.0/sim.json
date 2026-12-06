@@ -1,0 +1,59 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/untrained-table",
+  "version": "1.0.0",
+  "title": "Look up a row",
+  "description": "The bigram model as a table of scores, one row per character: the last character picks a row, softmax turns the row into probabilities. Before training all scores are 0, so every next character gets the same share.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "bigram-model",
+    "lookup-table",
+    "logits",
+    "softmax"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "untrained-table",
+      "title": "Look up a row"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "terms": [
+    {
+      "ui": "scores (logits)",
+      "means": "logit",
+      "note": "The raw numbers the model holds for each possible next character; learned, not counted."
+    },
+    {
+      "ui": "softmax",
+      "means": "softmax",
+      "note": "Turns a row of scores into probabilities that add up to 100 %."
+    }
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/training-loop@1.3.0",
+  "changelog": "First version.",
+  "integrity": "sha256-nzl8GefPssRUs1gGHjy5NZ6DSINZzFnGpPloHVP3CbY="
+}

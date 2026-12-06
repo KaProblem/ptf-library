@@ -1,0 +1,57 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "Nudge the numbers"
+    },
+    {
+      "click": "#p button:nth-child(1)"
+    },
+    {
+      "click": "#step"
+    },
+    {
+      "expectText": "39 %"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "one-training-step"
+      }
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "click": "[data-lr='5']"
+    },
+    {
+      "click": "#step"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "one-training-step"
+      }
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "predicted \"100 %\" (wrong)",
+          "learning rate 5 gives 97 %"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

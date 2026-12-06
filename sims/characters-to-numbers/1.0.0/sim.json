@@ -1,0 +1,59 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/characters-to-numbers",
+  "version": "1.0.0",
+  "title": "Text becomes numbers",
+  "description": "A character-level tokenizer built from a short English text: every character of the vocabulary has a number, and characters that never occurred in the training text (ü, ß) have none.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "tokenizer",
+    "vocabulary",
+    "encoding"
+  ],
+  "levels": [
+    "child",
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "characters-to-numbers",
+      "title": "Text becomes numbers"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "terms": [
+    {
+      "ui": "vocabulary",
+      "means": "vocabulary",
+      "note": "All the different characters of the training text; each gets a number."
+    },
+    {
+      "ui": "tokenizer",
+      "means": "tokenizer",
+      "note": "Turns text into numbers and back."
+    }
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/next-char-basics@1.1.0",
+  "changelog": "First version.",
+  "integrity": "sha256-GhWwUwpJ5wtS/FrH7jwOS/FNSuXgWSe0kZzUp7fjVFU="
+}

@@ -32,33 +32,35 @@ leads_to:
   - ptf:el/llm-basics/cross-entropy
 duration_min: { highschool: 10, college: 20, expert: 15 }
 simulators:
-  - ref: ptf:sim/next-char-basics@^1.1.0
-    station: counted-probabilities
-    levels: [highschool]
-    role: explore
-    note: Shows probabilities from counting; good bridge before introducing scores and softmax. Say afterwards that a real model does not count; it learns its scores (logits).
-    use_when: the learner needs a concrete feel for probabilities before scores and exponentials
-  - ref: ptf:sim/next-char-basics@^1.1.0
-    station: generate
-    levels: [highschool]
-    role: explore
-    use_when: the learner should see that rolling weighted dice character by character already gives word-like text
-  - ref: ptf:sim/bigram-lab@^1.2.0
-    station: temperature
+  - ref: ptf:sim/what-follows-h@^1.0.0
+    station: what-follows-h
     levels: [highschool, college, expert]
     role: explore
-    use_when: the learner wants to see how creative versus predictable text comes from one setting
-  - ref: ptf:sim/matrix-lab@^1.0.0
-    station: count-pairs
+    note: "These probabilities are counted. Say afterwards that a real model does not count; it learns its scores (logits)."
+    use_when: "the learner needs a concrete feel for probabilities of the next character before scores and exponentials"
+  - ref: ptf:sim/pair-count-table@^1.0.0
+    station: pair-count-table
     levels: [highschool, college, expert]
     role: explore
-    note: The learner fills the table by hand, one pair at a time. Say afterwards that a real model does not count; it learns its scores (logits).
-    use_when: the learner should build a table of next-character counts by hand, to see where one row per character comes from
-  - ref: ptf:sim/matrix-lab@^1.0.0
-    station: rows-to-probabilities
+    note: "Say afterwards that a real model does not count; it learns its scores (logits)."
+    use_when: "the learner should build a table of next-character counts by hand, to see where one row per character comes from"
+  - ref: ptf:sim/row-probabilities@^1.0.0
+    station: row-probabilities
     levels: [highschool, college, expert]
     role: practice
-    use_when: the learner mixes up "share of the row" and "share of the whole table", or should see that each row is its own list of probabilities adding up to 1
+    note: "College and above: P[i, j] = N[i, j] / sum of row i; in code `P / P.sum(dim=1, keepdim=True)`."
+    use_when: "the learner mixes up \"share of the row\" and \"share of the whole table\", or should see that each row is its own list of probabilities adding up to 1"
+  - ref: ptf:sim/dice-text@^1.0.0
+    station: dice-text
+    levels: [highschool, college, expert]
+    role: explore
+    use_when: "the learner should see that drawing character by character from such probabilities already gives word-like text"
+  - ref: ptf:sim/temperature-dial@^1.0.0
+    station: temperature-dial
+    levels: [highschool, college, expert]
+    role: explore
+    note: "Introduce temperature first. College and above: the scores are divided by the temperature before softmax, softmax(z / T)."
+    use_when: "the learner wants to see how predictable versus varied text comes from one setting"
 code:
   - ref: ptf:code/gpt-from-scratch@^1.0.0
     step: bigram
@@ -99,7 +101,7 @@ sources:
     title: "Andrej Karpathy: Let's build GPT: from scratch, in code, spelled out"
 generated: { by: claude/opus, at: 2026-10-26T12:30:00Z }
 status: draft
-version: 0.9.0
+version: 0.10.0
 license: CC-BY-SA-4.0
 ---
 

@@ -1,0 +1,61 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "From counts to probabilities"
+    },
+    {
+      "click": "#p button:nth-child(1)"
+    },
+    {
+      "click": "#norm"
+    },
+    {
+      "expectText": "80%"
+    },
+    {
+      "expectText": "That is 4 out of all 13 pairs"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "row-probabilities"
+      }
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "row-probabilities"
+      }
+    },
+    {
+      "click": "#draw"
+    },
+    {
+      "expectText": "20 draws after a"
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "predicted \"31 %\" (wrong)",
+          "the table shows probabilities",
+          "20 draws after a gave n"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/text-loss",
+  "version": "1.0.0",
+  "title": "The loss of a whole text",
+  "description": "The loss of a text is the average surprise over all its characters. A model that counted character pairs in an English play scores a line of English far lower than letter salad of the same length, and the salad lands close to blind guessing.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "cross-entropy",
+    "loss",
+    "average"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "text-loss",
+      "title": "The loss of a whole text"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "terms": [
+    {
+      "ui": "loss",
+      "means": "loss",
+      "note": "How surprised the model was by the real next character: −ln(p), averaged over the text. Lower is better."
+    }
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/bigram-lab@1.2.0",
+  "changelog": "First version.",
+  "integrity": "sha256-e2FD+wxNaYbuO6e1JsiepK/9nUPKkJJOvoHrL3JLcJI="
+}

@@ -1,0 +1,59 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/masked-softmax-table",
+  "version": "1.0.0",
+  "title": "Scores, mask, softmax",
+  "description": "Scores, causal mask and softmax as three steps on a whole 4 × 4 table: the mask sets the future to −∞, softmax turns each row into weights that add up to 100 %, and equal scores give the plain average of the past.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "masked-softmax",
+    "causal-mask",
+    "attention-weights",
+    "matrix"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "masked-softmax-table",
+      "title": "Scores, mask, softmax"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "terms": [
+    {
+      "ui": "softmax",
+      "means": "softmax",
+      "note": "Turns a row of scores into positive weights that add up to 100 %; a higher score gets a larger share."
+    },
+    {
+      "ui": "causal mask",
+      "means": "causal mask",
+      "note": "Blocks every later position, so a row reads only itself and the past."
+    }
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/matrix-lab@1.0.0",
+  "changelog": "First version.",
+  "integrity": "sha256-4+yrqmnO7HxNkDaOeaA8JSLpMV4Pr2hxOZZRTnw3EwU="
+}

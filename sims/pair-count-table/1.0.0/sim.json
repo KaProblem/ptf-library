@@ -1,0 +1,45 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/pair-count-table",
+  "version": "1.0.0",
+  "title": "Count pairs into a table",
+  "description": "The learner fills the 5 × 5 count table of the text \"banana bandana\" pair by pair: the row is a character, the column the character that follows it.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "bigram-counts",
+    "matrix",
+    "next-character"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "pair-count-table",
+      "title": "Count pairs into a table"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "station_completed"
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/matrix-lab@1.0.0",
+  "changelog": "First version.",
+  "integrity": "sha256-031eJnuky68Lf7rXmpU/eUSrRa+i+mTNav0Ey15HDUk="
+}

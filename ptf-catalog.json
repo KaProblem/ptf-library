@@ -62,11 +62,11 @@
     {
       "kind": "bundle",
       "id": "llm-basics",
-      "version": "0.10.0",
+      "version": "0.11.0",
       "title": "How large language models work",
       "summary": "From \"guess the next character\" to the transformer, built up step by step with hands-on simulators.",
       "path": "bundles/llm-basics",
-      "digest": "sha256-GMK/EEsjqWaMO4kOGpPg8T8tcNlNUYXMXk4BaioFR1E="
+      "digest": "sha256-UKdEGkEGRN5TgSIJbR6lM45ANp1lnuE0hnj+1phAfNE="
     },
     {
       "kind": "bundle",
@@ -112,6 +112,15 @@
       "summary": "Self-attention hands-on: guess who a word listens to, steer a query against keys, see what the values carry, why scores are scaled by 1/sqrt(d), and why attention needs positions.",
       "path": "sims/attention-lab/1.2.0",
       "digest": "sha256-mFhwYdDfanCrO4EjaYOYzoDMN4DSX7hPpUz8TutnD1o="
+    },
+    {
+      "kind": "sim",
+      "id": "ptf:sim/average-of-the-past",
+      "version": "1.0.0",
+      "title": "Average of the past",
+      "summary": "Eight positions carry a number each; a position gathers the average of itself and everything before it and never reads what comes later.",
+      "path": "sims/average-of-the-past/1.0.0",
+      "digest": "sha256-X7qJ0qqR0yCEM05/BReL82wQD5v32e61lyoj8FLhgCA="
     },
     {
       "kind": "sim",
@@ -169,6 +178,24 @@
     },
     {
       "kind": "sim",
+      "id": "ptf:sim/characters-to-numbers",
+      "version": "1.0.0",
+      "title": "Text becomes numbers",
+      "summary": "A character-level tokenizer built from a short English text: every character of the vocabulary has a number, and characters that never occurred in the training text (ü, ß) have none.",
+      "path": "sims/characters-to-numbers/1.0.0",
+      "digest": "sha256-6M+ZWHZaRbO+Pfl4lN8zfx4qDYHXXUlM/NGlqlcTK10="
+    },
+    {
+      "kind": "sim",
+      "id": "ptf:sim/dice-text",
+      "version": "1.0.0",
+      "title": "Writing with dice",
+      "summary": "Text generation as a loop: look up the probabilities after the last character, draw one character, append, repeat. The learner compares text from counted probabilities with text from a model where every character is equally likely.",
+      "path": "sims/dice-text/1.0.0",
+      "digest": "sha256-rgilW3xuv1emJnF1kRzazFCcv2ulCJSiRosLZXXj7T0="
+    },
+    {
+      "kind": "sim",
       "id": "ptf:sim/falling-tower",
       "version": "1.0.0",
       "title": "The falling tower",
@@ -193,6 +220,15 @@
       "summary": "Drop two objects from a 56 m leaning tower, with air, without air and on the Moon; speed graphs, terminal speed and the numerical method behind it.",
       "path": "sims/falling-tower/1.1.1",
       "digest": "sha256-yhKu3v7hs/4iGg1TYVHCFYVV4QSJ976kwTbol33wQjE="
+    },
+    {
+      "kind": "sim",
+      "id": "ptf:sim/future-leak",
+      "version": "1.0.0",
+      "title": "Open the future",
+      "summary": "The averages over the past as a triangular table of weights for five positions. The learner opens a future cell and sees the leak: the row now reads a number it is supposed to predict.",
+      "path": "sims/future-leak/1.0.0",
+      "digest": "sha256-BkKFqLIDqXK39bRlU8Nm7UZ5VVPs4/pvwK1wSy2V/oM="
     },
     {
       "kind": "sim",
@@ -223,6 +259,15 @@
     },
     {
       "kind": "sim",
+      "id": "ptf:sim/guess-next-character",
+      "version": "1.0.0",
+      "title": "Guess the next character",
+      "summary": "The learner plays the language model: a piece of an English play is cut off, and they guess the character that comes next, five times. Afterwards each round shows what a model that sees only the last character would have guessed.",
+      "path": "sims/guess-next-character/1.0.0",
+      "digest": "sha256-RG2i75p5G28kSyMp6rEzbhhfxJDCiM8A7KFoMlLpAB4="
+    },
+    {
+      "kind": "sim",
       "id": "ptf:sim/inclined-plane",
       "version": "1.0.0",
       "title": "The inclined plane",
@@ -247,6 +292,15 @@
       "summary": "Race balls, cylinders, rings and a sliding block down a ramp; hear the square law with bells; see how the slope splits gravity and where rolling energy goes.",
       "path": "sims/inclined-plane/1.1.1",
       "digest": "sha256-4o0+IXOXD0R2Mvh5o9NbBJLL3ZZB476WaCfzlvnX7k8="
+    },
+    {
+      "kind": "sim",
+      "id": "ptf:sim/learning-rate-race",
+      "version": "1.0.0",
+      "title": "Three learning rates",
+      "summary": "The full training loop on a tiny bigram table (13 examples from \"banana bandana\"): average loss, a step for every row, repeat. The learner predicts which of three learning rates reaches a low loss fastest and watches small steps crawl, medium steps converge and huge steps jump around.",
+      "path": "sims/learning-rate-race/1.0.0",
+      "digest": "sha256-JBaRM4S1nmotRNwLEvWTBUNJQU3xbYESyNKZV4x1im8="
     },
     {
       "kind": "sim",
@@ -283,6 +337,15 @@
       "summary": "Cross-entropy loss up close: surprise per character, averaging over a sentence, and distributing probability yourself.",
       "path": "sims/loss-lens/1.3.0",
       "digest": "sha256-pMaLoXpIKgYm+6Ix88K0RfKXgdB7QwY3G94xGWEhao4="
+    },
+    {
+      "kind": "sim",
+      "id": "ptf:sim/masked-softmax-table",
+      "version": "1.0.0",
+      "title": "Scores, mask, softmax",
+      "summary": "Scores, causal mask and softmax as three steps on a whole 4 × 4 table: the mask sets the future to −∞, softmax turns each row into weights that add up to 100 %, and equal scores give the plain average of the past.",
+      "path": "sims/masked-softmax-table/1.0.0",
+      "digest": "sha256-YrUQbYY6qiN/F9r1yXB5fNaModIi+w5SJnfdX9RbB54="
     },
     {
       "kind": "sim",
@@ -385,6 +448,42 @@
     },
     {
       "kind": "sim",
+      "id": "ptf:sim/one-score-up",
+      "version": "1.0.0",
+      "title": "Raise one score",
+      "summary": "One row of a masked softmax: position 5 reads positions 1 to 5. Equal scores give the plain average; raising the score of one position moves weight to it and takes it from all others, and the blocked future stays at 0 %.",
+      "path": "sims/one-score-up/1.0.0",
+      "digest": "sha256-LOvTN99A7qzWBebKk0U56ZwunG9XSdAOB36aGTiiLTE="
+    },
+    {
+      "kind": "sim",
+      "id": "ptf:sim/one-training-step",
+      "version": "1.0.0",
+      "title": "Nudge the numbers",
+      "summary": "One training step on one example of a bigram table: the score of the right next character goes up a little, the others go down, and the loss falls. The learner predicts the effect of one step and compares three learning rates.",
+      "path": "sims/one-training-step/1.0.0",
+      "digest": "sha256-u0CqCjn6+XOQwpfbxbLMkJi36pWmFKGFbU1u5TP58qY="
+    },
+    {
+      "kind": "sim",
+      "id": "ptf:sim/pair-count-table",
+      "version": "1.0.0",
+      "title": "Count pairs into a table",
+      "summary": "The learner fills the 5 × 5 count table of the text \"banana bandana\" pair by pair: the row is a character, the column the character that follows it.",
+      "path": "sims/pair-count-table/1.0.0",
+      "digest": "sha256-F8bDwP/8z7JlKJvfZEOhzEtMl3rLwK9jDPT9GFXRMAc="
+    },
+    {
+      "kind": "sim",
+      "id": "ptf:sim/read-more-text",
+      "version": "1.0.0",
+      "title": "Read more, be less surprised",
+      "summary": "A counting model reads more and more of a short English text; its loss is measured on a part of the text it never reads (validation). The learner predicts the loss before it has read anything and watches the curve fall.",
+      "path": "sims/read-more-text/1.0.0",
+      "digest": "sha256-PydSQjzkOm0Uzfqs/2y91qsGgys2J4LjRKqNajG/y3c="
+    },
+    {
+      "kind": "sim",
       "id": "ptf:sim/residual-stream",
       "version": "1.0.0",
       "title": "Residual highway",
@@ -409,6 +508,51 @@
       "summary": "Why deep transformers train at all: vanishing signals with and without residual connections, layer norm, dropout against memorising, and a parameter counter from a small model to GPT-3.",
       "path": "sims/residual-stream/1.2.0",
       "digest": "sha256-gnFHSRtt+nsBf/Ng8GAUhxIpNWLWi5hnRqpHhqSdi/k="
+    },
+    {
+      "kind": "sim",
+      "id": "ptf:sim/row-probabilities",
+      "version": "1.0.0",
+      "title": "From counts to probabilities",
+      "summary": "A finished count table of next characters becomes a table of probabilities: each row is divided by its own sum, and the next character is drawn from the row of the last one.",
+      "path": "sims/row-probabilities/1.0.0",
+      "digest": "sha256-Ga1eUEAvPEPlmea6NVAximHoOSqwcXcsBwYB5WZCZdM="
+    },
+    {
+      "kind": "sim",
+      "id": "ptf:sim/snippet-examples",
+      "version": "1.0.0",
+      "title": "One snippet, many examples",
+      "summary": "A snippet of text holds one training example per position: the characters so far are the context, the next character is the target. The learner predicts how many examples a 9-character snippet holds and varies the context length.",
+      "path": "sims/snippet-examples/1.0.0",
+      "digest": "sha256-zHGEh1H/kESBwh3W7FoNhDvBIyyf2ShkQr2b3C/g/74="
+    },
+    {
+      "kind": "sim",
+      "id": "ptf:sim/surprise-meter",
+      "version": "1.0.0",
+      "title": "Measuring surprise",
+      "summary": "The loss of a single prediction is −ln(p), where p is the probability the model gave to the character that really came. The learner predicts what happens when p drops from 10 % to 1 % and then moves p.",
+      "path": "sims/surprise-meter/1.0.0",
+      "digest": "sha256-gUcmOAaiXcrpsBJf3NG9SQcd5w6Ju16loxY/Gc3OR7M="
+    },
+    {
+      "kind": "sim",
+      "id": "ptf:sim/temperature-dial",
+      "version": "1.0.0",
+      "title": "Bold or careful",
+      "summary": "One setting sharpens or flattens the probabilities before a character is drawn. The learner predicts what text a very low temperature gives, then compares low and high temperature on the same counted model.",
+      "path": "sims/temperature-dial/1.0.0",
+      "digest": "sha256-LMUab+AFfRrAfgjCpmUIMICzwO2EjTlgT4DHIFP/uss="
+    },
+    {
+      "kind": "sim",
+      "id": "ptf:sim/text-loss",
+      "version": "1.0.0",
+      "title": "The loss of a whole text",
+      "summary": "The loss of a text is the average surprise over all its characters. A model that counted character pairs in an English play scores a line of English far lower than letter salad of the same length, and the salad lands close to blind guessing.",
+      "path": "sims/text-loss/1.0.0",
+      "digest": "sha256-4vq0j2YyKPx3Drrvvrb7r+f0LEWb6Hqn6+Log8VPSN4="
     },
     {
       "kind": "sim",
@@ -472,6 +616,33 @@
       "summary": "Multi-head attention patterns, the per-token feed-forward layer, and a ladder that adds components one by one with real validation losses from a small Shakespeare model.",
       "path": "sims/transformer-block/1.1.0",
       "digest": "sha256-TZE3Pl1WePRZpYjve+MmY7yATq5OLlN4jA4IaKpYFKE="
+    },
+    {
+      "kind": "sim",
+      "id": "ptf:sim/untrained-table",
+      "version": "1.0.0",
+      "title": "Look up a row",
+      "summary": "The bigram model as a table of scores, one row per character: the last character picks a row, softmax turns the row into probabilities. Before training all scores are 0, so every next character gets the same share.",
+      "path": "sims/untrained-table/1.0.0",
+      "digest": "sha256-eQd/SWBQpzpO5+vgspZPZKKLWUEJaXtZVQxpkvOsC+8="
+    },
+    {
+      "kind": "sim",
+      "id": "ptf:sim/weights-times-values",
+      "version": "1.0.0",
+      "title": "A table that gathers",
+      "summary": "A 4 × 4 table of weights times a column of four numbers, by hand: a triangle of ones sums the past, dividing each row by its sum gives the average of the past, and ones everywhere let the future leak in.",
+      "path": "sims/weights-times-values/1.0.0",
+      "digest": "sha256-6vjz+p8Atb+jW2gsvyShLfMBlm01jnjoO21AVPyDFYk="
+    },
+    {
+      "kind": "sim",
+      "id": "ptf:sim/what-follows-h",
+      "version": "1.0.0",
+      "title": "What follows “h”?",
+      "summary": "Counted from a short English text: which characters follow a given character, and how often. The learner predicts the most frequent follower of \"h\" and compares the lists for other characters.",
+      "path": "sims/what-follows-h/1.0.0",
+      "digest": "sha256-ACSaJt//UDReobLsVGyS0FplEn8PP1VyzDV19hDjFkE="
     },
     {
       "kind": "code",

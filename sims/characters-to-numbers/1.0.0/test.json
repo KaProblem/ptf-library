@@ -1,0 +1,57 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "child",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "Text becomes numbers"
+    },
+    {
+      "click": "#p button:nth-child(1)"
+    },
+    {
+      "expectText": "2 of these characters never occur"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "characters-to-numbers"
+      }
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "characters-to-numbers"
+      }
+    },
+    {
+      "type": {
+        "selector": "#in",
+        "text": "hello"
+      }
+    },
+    {
+      "expectText": "Every character of this text is in the vocabulary"
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "(wrong)",
+          "text on screen \"hello\""
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

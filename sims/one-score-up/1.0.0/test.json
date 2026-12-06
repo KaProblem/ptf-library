@@ -1,0 +1,54 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "Raise one score"
+    },
+    {
+      "expectText": "20 %"
+    },
+    {
+      "click": "#p button[data-ok]"
+    },
+    {
+      "type": {
+        "selector": "#score",
+        "text": "2"
+      }
+    },
+    {
+      "expectText": "Position 2 gets 65 %"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "one-score-up"
+      }
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "one-score-up"
+      }
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "predicted \"They all shrink\" (right)",
+          "score of position 2 is 2"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}
