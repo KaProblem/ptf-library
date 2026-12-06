@@ -1,0 +1,46 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/what-follows-h",
+  "version": "1.0.0",
+  "title": "What follows “h”?",
+  "description": "Counted from a short English text: which characters follow a given character, and how often. The learner predicts the most frequent follower of \"h\" and compares the lists for other characters.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "probability",
+    "bigram-counts",
+    "next-character"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "what-follows-h",
+      "title": "What follows “h”?"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/next-char-basics@1.1.0",
+  "changelog": "First version.",
+  "integrity": "sha256-zgNsk8FtzG0p484c98t74W4tY/c3rC9r76avjkN+cBc="
+}

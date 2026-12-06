@@ -38,11 +38,12 @@ figures:
     objectives: [many-examples]
     use_when: after the learner has guessed how many examples a chunk holds, to show them one by one
 simulators:
-  - ref: ptf:sim/next-char-basics@^1.0.0
-    station: context-window
+  - ref: ptf:sim/snippet-examples@^1.0.0
+    station: snippet-examples
     levels: [highschool, college, expert]
     role: explore
-    use_when: the learner should see the examples in a chunk rather than count them in their head
+    note: "College and above: in code x is the snippet without its last character and y the snippet shifted by one."
+    use_when: "the learner should see that one snippet of text holds one example per position"
 code:
   - ref: ptf:code/gpt-from-scratch@^1.0.0
     step: batches
@@ -54,7 +55,7 @@ sources:
     title: "Andrej Karpathy: Let's build GPT: from scratch, in code, spelled out"
 generated: { by: claude/opus, at: 2026-10-26T13:30:00Z }
 status: draft
-version: 0.6.1
+version: 0.7.0
 license: CC-BY-SA-4.0
 ---
 

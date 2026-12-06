@@ -1,0 +1,54 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "The loss of a whole text"
+    },
+    {
+      "click": "#p button:nth-child(2)"
+    },
+    {
+      "click": "[data-t='0']"
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "click": "[data-t='1']"
+    },
+    {
+      "expectText": "The loss does not count characters"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "text-loss"
+      }
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "text-loss"
+      }
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "(wrong)",
+          "blind guessing 3.87"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

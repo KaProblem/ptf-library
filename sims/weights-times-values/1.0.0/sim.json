@@ -1,0 +1,47 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/weights-times-values",
+  "version": "1.0.0",
+  "title": "A table that gathers",
+  "description": "A 4 × 4 table of weights times a column of four numbers, by hand: a triangle of ones sums the past, dividing each row by its sum gives the average of the past, and ones everywhere let the future leak in.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "matrix-multiplication",
+    "lower-triangular-matrix",
+    "weighted-average",
+    "causal-mask"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "weights-times-values",
+      "title": "A table that gathers"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/matrix-lab@1.0.0",
+  "changelog": "First version.",
+  "integrity": "sha256-IhKk41kxX6UhlR3e8nWuJAtg3WaT1vmEBKY2pvO2rFw="
+}

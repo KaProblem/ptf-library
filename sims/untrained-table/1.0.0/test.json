@@ -1,0 +1,54 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "Look up a row"
+    },
+    {
+      "click": "#p button:nth-child(1)"
+    },
+    {
+      "expectText": "Not yet: the table has not seen the text"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "untrained-table"
+      }
+    },
+    {
+      "click": "#toks button:nth-child(1)"
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "click": "#toks button:nth-child(4)"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "untrained-table"
+      }
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "predicted \"100 %\" (wrong)",
+          "rows looked up: a n"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

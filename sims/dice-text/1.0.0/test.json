@@ -1,0 +1,60 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "Writing with dice"
+    },
+    {
+      "click": "#p button:nth-child(3)"
+    },
+    {
+      "click": "#g100"
+    },
+    {
+      "expectText": "That is what the untrained model writes"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "dice-text"
+      }
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "click": "#mode"
+    },
+    {
+      "expectText": "Model: untrained"
+    },
+    {
+      "click": "#g100"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "dice-text"
+      }
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "(wrong)",
+          "models tried: counted, untrained"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

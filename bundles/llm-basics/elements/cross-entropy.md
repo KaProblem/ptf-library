@@ -32,22 +32,24 @@ leads_to:
   - ptf:el/llm-basics/bigram-model
 duration_min: { highschool: 15, college: 20, expert: 15 }
 simulators:
-  - ref: ptf:sim/loss-lens@^1.0.0
-    station: surprise
-    levels: [highschool]
-    role: explore
-    note: Use when the learner did not get the loss from bigram-lab ("explain differently").
-    use_when: the learner did not get the loss from numbers alone and needs another angle
-  - ref: ptf:sim/bigram-lab@^1.2.0
-    station: loss
+  - ref: ptf:sim/surprise-meter@^1.0.0
+    station: surprise-meter
     levels: [highschool, college, expert]
     role: explore
-    use_when: the learner wants to see the loss computed on real text
-  - ref: ptf:sim/bigram-lab@^1.2.0
-    station: training-curve
+    note: "Introduce the loss as surprise first. College and above: this is the negative log-likelihood of one target."
+    use_when: "the learner should get a feel for −ln(p) for one prediction before any average"
+  - ref: ptf:sim/text-loss@^1.0.0
+    station: text-loss
+    levels: [highschool, college, expert]
+    role: explore
+    note: "College and above: this average is exactly what `F.cross_entropy` returns."
+    use_when: "the learner should see the loss of a whole text as the average surprise, on a text the model expects and one it does not"
+  - ref: ptf:sim/read-more-text@^1.0.0
+    station: read-more-text
     levels: [highschool, college, expert]
     role: practice
-    use_when: the learner should watch the loss fall during training
+    note: "Say what validation loss means before opening it. The model here learns by counting; a trained bigram table ends in the same place."
+    use_when: "the learner should see the loss fall during training and what loss a model that knows nothing has"
 code:
   - ref: ptf:code/gpt-from-scratch@^1.0.0
     step: bigram
@@ -59,7 +61,7 @@ sources:
     title: "Andrej Karpathy: Let's build GPT: from scratch, in code, spelled out"
 generated: { by: claude/opus, at: 2026-10-26T12:30:00Z }
 status: draft
-version: 0.7.0
+version: 0.8.0
 license: CC-BY-SA-4.0
 ---
 

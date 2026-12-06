@@ -1,0 +1,57 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "Open the future"
+    },
+    {
+      "click": "#p button[data-ok]"
+    },
+    {
+      "click": "#tri button[data-c='1,2']"
+    },
+    {
+      "expectText": "Leak: 1 future cell is open"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "future-leak"
+      }
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "click": "#reset"
+    },
+    {
+      "expectText": "All sealed"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "future-leak"
+      }
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "(right)",
+          "closed the future again"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

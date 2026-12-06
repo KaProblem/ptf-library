@@ -1,0 +1,57 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "Average of the past"
+    },
+    {
+      "expectText": "3 + 1 + 4 = 8"
+    },
+    {
+      "click": "#p button:nth-child(2)"
+    },
+    {
+      "expectText": "That is the average of all eight"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "average-of-the-past"
+      }
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "average-of-the-past"
+      }
+    },
+    {
+      "click": "#seq button[data-i='7']"
+    },
+    {
+      "expectText": "The last position reads everything"
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "predicted \"3.875\" (wrong)",
+          "position 8 selected"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "Scores, mask, softmax"
+    },
+    {
+      "click": "[data-step='2']"
+    },
+    {
+      "expectText": "−∞"
+    },
+    {
+      "click": "#p button[data-ok]"
+    },
+    {
+      "click": "[data-step='3']"
+    },
+    {
+      "expectText": "79%"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "masked-softmax-table"
+      }
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "masked-softmax-table"
+      }
+    },
+    {
+      "click": "#zero"
+    },
+    {
+      "expectText": "The results 2, 4, 4, 5 are the averages of the past"
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "predicted \"100 %\" (right)",
+          "all scores set to 0"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

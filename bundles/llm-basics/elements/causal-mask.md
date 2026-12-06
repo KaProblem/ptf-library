@@ -34,34 +34,36 @@ figures:
     objectives: [only-past, triangle-matrix]
     use_when: to show which positions each position may read and the average over them, before or instead of the simulator
 simulators:
-  - ref: ptf:sim/causal-mask@^1.1.0
-    station: average-past
+  - ref: ptf:sim/average-of-the-past@^1.0.0
+    station: average-of-the-past
     levels: [highschool, college, expert]
     role: explore
-    note: Start here; the guess question makes the "no future" rule tangible.
-    use_when: the learner should feel the "no future" rule with a simple average
-  - ref: ptf:sim/causal-mask@^1.1.0
-    station: triangle
+    note: "Start here."
+    use_when: "the learner should feel the \"no future\" rule with a simple average"
+  - ref: ptf:sim/future-leak@^1.0.0
+    station: future-leak
     levels: [highschool, college, expert]
     role: explore
-    note: Let the learner open a future cell and see the leak before explaining why the mask exists.
-    use_when: the learner should see what leaks when the mask is broken
-  - ref: ptf:sim/causal-mask@^1.1.0
-    station: softmax-mask
+    note: "Let the learner open a future cell before you explain why the mask exists."
+    use_when: "the learner should see what leaks when the mask is broken"
+  - ref: ptf:sim/weights-times-values@^1.0.0
+    station: weights-times-values
     levels: [highschool, college, expert]
     role: practice
-    use_when: the learner should see that masked softmax over equal scores gives the same triangle, the bridge to self-attention
-  - ref: ptf:sim/matrix-lab@^1.0.0
-    station: matrix-times-values
+    note: "College and above: this is a matrix product, (T × T) times (T × C) gives (T × C); in code `wei @ x` with `wei = tril / tril.sum(1, keepdim=True)`."
+    use_when: "the learner does not see how one table of weights computes the averages of all positions at once, or matrix multiplication is new to them"
+  - ref: ptf:sim/one-score-up@^1.0.0
+    station: one-score-up
     levels: [highschool, college, expert]
     role: practice
-    note: Small enough to compute by hand (four positions). The learner predicts one row, then switches between a triangle of ones, averages and ones everywhere.
-    use_when: the learner does not see how one table of weights computes the averages of all positions at once, or matrix multiplication is new to them
-  - ref: ptf:sim/matrix-lab@^1.0.0
-    station: mask-softmax-matrix
+    note: "College and above: the future is blocked with −∞ because e^−∞ = 0, while a score of 0 would still give weight e^0 = 1."
+    use_when: "the learner should see how scores turn the plain average into weights that can choose, the bridge to self-attention"
+  - ref: ptf:sim/masked-softmax-table@^1.0.0
+    station: masked-softmax-table
     levels: [highschool, college, expert]
     role: practice
-    use_when: the learner should follow scores, mask and softmax as three steps on a whole table, after softmax-mask showed it for one row
+    note: "Expert: `wei.masked_fill(tril == 0, -inf)`, then `F.softmax(wei, dim=-1)`, then `wei @ x`."
+    use_when: "the learner should follow scores, mask and softmax as three steps on a whole table"
 code:
   - ref: ptf:code/gpt-from-scratch@^1.0.0
     step: averaging
@@ -102,7 +104,7 @@ sources:
     title: "Andrej Karpathy: Let's build GPT: from scratch, in code, spelled out"
 generated: { by: claude/opus, at: 2026-10-26T13:30:00Z }
 status: draft
-version: 0.8.0
+version: 0.9.0
 license: CC-BY-SA-4.0
 ---
 

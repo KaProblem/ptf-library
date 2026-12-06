@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scores, mask, softmax</title>
+<style>
+:root{
+  --bg:#F3F5F7; --surface:#FFFFFF; --ink:#18212E; --muted:#5B6676; --line:#D9DFE6;
+  --accent:#0E6E68; --accent-soft:#D5ECEA; --warn:#C2410C; --warn-soft:#FBE3D6;
+  --f-display:"Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono:ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F151C; --surface:#18212B; --ink:#E6EBF0; --muted:#97A3B2; --line:#2B3744;
+  --accent:#4FC2B8; --accent-soft:#16383A; --warn:#FB8B55; --warn-soft:#3A2218; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F151C; --surface:#18212B; --ink:#E6EBF0; --muted:#97A3B2; --line:#2B3744;
+  --accent:#4FC2B8; --accent-soft:#16383A; --warn:#FB8B55; --warn-soft:#3A2218; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--f-body);
+  padding:12px max(12px,env(safe-area-inset-right,0px)) 24px max(12px,env(safe-area-inset-left,0px))}
+.station{max-width:640px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+h1{font:700 1.35rem/1.15 var(--f-display);text-wrap:balance;margin:0}
+p{margin:0;max-width:65ch}
+.eyebrow{font:600 .75rem/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.mono{font-family:var(--f-mono)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font-family:var(--f-body)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+button.btn{font:600 .95rem var(--f-body);min-height:44px;padding:8px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);cursor:pointer}
+button.btn.ghost{background:transparent;color:var(--accent)}
+button.btn[aria-pressed="true"]{background:var(--accent-soft);color:var(--ink)}
+input[type=range]{accent-color:var(--accent);flex:1 1 160px;min-height:44px;min-width:0}
+label{color:var(--muted);font-size:.95rem}
+.note{color:var(--muted);font-size:.95rem}
+.q{font-weight:600}
+.scroll{overflow-x:auto;max-width:100%}
+.out{font:.92rem/1.5 var(--f-mono);white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px}
+.feedback{border-left:4px solid var(--accent);padding:8px 12px;background:var(--accent-soft);border-radius:4px}
+.feedback.bad{border-color:var(--warn);background:var(--warn-soft)}
+.take{border-left:4px solid var(--accent);padding:6px 12px}
+.predict{display:flex;flex-wrap:wrap;gap:8px}
+.predict.col{flex-direction:column}
+.predict button{font:600 1rem var(--f-body);text-align:left;min-width:64px;min-height:44px;padding:8px 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.predict button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.predict button.right{border-color:var(--accent);background:var(--accent-soft)}
+.predict button.wrong{border-color:var(--warn);background:var(--warn-soft)}
+table.grid{border-collapse:collapse;font:.85rem var(--f-mono);font-variant-numeric:tabular-nums}
+table.grid th{color:var(--muted);font-weight:600;padding:4px 6px}
+table.grid td{width:42px;height:40px;text-align:center;border:1px solid var(--line);padding:0}
+table.grid td button{width:100%;height:100%;min-height:40px;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer}
+table.grid td.hit{background:var(--accent-soft);font-weight:700}
+table.grid td.zero{color:var(--muted)}
+table.grid td.sum{border-style:dashed;color:var(--muted)}
+table.grid td.fut{background:repeating-linear-gradient(45deg,transparent 0 6px,var(--line) 6px 7px)}
+table.grid td.leak{outline:2px solid var(--warn);outline-offset:-2px}
+table.mx td{width:38px;font-size:.78rem}
+table.mx td.op{border:0;width:16px;color:var(--muted)}
+table.mx td.x{background:var(--bg)}
+table.mx td.res{width:50px;font-weight:700}
+table.mx tr.sel td.w,table.mx tr.sel td.res{outline:2px solid var(--accent);outline-offset:-2px}
+.bars{display:flex;flex-direction:column;gap:4px;font:.9rem var(--f-mono)}
+.bar{display:grid;grid-template-columns:3.2em 1fr 3.6em;gap:8px;align-items:center}
+.bar .fill{height:18px;background:var(--accent);border-radius:3px;min-width:2px}
+.bar .v{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.tok{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font:1rem var(--f-mono);color:var(--ink);cursor:pointer}
+.tok[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+svg text{font-family:var(--f-mono)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+html:not([lang="de"]) i-de,html[lang="de"] i-en{display:none!important}
+i-en,i-de{font-style:inherit}
+</style>
+</head>
+<body>
+<section class="station" data-station="masked-softmax-table">
+  <span class="eyebrow"><i-en>Three steps, whole table</i-en><i-de>Drei Schritte, ganze Tabelle</i-de></span>
+  <h1><i-en>Scores, mask, softmax</i-en><i-de>Punkte, Maske, Softmax</i-de></h1>
+  <p><i-en>Each row is a position that reads from itself and earlier positions. It starts from <b>scores</b> (higher = more interesting). The <b>causal mask</b> sets every future cell to −∞, and <b>softmax</b> turns each row into weights that add up to 100 %.</i-en><i-de>Jede Zeile ist eine Stelle, die von sich und früheren Stellen liest. Am Anfang stehen <b>Punkte</b> (Scores; höher = interessanter). Die <b>kausale Maske</b> setzt jedes Zukunftsfeld auf −∞, und <b>Softmax</b> macht aus jeder Zeile Gewichte, die zusammen 100 % ergeben.</i-de></p>
+  <div class="row" role="group" aria-label="Step">
+    <button class="btn ghost" data-step="1"><i-en>1 Scores</i-en><i-de>1 Punkte</i-de></button>
+    <button class="btn ghost" data-step="2"><i-en>2 Mask</i-en><i-de>2 Maske</i-de></button>
+    <button class="btn ghost" data-step="3" disabled><i-en>3 Softmax</i-en><i-de>3 Softmax</i-de></button>
+  </div>
+  <div class="scroll"><table class="grid mx" id="table" aria-label="Scores, mask, weights"></table></div>
+  <p class="note" id="note" aria-live="polite"></p>
+  <p class="q"><i-en>Before step 3: row 1 has the lowest score of the table, −1. Which weight does softmax give that cell?</i-en><i-de>Vor Schritt 3: Zeile 1 hat mit −1 die niedrigste Punktzahl der Tabelle. Welches Gewicht gibt Softmax diesem Feld?</i-de></p>
+  <div class="predict" id="p" role="group" aria-label="Prediction">
+    <button data-mis="softmax-makes-zeros" data-fb-en="No: softmax shares 100 % among the open cells of a row. Row 1 has one open cell, so it gets everything, whatever its score." data-fb-de="Nein: Softmax verteilt 100 % auf die offenen Felder einer Zeile. Zeile 1 hat ein offenes Feld, also bekommt es alles, egal mit welcher Punktzahl.">0 %</button>
+    <button data-fb-en="Softmax does not compare across rows. It works inside one row, and row 1 has only one open cell: 100 %." data-fb-de="Softmax vergleicht nicht über Zeilen hinweg. Es arbeitet innerhalb einer Zeile, und Zeile 1 hat nur ein offenes Feld: 100 %.">25 %</button>
+    <button data-ok data-fb-en="Right. Softmax compares scores only inside a row. Row 1 has a single open cell, so it gets 100 %, whatever its score." data-fb-de="Richtig. Softmax vergleicht Punkte nur innerhalb einer Zeile. Zeile 1 hat ein einziges offenes Feld, also bekommt es 100 %, egal mit welcher Punktzahl.">100 %</button>
+  </div>
+  <p class="feedback" hidden></p>
+  <div class="row"><button class="btn ghost" id="zero"></button></div>
+  <p class="take" id="take" hidden><i-en><b>Takeaway:</b> the mask decides who may be read, the scores decide how much. With all scores at 0, every row is the plain average of its past.</i-en><i-de><b>Merke:</b> Die Maske entscheidet, wer gelesen werden darf, die Punkte entscheiden, wie stark. Mit allen Punkten auf 0 ist jede Zeile der einfache Mittelwert ihrer Vergangenheit.</i-de></p>
+</section>
+<script src="ptf-sim.js"></script>
+<script>
+const SIM_ID = "ptf:sim/masked-softmax-table", SIM_VERSION = "1.0.0", STATION = "masked-softmax-table";
+/* Shared glue of an atomic PTF simulator (SIMULATOR-SPEC.md §7 rules 3 and 4): one station, no level switch. */
+const SIM_LOCALES = ["en", "de"];
+let LOCALE = "en", READY = false, DONE = false;
+const $ = id => document.getElementById(id);
+/* UI language: static text as <i-en>/<i-de> pairs, dynamic text via L(en, de). */
+const L = (en, de) => LOCALE === "de" ? de : en;
+const fmt = (x, d = 2) => x.toLocaleString(LOCALE === "de" ? "de-DE" : "en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+const pct = (x, d = 0) => fmt(x * 100, d) + " %";
+function setLocale(loc) {
+  LOCALE = /^de/i.test(loc || "") ? "de" : "en";
+  document.documentElement.lang = LOCALE;
+  if (READY) { rerender(); refreshFeedback(); }
+}
+setLocale(navigator.language);
+const ptf = PTF.connect({
+  id: SIM_ID, version: SIM_VERSION,
+  onInit(ctx) { if (ctx.locale) setLocale(ctx.locale); },
+  snapshot() { return [`UI language: ${LOCALE}`, DONE ? "Task completed" : "Task not completed yet", simSnapshot()].join(". "); }
+});
+const hostLevel = () => (ptf.context && ptf.context.level) || undefined;
+function answered(correct, misconception, response) {
+  const result = { correct };
+  if (misconception && !correct) result.misconception = misconception;
+  if (response !== undefined) result.response = String(response);
+  ptf.event("answered", { station: STATION, level: hostLevel(), result });
+}
+function experienced(data) { ptf.event("experienced", { station: STATION, level: hostLevel(), data }); }
+function done() { if (DONE) return; DONE = true; ptf.stationCompleted(STATION, { level: hostLevel() }); }
+/* Predictions (rule 5): <div class="predict" id="..."> with buttons carrying data-ok / data-mis / data-fb-en / data-fb-de,
+   followed by <p class="feedback" hidden>. Picking gives no hint; judge(id) marks the pick once the result is on screen. */
+const PICK = {};
+const label = b => (b.querySelector("i-en") || b).textContent.trim();
+function initPredict(id, onPick) {
+  const box = $(id);
+  box.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    if (box.dataset.judged) return;
+    box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    PICK[id] = label(b);
+    if (onPick) onPick(b);
+  }));
+}
+function judge(id) {
+  const box = $(id), b = box.querySelector('button[aria-pressed="true"]'), fb = box.nextElementSibling;
+  if (!b || box.dataset.judged) return;
+  box.dataset.judged = "1";
+  const ok = b.hasAttribute("data-ok");
+  b.classList.add(ok ? "right" : "wrong");
+  if (!ok) box.querySelectorAll("[data-ok]").forEach(x => x.classList.add("right"));
+  fb.hidden = false; fb.classList.toggle("bad", !ok); fb.dataset.from = id;
+  fb.textContent = LOCALE === "de" ? b.dataset.fbDe : b.dataset.fbEn;
+  PICK[id + "ok"] = ok;
+  answered(ok, b.dataset.mis, label(b));
+}
+function refreshFeedback() {
+  document.querySelectorAll(".feedback[data-from]").forEach(fb => {
+    const b = $(fb.dataset.from).querySelector('button[aria-pressed="true"]');
+    if (b) fb.textContent = LOCALE === "de" ? b.dataset.fbDe : b.dataset.fbEn;
+  });
+}
+const said = (id, what) => PICK[id] ? `${what}: predicted "${PICK[id]}"${PICK[id + "ok"] === undefined ? " (not judged yet)" : PICK[id + "ok"] ? " (right)" : " (wrong)"}` : `${what}: no prediction yet`;
+
+const X = [2, 6, 4, 8], T = X.length;
+const SCORES = [[-1, 2, 0, 1], [1, 1, 3, 0], [0, 2, 0, 1], [1, 0, 1, 3]];
+let step = 1, zero = false;
+function softmax(a) { const m = Math.max(...a), e = a.map(x => Math.exp(x - m)), s = e.reduce((x, y) => x + y, 0); return e.map(x => x / s); }
+const score = (i, j) => zero ? 0 : SCORES[i][j];
+function weights(i) { const p = softmax(X.slice(0, i + 1).map((_, j) => score(i, j))); return X.map((_, j) => j <= i ? p[j] : 0); }
+const out = i => weights(i).reduce((a, w, j) => a + w * X[j], 0);
+const minus = n => String(n).replace("-", "−");
+function rerender() {
+  const s3 = step === 3;
+  let h = `<tr><th></th>${X.map((_, j) => `<th scope="col">${j + 1}</th>`).join("")}${s3 ? `<td class="op"></td><th scope="col">x</th><td class="op"></td><th scope="col">${L("Result", "Ergebnis")}</th>` : ""}</tr>`;
+  for (let i = 0; i < T; i++) {
+    const w = weights(i);
+    h += `<tr><th scope="row">${i + 1}</th>` + X.map((_, j) => {
+      const fut = j > i;
+      if (step === 1) return `<td class="w">${minus(score(i, j))}</td>`;
+      if (step === 2) return `<td class="w ${fut ? "fut zero" : ""}">${fut ? "−∞" : minus(score(i, j))}</td>`;
+      return `<td class="w ${fut ? "fut zero" : ""}" style="${fut ? "" : `background:color-mix(in srgb, var(--accent) ${Math.round(12 + w[j] * 60)}%, transparent)`}">${fmt(w[j] * 100, 0)}%</td>`;
+    }).join("") + (s3 ? `<td class="op">·</td><td class="x">${X[i]}</td><td class="op">=</td><td class="res">${fmt(out(i), 2)}</td>` : "") + "</tr>";
+  }
+  $("table").innerHTML = h;
+  document.querySelectorAll("[data-step]").forEach(b => { b.setAttribute("aria-pressed", +b.dataset.step === step); if (b.dataset.step === "3") b.disabled = !PICK.p; });
+  $("zero").setAttribute("aria-pressed", zero);
+  $("zero").textContent = zero ? L("Bring the scores back", "Punkte zurückholen") : L("Set all scores to 0", "Alle Punkte auf 0");
+  $("take").hidden = PICK.pok === undefined;
+  $("note").textContent = step === 1 ? L("Step 1: one score for every pair of positions, also for the future ones (top right).", "Schritt 1: eine Punktzahl für jedes Paar von Stellen, auch für die zukünftigen (oben rechts).")
+    : step === 2 ? L("Step 2: every cell above the diagonal is the future and is set to −∞.", "Schritt 2: Jedes Feld über der Diagonale ist Zukunft und wird auf −∞ gesetzt.")
+    : zero ? L("Step 3 with equal scores: even weights. The results 2, 4, 4, 5 are the averages of the past.", "Schritt 3 mit gleichen Punkten: gleichmäßige Gewichte. Die Ergebnisse 2, 4, 4, 5 sind die Mittelwerte der Vergangenheit.")
+    : L("Step 3: each row adds up to 100 %. Row 3 puts 79 % on position 2, its highest score; the future stays at 0 %. The column “x” holds each position's number, and the result is the weighted mix.", "Schritt 3: Jede Zeile ergibt 100 %. Zeile 3 legt 79 % auf Stelle 2, ihre höchste Punktzahl; die Zukunft bleibt bei 0 %. Die Spalte „x“ enthält die Zahl jeder Stelle, das Ergebnis ist die gewichtete Mischung.");
+}
+document.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => {
+  step = +b.dataset.step;
+  if (step === 3) { judge("p"); done(); }
+  rerender();
+}));
+$("zero").onclick = () => { zero = !zero; experienced({ all_scores_zero: zero, step }); rerender(); };
+initPredict("p", () => rerender());
+function simSnapshot() {
+  return said("p", "Softmax weight of the single open cell in row 1 (100 %)") + `; step ${step} of 3 (scores, mask, softmax)${zero ? ", all scores set to 0" : ""}`;
+}
+rerender(); READY = true;
+</script>
+</body>
+</html>

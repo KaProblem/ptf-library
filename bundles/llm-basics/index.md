@@ -7,7 +7,7 @@ title: How large language models work
 description: From "guess the next character" to the transformer, built up step by step with hands-on simulators.
 lang: en
 license: CC-BY-SA-4.0
-version: 0.10.0
+version: 0.11.0
 tags: [llm, machine-learning, gpt]
 generated: { by: claude/opus, at: 2026-10-26T12:30:00Z }
 ---
@@ -30,13 +30,13 @@ Python file per step, from the tokenizer to a trained GPT that writes text.
 
 | Element | Levels | Simulator |
 | --- | --- | --- |
-| [Tokenizer](elements/tokenizer.md) | child, highschool, college | next-char-basics |
+| [Tokenizer](elements/tokenizer.md) | child, highschool, college | guess-next-character, characters-to-numbers |
 | [Subword tokens](elements/subword-tokens.md) | highschool, college | none (explainer clip) |
-| [Training examples, context and batches](elements/training-examples.md) | highschool, college, expert | next-char-basics |
-| [Softmax](elements/softmax.md) | highschool, college, expert | next-char-basics, bigram-lab, matrix-lab |
-| [Cross-entropy loss](elements/cross-entropy.md) | highschool, college, expert | loss-lens, bigram-lab |
-| [A first model that learns](elements/bigram-model.md) | highschool, college, expert | training-loop, matrix-lab |
-| [Looking back: the causal mask](elements/causal-mask.md) | highschool, college, expert | causal-mask, matrix-lab |
+| [Training examples, context and batches](elements/training-examples.md) | highschool, college, expert | snippet-examples |
+| [Softmax](elements/softmax.md) | highschool, college, expert | what-follows-h, pair-count-table, row-probabilities, dice-text, temperature-dial |
+| [Cross-entropy loss](elements/cross-entropy.md) | highschool, college, expert | surprise-meter, text-loss, read-more-text |
+| [A first model that learns](elements/bigram-model.md) | highschool, college, expert | untrained-table, one-training-step, learning-rate-race, dice-text |
+| [Looking back: the causal mask](elements/causal-mask.md) | highschool, college, expert | average-of-the-past, future-leak, weights-times-values, one-score-up, masked-softmax-table |
 | [Self-attention](elements/self-attention.md) | child, highschool, college, expert | attention-lab |
 | [The transformer block](elements/transformer-block.md) | highschool, college, expert | transformer-block |
 | [Making depth trainable](elements/residual-stream.md) | highschool, college, expert | residual-stream |

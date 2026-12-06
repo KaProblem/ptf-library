@@ -28,6 +28,25 @@ the questions. The content is open; the explanation is personal.
 | [loss-lens](sims/loss-lens/) | 1.0.0, 1.1.0, 1.2.0, 1.3.0 | de | cross-entropy, negative log-likelihood |
 | [causal-mask](sims/causal-mask/) | 1.0.0 | en, de | causal mask, weighted average, masked softmax |
 | [matrix-lab](sims/matrix-lab/) | 1.0.0 | en, de | count table, row probabilities, weights times values, masked softmax as a whole table |
+| [guess-next-character](sims/guess-next-character/) | 1.0.0 | en, de | Guess the next character: next token prediction, language model |
+| [characters-to-numbers](sims/characters-to-numbers/) | 1.0.0 | en, de | Text becomes numbers: tokenizer, vocabulary, encoding |
+| [snippet-examples](sims/snippet-examples/) | 1.0.0 | en, de | One snippet, many examples: training examples, context length, block size |
+| [what-follows-h](sims/what-follows-h/) | 1.0.0 | en, de | What follows “h”?: probability, bigram counts, next character |
+| [pair-count-table](sims/pair-count-table/) | 1.0.0 | en, de | Count pairs into a table: bigram counts, matrix, next character |
+| [row-probabilities](sims/row-probabilities/) | 1.0.0 | en, de | From counts to probabilities: probability, row normalisation, bigram counts |
+| [dice-text](sims/dice-text/) | 1.0.0 | en, de | Writing with dice: generation, sampling, bigram |
+| [temperature-dial](sims/temperature-dial/) | 1.0.0 | en, de | Bold or careful: temperature, sampling, softmax |
+| [surprise-meter](sims/surprise-meter/) | 1.0.0 | en, de | Measuring surprise: cross entropy, negative log likelihood, loss |
+| [text-loss](sims/text-loss/) | 1.0.0 | en, de | The loss of a whole text: cross entropy, loss, average |
+| [read-more-text](sims/read-more-text/) | 1.0.0 | en, de | Read more, be less surprised: validation loss, training, loss curve |
+| [untrained-table](sims/untrained-table/) | 1.0.0 | en, de | Look up a row: bigram model, lookup table, logits |
+| [one-training-step](sims/one-training-step/) | 1.0.0 | en, de | Nudge the numbers: training step, gradient descent, learning rate |
+| [learning-rate-race](sims/learning-rate-race/) | 1.0.0 | en, de | Three learning rates: training loop, learning rate, gradient descent |
+| [average-of-the-past](sims/average-of-the-past/) | 1.0.0 | en, de | Average of the past: causal mask, weighted average, no future |
+| [future-leak](sims/future-leak/) | 1.0.0 | en, de | Open the future: causal mask, lower triangular matrix, leak |
+| [weights-times-values](sims/weights-times-values/) | 1.0.0 | en, de | A table that gathers: matrix multiplication, lower triangular matrix, weighted average |
+| [one-score-up](sims/one-score-up/) | 1.0.0 | en, de | Raise one score: masked softmax, attention weights, softmax |
+| [masked-softmax-table](sims/masked-softmax-table/) | 1.0.0 | en, de | Scores, mask, softmax: masked softmax, causal mask, attention weights |
 | [attention-lab](sims/attention-lab/) | 1.0.0 | en, de | self-attention, query/key/value, scaling, positions |
 | [transformer-block](sims/transformer-block/) | 1.0.0 | en | multi-head attention, feed-forward, loss ladder |
 | [residual-stream](sims/residual-stream/) | 1.0.0 | en | residual connections, layer norm, dropout, parameter count |

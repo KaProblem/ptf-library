@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed
+- `llm-basics` 0.11.0 is the first course with atomic simulators (ptf-spec SIMULATOR-SPEC.md §7 rules 3 and 4): for steps 1 to 6, 19 new simulators of one idea and one phone screen each replace the stations of next-char-basics, bigram-lab, loss-lens, training-loop, causal-mask and matrix-lab. No level switch, no Back/Next, a prediction before every result; the depth for college and expert is in the elements' simulator notes. New (all 1.0.0, en and de): `guess-next-character`, `characters-to-numbers`, `snippet-examples`, `what-follows-h`, `pair-count-table`, `row-probabilities`, `dice-text`, `temperature-dial`, `surprise-meter`, `text-loss`, `read-more-text`, `untrained-table`, `one-training-step`, `learning-rate-race`, `average-of-the-past`, `future-leak`, `weights-times-values`, `one-score-up`, `masked-softmax-table`. The older simulators stay published for the other bundles.
+
 ### Added
 - Simulator `matrix-lab` 1.0.0 (en, de; highschool, college, expert): the tables of the LLM course in a size a learner can compute by hand. Stations `count-pairs` (fill the count table of a 14-character text pair by pair), `rows-to-probabilities` (each row divided by its sum; draw from a row), `matrix-times-values` (a 4 × 4 table of weights times a column of numbers: triangle of ones, averages of the past, ones everywhere and the leak) and `mask-softmax-matrix` (scores, mask, softmax as three steps on a whole table), plus two check questions. Every station asks for a prediction before the result and reports it with the learner's taps in events and snapshot. `llm-basics` 0.10.0 offers the stations from softmax, bigram-model and causal-mask (path `gpt-from-scratch` 0.6.1).
 

@@ -33,17 +33,18 @@ leads_to:
   - ptf:el/llm-basics/softmax
 duration_min: { child: 5, highschool: 10, college: 15 }
 simulators:
-  - ref: ptf:sim/next-char-basics@^1.1.0
-    station: guess
-    levels: [highschool, college]
+  - ref: ptf:sim/guess-next-character@^1.0.0
+    station: guess-next-character
+    levels: [child, highschool, college]
     role: explore
-    note: Let the learner be the model first, before any terminology.
-    use_when: the learner should feel what predicting the next character is like before any terms
-  - ref: ptf:sim/next-char-basics@^1.1.0
-    station: tokenizer
-    levels: [highschool, college]
+    note: "Five rounds. Ask afterwards what they used to guess (spelling, grammar, meaning); the model starts with far less."
+    use_when: "at the very start, so the learner feels the task of a language model before any term is named"
+  - ref: ptf:sim/characters-to-numbers@^1.0.0
+    station: characters-to-numbers
+    levels: [child, highschool, college]
     role: explore
-    use_when: the learner wants to see their own text turned into numbers
+    note: "College and above: this is `stoi`/`encode` in the code lab; real models use word pieces instead of characters, the principle is the same."
+    use_when: "the learner should see text turn into numbers and what happens to a character outside the vocabulary"
 code:
   - ref: ptf:code/gpt-from-scratch@^1.0.0
     step: tokenizer
@@ -55,7 +56,7 @@ sources:
     title: "Andrej Karpathy: Let's build GPT: from scratch, in code, spelled out"
 generated: { by: claude/opus, at: 2026-10-26T12:30:00Z }
 status: draft
-version: 0.7.0
+version: 0.8.0
 license: CC-BY-SA-4.0
 ---
 

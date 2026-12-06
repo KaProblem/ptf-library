@@ -1,0 +1,46 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/dice-text",
+  "version": "1.0.0",
+  "title": "Writing with dice",
+  "description": "Text generation as a loop: look up the probabilities after the last character, draw one character, append, repeat. The learner compares text from counted probabilities with text from a model where every character is equally likely.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "generation",
+    "sampling",
+    "bigram"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "dice-text",
+      "title": "Writing with dice"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/next-char-basics@1.1.0",
+  "changelog": "First version.",
+  "integrity": "sha256-STXQjIj3XxPMwjrEFrGm1nGJG7FvDqS2sP1w0s9zrTg="
+}

@@ -1,0 +1,64 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/one-training-step",
+  "version": "1.0.0",
+  "title": "Nudge the numbers",
+  "description": "One training step on one example of a bigram table: the score of the right next character goes up a little, the others go down, and the loss falls. The learner predicts the effect of one step and compares three learning rates.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "training-step",
+    "gradient-descent",
+    "learning-rate",
+    "cross-entropy"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "one-training-step",
+      "title": "Nudge the numbers"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "terms": [
+    {
+      "ui": "learning rate",
+      "means": "learning rate",
+      "note": "How far one training step moves the scores; too small crawls, too large overshoots."
+    },
+    {
+      "ui": "loss",
+      "means": "loss",
+      "note": "−ln(probability of the right answer); lower is better."
+    },
+    {
+      "ui": "scores",
+      "means": "logit",
+      "note": "The numbers in the model's table; softmax turns a row of them into probabilities."
+    }
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/training-loop@1.3.0",
+  "changelog": "First version.",
+  "integrity": "sha256-FzLR7wbVE+RAgts28eussORaYKNsZFX4xgpbVkXaE6w="
+}

@@ -1,0 +1,64 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "Count pairs into a table"
+    },
+    {
+      "click": "#p button:nth-child(1)"
+    },
+    {
+      "click": "#table button[data-c='1,0']"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "pair-count-table"
+      }
+    },
+    {
+      "click": "#table button[data-c='0,3']"
+    },
+    {
+      "click": "#table button[data-c='0,3']"
+    },
+    {
+      "expectText": "Other way round"
+    },
+    {
+      "click": "#table button[data-c='3,0']"
+    },
+    {
+      "click": "#rest"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "pair-count-table"
+      }
+    },
+    {
+      "expectText": "7 would be right if the pairs did not overlap"
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "13 of 13 pairs placed",
+          "1 wrong taps",
+          "predicted \"7\" (wrong)"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}
