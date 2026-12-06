@@ -1,0 +1,65 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/query-meets-key",
+  "version": "1.0.0",
+  "title": "Question meets label",
+  "description": "Attention weights from query and key as arrows in a plane: every word offers a key, the word \"she\" sends a query, and the better they point the same way, the more attention. The learner turns and stretches the query until \"she\" mainly listens to \"cat\".",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "query",
+    "key",
+    "dot-product",
+    "attention-weights",
+    "softmax"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "query-meets-key",
+      "title": "Question meets label"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "terms": [
+    {
+      "ui": "query (question)",
+      "means": "query",
+      "note": "What the gathering word is looking for, as a vector."
+    },
+    {
+      "ui": "key (label)",
+      "means": "key",
+      "note": "What a word offers, as a vector; it is compared with the query."
+    },
+    {
+      "ui": "attention weight",
+      "means": "attention weight",
+      "note": "The share of attention a word gets; the weights of one word add up to 100 %."
+    }
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/attention-lab@1.2.0",
+  "changelog": "First version.",
+  "integrity": "sha256-rKi/QoCrtwPnMrnWdvAETXVaOK0XjQNAl6GF+DhBCIs="
+}

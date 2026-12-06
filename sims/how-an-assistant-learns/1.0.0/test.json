@@ -1,0 +1,60 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "child",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "In which order does an assistant learn?"
+    },
+    {
+      "click": "#pool button[data-i='1']"
+    },
+    {
+      "expectText": "the model knows no language at all. How does it learn it?"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "how-an-assistant-learns"
+      }
+    },
+    {
+      "click": "#pool button[data-i='0']"
+    },
+    {
+      "expectText": "This is pretraining"
+    },
+    {
+      "click": "#pool button[data-i='1']"
+    },
+    {
+      "click": "#pool button[data-i='2']"
+    },
+    {
+      "click": "#pool button[data-i='3']"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "how-an-assistant-learns"
+      }
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "4 of 4",
+          "wrong taps so far: 1"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

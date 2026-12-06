@@ -1,0 +1,53 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/sliding-context-window",
+  "version": "1.0.0",
+  "title": "Writing through a window",
+  "description": "Generation as a loop: predict, append, repeat. The model only ever sees the last few characters, its context window. The learner predicts what the model knows of the beginning after the text has grown, then writes character by character and watches the window slide.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "context-window",
+    "autoregressive-generation",
+    "block-size"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "sliding-context-window",
+      "title": "Writing through a window"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "terms": [
+    {
+      "ui": "context window",
+      "means": "context window",
+      "note": "The last stretch of text the model can see when it predicts."
+    }
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/gpt-pipeline@1.1.0",
+  "changelog": "First version.",
+  "integrity": "sha256-Q6osrUAiXBNIPIl7DQ0LQlnaMm5YR3N7anolgMHl9MU="
+}

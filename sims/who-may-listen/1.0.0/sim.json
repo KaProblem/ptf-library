@@ -1,0 +1,53 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/who-may-listen",
+  "version": "1.0.0",
+  "title": "Who may listen to whom?",
+  "description": "Decoder, encoder and cross-attention differ in which positions may attend to which. The learner decides which fits a sentiment classifier, then switches between the three attention patterns on a three-word sentence.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "decoder-only",
+    "encoder",
+    "cross-attention",
+    "causal-mask"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "who-may-listen",
+      "title": "Who may listen to whom?"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "terms": [
+    {
+      "ui": "causal mask",
+      "means": "causal mask"
+    }
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/babbler-to-assistant@1.0.0",
+  "changelog": "First version.",
+  "integrity": "sha256-HgutzVybeAmUNrlD43iDmJiEsnMlkEs5WMaakrn/LQs="
+}

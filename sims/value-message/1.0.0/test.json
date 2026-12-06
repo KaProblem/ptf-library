@@ -1,0 +1,57 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "What is passed on?"
+    },
+    {
+      "click": "#p button:nth-child(1)"
+    },
+    {
+      "expectText": "The key was only used to compute the weights"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "value-message"
+      }
+    },
+    {
+      "click": "[data-w='milk']"
+    },
+    {
+      "expectText": "the wrong message arrives"
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "click": "[data-w='even']"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "value-message"
+      }
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "(wrong)",
+          "weights shown: all alike"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

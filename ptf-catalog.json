@@ -62,11 +62,11 @@
     {
       "kind": "bundle",
       "id": "llm-basics",
-      "version": "0.11.0",
+      "version": "0.12.0",
       "title": "How large language models work",
       "summary": "From \"guess the next character\" to the transformer, built up step by step with hands-on simulators.",
       "path": "bundles/llm-basics",
-      "digest": "sha256-UKdEGkEGRN5TgSIJbR6lM45ANp1lnuE0hnj+1phAfNE="
+      "digest": "sha256-a49hMc+nzuryF5Gw/UNGf1aguHbtt6wC5mGYfIRssMo="
     },
     {
       "kind": "bundle",
@@ -85,6 +85,15 @@
       "summary": "The foundations of supervised machine learning in 17 learning elements, from linear regression and gradient descent through classification metrics, data preparation and overfitting to neural networks, embeddings, language models, production systems and AutoML, and fairness, at highschool and college level.",
       "path": "bundles/ml-foundations",
       "digest": "sha256-ZcyYbfwB76ATbcPmzI9tMeXTLcI88yt8E0qmz0NwAE8="
+    },
+    {
+      "kind": "sim",
+      "id": "ptf:sim/assemble-a-gpt",
+      "version": "1.0.0",
+      "title": "Put the parts in order",
+      "summary": "The six stages of a GPT, shuffled: tokenizer, embeddings, transformer blocks, final linear layer, softmax, sampling. The learner taps them in the order the data flows; a wrong tap gets a hint why that part cannot come yet.",
+      "path": "sims/assemble-a-gpt/1.0.0",
+      "digest": "sha256-4JpeXKyi5r0m6KeJpLhvOTgr8WaS821qu7zap5U+yZk="
     },
     {
       "kind": "sim",
@@ -160,6 +169,15 @@
     },
     {
       "kind": "sim",
+      "id": "ptf:sim/build-up-a-gpt",
+      "version": "1.0.0",
+      "title": "Better piece by piece",
+      "summary": "The learner adds the components of a GPT one by one to a small character model trained on Shakespeare and sees the validation loss and a text sample after each addition, after predicting which addition lowers the loss most.",
+      "path": "sims/build-up-a-gpt/1.0.0",
+      "digest": "sha256-4U5vYLMra6ZbfUkc79znmSRgpZ6lPdPqX9V91LCZRAQ="
+    },
+    {
+      "kind": "sim",
       "id": "ptf:sim/causal-mask",
       "version": "1.0.0",
       "title": "Looking back: the causal mask",
@@ -187,12 +205,39 @@
     },
     {
       "kind": "sim",
+      "id": "ptf:sim/count-the-parameters",
+      "version": "1.0.0",
+      "title": "How many parameters?",
+      "summary": "A parameter counter for a GPT: about 12 × layers × width². The learner predicts what doubling the width does, then sets layers and width and tries to reach the size of GPT-3, comparing with a small Shakespeare model.",
+      "path": "sims/count-the-parameters/1.0.0",
+      "digest": "sha256-8LhVgSP4YWrroULrp5IoaDTXrfeJTWMIxDhCUGP7cK0="
+    },
+    {
+      "kind": "sim",
       "id": "ptf:sim/dice-text",
       "version": "1.0.0",
       "title": "Writing with dice",
       "summary": "Text generation as a loop: look up the probabilities after the last character, draw one character, append, repeat. The learner compares text from counted probabilities with text from a model where every character is equally likely.",
       "path": "sims/dice-text/1.0.0",
       "digest": "sha256-rgilW3xuv1emJnF1kRzazFCcv2ulCJSiRosLZXXj7T0="
+    },
+    {
+      "kind": "sim",
+      "id": "ptf:sim/dropout-switch",
+      "version": "1.0.0",
+      "title": "Dropout: don't memorise",
+      "summary": "Dropout switches off a random share of the neurons at every training step. The learner predicts what this does to the gap between the loss on training text and on new text, then sets the dropout rate and watches schematic learning curves and the switched-off neurons.",
+      "path": "sims/dropout-switch/1.0.0",
+      "digest": "sha256-K56+UOIcOu3fz2DFUm4A74LjfIiBMK9oyohSdOvC5lc="
+    },
+    {
+      "kind": "sim",
+      "id": "ptf:sim/each-word-alone",
+      "version": "1.0.0",
+      "title": "Feed-forward: thinking alone",
+      "summary": "The feed-forward layer of a transformer block processes every position separately with the same weights. The learner predicts which outputs change when one word's input changes, then moves a slider and sees that only that word's row changes.",
+      "path": "sims/each-word-alone/1.0.0",
+      "digest": "sha256-N4/RKBhsuUtRbm42xLHREJPAwICcJYo9OTf0zm/6YrE="
     },
     {
       "kind": "sim",
@@ -220,6 +265,15 @@
       "summary": "Drop two objects from a 56 m leaning tower, with air, without air and on the Moon; speed graphs, terminal speed and the numerical method behind it.",
       "path": "sims/falling-tower/1.1.1",
       "digest": "sha256-yhKu3v7hs/4iGg1TYVHCFYVV4QSJ976kwTbol33wQjE="
+    },
+    {
+      "kind": "sim",
+      "id": "ptf:sim/follow-one-prediction",
+      "version": "1.0.0",
+      "title": "One prediction, stage by stage",
+      "summary": "The prompt \"to be or no\" travels through the six stages of a small character GPT. The learner first guesses the next character, then taps through the stages and sees what the data looks like at each one: characters, numbers, vectors, mixed vectors, scores, probabilities, the drawn character.",
+      "path": "sims/follow-one-prediction/1.0.0",
+      "digest": "sha256-4dJ9QCddAVUWZkcJVz1EWwYulqtRod8lLIWWexsBjcc="
     },
     {
       "kind": "sim",
@@ -268,6 +322,24 @@
     },
     {
       "kind": "sim",
+      "id": "ptf:sim/how-an-assistant-learns",
+      "version": "1.0.0",
+      "title": "In which order does an assistant learn?",
+      "summary": "Four training stages of a chat assistant, shuffled: pretraining on internet text, fine-tuning on example conversations, a reward model learned from human comparisons, reinforcement learning against that reward model. The learner taps them in order and reads what each stage produces.",
+      "path": "sims/how-an-assistant-learns/1.0.0",
+      "digest": "sha256-F+fLC9PX7KK1XVB7B4WdRZx8lxnyzsDvsFRMNdLXHSM="
+    },
+    {
+      "kind": "sim",
+      "id": "ptf:sim/how-much-bigger",
+      "version": "1.0.0",
+      "title": "How much bigger is a real model?",
+      "summary": "The small Shakespeare model (about 10 million parameters) next to GPT-2 and GPT-3 (175 billion). The learner estimates the factor, then sees the three sizes as bars on a true scale and on a times-ten scale, plus a stack-of-paper comparison.",
+      "path": "sims/how-much-bigger/1.0.0",
+      "digest": "sha256-fRBpTyLOBv4uRE9TZysjw9yS4UO/FT49mgd1FTXUjlY="
+    },
+    {
+      "kind": "sim",
       "id": "ptf:sim/inclined-plane",
       "version": "1.0.0",
       "title": "The inclined plane",
@@ -292,6 +364,24 @@
       "summary": "Race balls, cylinders, rings and a sliding block down a ramp; hear the square law with bells; see how the slope splits gravity and where rolling energy goes.",
       "path": "sims/inclined-plane/1.1.1",
       "digest": "sha256-4o0+IXOXD0R2Mvh5o9NbBJLL3ZZB476WaCfzlvnX7k8="
+    },
+    {
+      "kind": "sim",
+      "id": "ptf:sim/layer-norm-tamer",
+      "version": "1.0.0",
+      "title": "Layer norm keeps order",
+      "summary": "Layer norm rescales the numbers of one word's vector to mean 0 and spread 1. The learner predicts what happens to wildly large values, then switches between calm and wild inputs and sees that the outputs are identical in range and keep their order.",
+      "path": "sims/layer-norm-tamer/1.0.0",
+      "digest": "sha256-xl7Stg5ixUDeNHBl28/k+SF5h0OSsXnlihHUai44FnY="
+    },
+    {
+      "kind": "sim",
+      "id": "ptf:sim/learned-or-fixed",
+      "version": "1.0.0",
+      "title": "Learned or fixed?",
+      "summary": "Seven parts of a GPT, one decision each: does training change it (it has parameters), or is it a fixed rule? Each decision gets a one-line reason. Covers tokenizer, embedding table, query/key/value, causal mask, feed-forward layers, softmax and sampling.",
+      "path": "sims/learned-or-fixed/1.0.0",
+      "digest": "sha256-rrwhSfyBG6LUYiTC1GxfecfIkvJUV10wxVCw32YdXJc="
     },
     {
       "kind": "sim",
@@ -475,6 +565,15 @@
     },
     {
       "kind": "sim",
+      "id": "ptf:sim/query-meets-key",
+      "version": "1.0.0",
+      "title": "Question meets label",
+      "summary": "Attention weights from query and key as arrows in a plane: every word offers a key, the word \"she\" sends a query, and the better they point the same way, the more attention. The learner turns and stretches the query until \"she\" mainly listens to \"cat\".",
+      "path": "sims/query-meets-key/1.0.0",
+      "digest": "sha256-vK8ZzYrgloOkBWytmFmMa8AWZYldcaFymxQuBfdnG+4="
+    },
+    {
+      "kind": "sim",
       "id": "ptf:sim/read-more-text",
       "version": "1.0.0",
       "title": "Read more, be less surprised",
@@ -520,6 +619,24 @@
     },
     {
       "kind": "sim",
+      "id": "ptf:sim/signal-through-layers",
+      "version": "1.0.0",
+      "title": "Does the learning signal arrive?",
+      "summary": "The gradient as a message passed back through many layers: without a shortcut it is multiplied by a factor per layer and vanishes or explodes; with a residual connection it stays close to 1. The learner predicts 0.8 to the power of 40 and varies depth and factor.",
+      "path": "sims/signal-through-layers/1.0.0",
+      "digest": "sha256-iR7KsKs4OVLHLo5wJWZtSRibiqRghg5DCfVRxj0VY50="
+    },
+    {
+      "kind": "sim",
+      "id": "ptf:sim/sliding-context-window",
+      "version": "1.0.0",
+      "title": "Writing through a window",
+      "summary": "Generation as a loop: predict, append, repeat. The model only ever sees the last few characters, its context window. The learner predicts what the model knows of the beginning after the text has grown, then writes character by character and watches the window slide.",
+      "path": "sims/sliding-context-window/1.0.0",
+      "digest": "sha256-6TIs3BNUtf/83zIgy4JdQTMAukGfrrBk8xu6pqjttuM="
+    },
+    {
+      "kind": "sim",
       "id": "ptf:sim/snippet-examples",
       "version": "1.0.0",
       "title": "One snippet, many examples",
@@ -553,6 +670,15 @@
       "summary": "The loss of a text is the average surprise over all its characters. A model that counted character pairs in an English play scores a line of English far lower than letter salad of the same length, and the salad lands close to blind guessing.",
       "path": "sims/text-loss/1.0.0",
       "digest": "sha256-4vq0j2YyKPx3Drrvvrb7r+f0LEWb6Hqn6+Log8VPSN4="
+    },
+    {
+      "kind": "sim",
+      "id": "ptf:sim/three-attention-heads",
+      "version": "1.0.0",
+      "title": "Three heads, three questions",
+      "summary": "Three attention heads read the same sentence in parallel. The learner predicts whether they end up with the same pattern, then switches between three illustrative attention tables: one head finds the verb, one the previous word, one the word a pronoun refers to.",
+      "path": "sims/three-attention-heads/1.0.0",
+      "digest": "sha256-PGoao9vgLbUyGQEzVdexB+bgGOYlzPR/n/YuckaQ9xA="
     },
     {
       "kind": "sim",
@@ -628,6 +754,15 @@
     },
     {
       "kind": "sim",
+      "id": "ptf:sim/value-message",
+      "version": "1.0.0",
+      "title": "What is passed on?",
+      "summary": "The third vector of attention: the key decides who is heard, the value is what gets passed on. The learner predicts what arrives at \"she\" and switches whom \"she\" listens to, watching the weighted mix of three made-up features change.",
+      "path": "sims/value-message/1.0.0",
+      "digest": "sha256-mn7B+p4JIVr0DIZWLqgmEjE7C2Wu9hPDeQTi0tLuZ6k="
+    },
+    {
+      "kind": "sim",
       "id": "ptf:sim/weights-times-values",
       "version": "1.0.0",
       "title": "A table that gathers",
@@ -643,6 +778,51 @@
       "summary": "Counted from a short English text: which characters follow a given character, and how often. The learner predicts the most frequent follower of \"h\" and compares the lists for other characters.",
       "path": "sims/what-follows-h/1.0.0",
       "digest": "sha256-ACSaJt//UDReobLsVGyS0FplEn8PP1VyzDV19hDjFkE="
+    },
+    {
+      "kind": "sim",
+      "id": "ptf:sim/who-does-she-mean",
+      "version": "1.0.0",
+      "title": "Who does “she” listen to?",
+      "summary": "In the sentence \"The cat drinks milk because she is thirsty\", the learner guesses which earlier word \"she\" should attend to, then taps words to see an illustrative attention pattern: weights over earlier words that depend on meaning, not on distance.",
+      "path": "sims/who-does-she-mean/1.0.0",
+      "digest": "sha256-3iVgFI7zeDW3ohBW/e74kQDgD3aYDgxXfzDdTWhGinI="
+    },
+    {
+      "kind": "sim",
+      "id": "ptf:sim/who-may-listen",
+      "version": "1.0.0",
+      "title": "Who may listen to whom?",
+      "summary": "Decoder, encoder and cross-attention differ in which positions may attend to which. The learner decides which fits a sentiment classifier, then switches between the three attention patterns on a three-word sentence.",
+      "path": "sims/who-may-listen/1.0.0",
+      "digest": "sha256-oVpTx+gDgZwcXZ/PhwLcYd640ghYoyv/s+uM1T9FtE0="
+    },
+    {
+      "kind": "sim",
+      "id": "ptf:sim/who-only-continues-text",
+      "version": "1.0.0",
+      "title": "Which model only continues text?",
+      "summary": "The same prompt, two models: one was only pretrained on internet text and continues it like a web page, the other was additionally trained as an assistant and answers. The learner guesses which is which and then compares both on further prompts.",
+      "path": "sims/who-only-continues-text/1.0.0",
+      "digest": "sha256-bgKAwx3KHQa6hR/vyns10UrzF2POHlP3HlRU1Y+9L9Q="
+    },
+    {
+      "kind": "sim",
+      "id": "ptf:sim/why-scale-scores",
+      "version": "1.0.0",
+      "title": "Why divide by √d?",
+      "summary": "Dot products of random d-dimensional queries and keys have a variance of about d. Without scaling, softmax over them becomes almost one-hot as d grows; dividing by √d keeps the weights spread. The learner predicts the effect and varies d.",
+      "path": "sims/why-scale-scores/1.0.0",
+      "digest": "sha256-j5mMh8/JEumR2y/1akmjCMn9j8dCz1ZPWkz5XaXo5qo="
+    },
+    {
+      "kind": "sim",
+      "id": "ptf:sim/word-order-blind",
+      "version": "1.0.0",
+      "title": "Does attention know the word order?",
+      "summary": "Two sentences with the same words in a different order. Without position information the final full stop gathers exactly the same from both; with a position embedding added to each word, the results differ.",
+      "path": "sims/word-order-blind/1.0.0",
+      "digest": "sha256-m3fYitlpCvai7eQcEQsb1lTkCWELrXU+TMkpsOwNzU0="
     },
     {
       "kind": "code",

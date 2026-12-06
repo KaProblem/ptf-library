@@ -1,0 +1,55 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/who-only-continues-text",
+  "version": "1.0.0",
+  "title": "Which model only continues text?",
+  "description": "The same prompt, two models: one was only pretrained on internet text and continues it like a web page, the other was additionally trained as an assistant and answers. The learner guesses which is which and then compares both on further prompts.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "pretraining",
+    "document-completer",
+    "fine-tuning",
+    "assistant"
+  ],
+  "levels": [
+    "child",
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "who-only-continues-text",
+      "title": "Which model only continues text?"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "terms": [
+    {
+      "ui": "pretrained model",
+      "means": "pretraining",
+      "note": "A model that has only learned to predict how internet text goes on."
+    }
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/babbler-to-assistant@1.0.0",
+  "changelog": "First version.",
+  "integrity": "sha256-33Cw6ygrLm52UURDJtrinbLL6AxtYRJvKVN/OORn5XM="
+}

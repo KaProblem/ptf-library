@@ -1,0 +1,64 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "Better piece by piece"
+    },
+    {
+      "click": "#p button:nth-child(1)"
+    },
+    {
+      "click": "#ladder button[data-i='1']"
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "click": "#ladder button[data-i='2']"
+    },
+    {
+      "click": "#ladder button[data-i='3']"
+    },
+    {
+      "click": "#ladder button[data-i='4']"
+    },
+    {
+      "click": "#ladder button[data-i='5']"
+    },
+    {
+      "expectText": "the biggest step is scaling up"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "build-up-a-gpt"
+      }
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "build-up-a-gpt"
+      }
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "(wrong)",
+          "step 6 of 6",
+          "loss 1.48"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

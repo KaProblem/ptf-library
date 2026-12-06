@@ -1,0 +1,46 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/three-attention-heads",
+  "version": "1.0.0",
+  "title": "Three heads, three questions",
+  "description": "Three attention heads read the same sentence in parallel. The learner predicts whether they end up with the same pattern, then switches between three illustrative attention tables: one head finds the verb, one the previous word, one the word a pronoun refers to.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "multi-head-attention",
+    "attention-head",
+    "attention-weights"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "three-attention-heads",
+      "title": "Three heads, three questions"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/transformer-block@1.1.0",
+  "changelog": "First version.",
+  "integrity": "sha256-N3rG0WWgAuvngvAFSLipkIJochsBjc5w+YdERRR8yOk="
+}

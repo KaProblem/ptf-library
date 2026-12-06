@@ -1,0 +1,59 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/how-an-assistant-learns",
+  "version": "1.0.0",
+  "title": "In which order does an assistant learn?",
+  "description": "Four training stages of a chat assistant, shuffled: pretraining on internet text, fine-tuning on example conversations, a reward model learned from human comparisons, reinforcement learning against that reward model. The learner taps them in order and reads what each stage produces.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "pretraining",
+    "fine-tuning",
+    "reward-model",
+    "rlhf"
+  ],
+  "levels": [
+    "child",
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "how-an-assistant-learns",
+      "title": "In which order does an assistant learn?"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "station_completed"
+  ],
+  "terms": [
+    {
+      "ui": "pretraining",
+      "means": "pretraining",
+      "note": "Reading huge amounts of text and predicting the next token."
+    },
+    {
+      "ui": "fine-tuning",
+      "means": "fine-tuning",
+      "note": "Further training on a small, chosen set of examples."
+    }
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/babbler-to-assistant@1.0.0",
+  "changelog": "First version.",
+  "integrity": "sha256-yryEhqJ9prRYiStuRGiAMJ7e0ycmphdZfJwMEd98jJY="
+}

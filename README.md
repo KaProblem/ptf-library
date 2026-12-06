@@ -47,6 +47,26 @@ the questions. The content is open; the explanation is personal.
 | [weights-times-values](sims/weights-times-values/) | 1.0.0 | en, de | A table that gathers: matrix multiplication, lower triangular matrix, weighted average |
 | [one-score-up](sims/one-score-up/) | 1.0.0 | en, de | Raise one score: masked softmax, attention weights, softmax |
 | [masked-softmax-table](sims/masked-softmax-table/) | 1.0.0 | en, de | Scores, mask, softmax: masked softmax, causal mask, attention weights |
+| [who-does-she-mean](sims/who-does-she-mean/) | 1.0.0 | en, de | Who does “she” listen to?: self attention, attention weights, causal mask |
+| [query-meets-key](sims/query-meets-key/) | 1.0.0 | en, de | Question meets label: query, key, dot product |
+| [value-message](sims/value-message/) | 1.0.0 | en, de | What is passed on?: value vector, weighted average, self attention |
+| [word-order-blind](sims/word-order-blind/) | 1.0.0 | en, de | Does attention know the word order?: position embedding, self attention, permutation invariance |
+| [why-scale-scores](sims/why-scale-scores/) | 1.0.0 | en, de | Why divide by √d?: scaled dot product attention, softmax saturation, variance |
+| [three-attention-heads](sims/three-attention-heads/) | 1.0.0 | en, de | Three heads, three questions: multi head attention, attention head, attention weights |
+| [each-word-alone](sims/each-word-alone/) | 1.0.0 | en, de | Feed-forward: thinking alone: feed forward layer, position wise, transformer block |
+| [build-up-a-gpt](sims/build-up-a-gpt/) | 1.0.0 | en, de | Better piece by piece: transformer block, multi head attention, feed forward layer |
+| [signal-through-layers](sims/signal-through-layers/) | 1.0.0 | en, de | Does the learning signal arrive?: residual connection, vanishing gradient, deep networks |
+| [layer-norm-tamer](sims/layer-norm-tamer/) | 1.0.0 | en, de | Layer norm keeps order: layer norm, normalisation, training stability |
+| [dropout-switch](sims/dropout-switch/) | 1.0.0 | en, de | Dropout: don't memorise: dropout, overfitting, regularisation |
+| [count-the-parameters](sims/count-the-parameters/) | 1.0.0 | en, de | How many parameters?: parameter count, model scale, transformer block |
+| [follow-one-prediction](sims/follow-one-prediction/) | 1.0.0 | en, de | One prediction, stage by stage: forward pass, embedding, logits |
+| [assemble-a-gpt](sims/assemble-a-gpt/) | 1.0.0 | en, de | Put the parts in order: forward pass, gpt architecture, tokenizer |
+| [sliding-context-window](sims/sliding-context-window/) | 1.0.0 | en, de | Writing through a window: context window, autoregressive generation, block size |
+| [learned-or-fixed](sims/learned-or-fixed/) | 1.0.0 | en, de | Learned or fixed?: parameters, training, causal mask |
+| [who-only-continues-text](sims/who-only-continues-text/) | 1.0.0 | en, de | Which model only continues text?: pretraining, document completer, fine tuning |
+| [how-an-assistant-learns](sims/how-an-assistant-learns/) | 1.0.0 | en, de | In which order does an assistant learn?: pretraining, fine tuning, reward model |
+| [how-much-bigger](sims/how-much-bigger/) | 1.0.0 | en, de | How much bigger is a real model?: model scale, parameter count, training data size |
+| [who-may-listen](sims/who-may-listen/) | 1.0.0 | en, de | Who may listen to whom?: decoder only, encoder, cross attention |
 | [attention-lab](sims/attention-lab/) | 1.0.0 | en, de | self-attention, query/key/value, scaling, positions |
 | [transformer-block](sims/transformer-block/) | 1.0.0 | en | multi-head attention, feed-forward, loss ladder |
 | [residual-stream](sims/residual-stream/) | 1.0.0 | en | residual connections, layer norm, dropout, parameter count |

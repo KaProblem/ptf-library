@@ -1,0 +1,66 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "One prediction, stage by stage"
+    },
+    {
+      "click": "#p button:nth-child(3)"
+    },
+    {
+      "expectText": "the model gives “t” 62 % and the space 11 %"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "follow-one-prediction"
+      }
+    },
+    {
+      "click": "#stages button[data-k='1']"
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "click": "#stages button[data-k='2']"
+    },
+    {
+      "click": "#stages button[data-k='3']"
+    },
+    {
+      "click": "#stages button[data-k='4']"
+    },
+    {
+      "expectText": "“t” is the favourite"
+    },
+    {
+      "click": "#stages button[data-k='5']"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "follow-one-prediction"
+      }
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "(wrong)",
+          "stages seen: 6 of 6"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

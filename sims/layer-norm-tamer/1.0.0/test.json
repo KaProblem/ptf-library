@@ -1,0 +1,55 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "Layer norm keeps order"
+    },
+    {
+      "click": "#p button:nth-child(3)"
+    },
+    {
+      "expectText": "Nothing is cut off"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "layer-norm-tamer"
+      }
+    },
+    {
+      "click": "[data-m='tiny']"
+    },
+    {
+      "expectText": "After: average 0, spread 1"
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "layer-norm-tamer"
+      }
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "(wrong)",
+          "input shown: tiny",
+          "inputs looked at: wild, tiny"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

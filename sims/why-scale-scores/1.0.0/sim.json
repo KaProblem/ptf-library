@@ -1,0 +1,59 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/why-scale-scores",
+  "version": "1.0.0",
+  "title": "Why divide by √d?",
+  "description": "Dot products of random d-dimensional queries and keys have a variance of about d. Without scaling, softmax over them becomes almost one-hot as d grows; dividing by √d keeps the weights spread. The learner predicts the effect and varies d.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "scaled-dot-product-attention",
+    "softmax-saturation",
+    "variance"
+  ],
+  "levels": [
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "why-scale-scores",
+      "title": "Why divide by √d?"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "terms": [
+    {
+      "ui": "query",
+      "means": "query"
+    },
+    {
+      "ui": "key",
+      "means": "key"
+    },
+    {
+      "ui": "softmax",
+      "means": "softmax"
+    }
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/attention-lab@1.2.0",
+  "changelog": "First version.",
+  "integrity": "sha256-jDTu0fyYKji89ksL08ZUisoDK2aF5VOT3IIpThqJews="
+}

@@ -1,0 +1,64 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/learned-or-fixed",
+  "version": "1.0.0",
+  "title": "Learned or fixed?",
+  "description": "Seven parts of a GPT, one decision each: does training change it (it has parameters), or is it a fixed rule? Each decision gets a one-line reason. Covers tokenizer, embedding table, query/key/value, causal mask, feed-forward layers, softmax and sampling.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "parameters",
+    "training",
+    "causal-mask",
+    "gpt-architecture"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "learned-or-fixed",
+      "title": "Learned or fixed?"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "station_completed"
+  ],
+  "terms": [
+    {
+      "ui": "tokenizer",
+      "means": "tokenizer"
+    },
+    {
+      "ui": "causal mask",
+      "means": "causal mask"
+    },
+    {
+      "ui": "softmax",
+      "means": "softmax"
+    },
+    {
+      "ui": "sampling",
+      "means": "sampling"
+    }
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/gpt-pipeline@1.1.0",
+  "changelog": "First version.",
+  "integrity": "sha256-N9aa+jud1R5/57v61jJ5EGTN1tYvuWTCyJedVNJFApk="
+}

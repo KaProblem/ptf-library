@@ -1,0 +1,46 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/count-the-parameters",
+  "version": "1.0.0",
+  "title": "How many parameters?",
+  "description": "A parameter counter for a GPT: about 12 × layers × width². The learner predicts what doubling the width does, then sets layers and width and tries to reach the size of GPT-3, comparing with a small Shakespeare model.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "parameter-count",
+    "model-scale",
+    "transformer-block"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "count-the-parameters",
+      "title": "How many parameters?"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/residual-stream@1.2.0",
+  "changelog": "First version.",
+  "integrity": "sha256-r5e2wPK8Wysh9fg4PAzeCQV/exhCw/LGmil+UMwporc="
+}

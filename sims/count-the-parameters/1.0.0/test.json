@@ -1,0 +1,69 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "How many parameters?"
+    },
+    {
+      "click": "#p button:nth-child(1)"
+    },
+    {
+      "type": {
+        "selector": "#ne",
+        "text": "3"
+      }
+    },
+    {
+      "expectText": "More: about four times as many"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "count-the-parameters"
+      }
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "type": {
+        "selector": "#ne",
+        "text": "8"
+      }
+    },
+    {
+      "type": {
+        "selector": "#nl",
+        "text": "96"
+      }
+    },
+    {
+      "expectText": "this is the size of GPT-3"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "count-the-parameters"
+      }
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "(wrong)",
+          "96 layers, width 12288"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

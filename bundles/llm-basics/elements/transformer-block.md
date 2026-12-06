@@ -34,22 +34,24 @@ leads_to:
   - ptf:el/llm-basics/residual-stream
 duration_min: { highschool: 15, college: 25, expert: 15 }
 simulators:
-  - ref: ptf:sim/transformer-block@^1.0.0
-    station: heads
+  - ref: ptf:sim/three-attention-heads@^1.0.0
+    station: three-attention-heads
     levels: [highschool, college, expert]
     role: explore
-    use_when: the learner wants to see different heads ask different questions
-  - ref: ptf:sim/transformer-block@^1.0.0
-    station: feed-forward
+    note: "College and above: h heads of size d/h each are concatenated and projected back to width d, so more heads split the width instead of adding to it (4 heads of 8 give 32). The three patterns are illustrative."
+    use_when: "the learner asks why a model needs more than one attention head"
+  - ref: ptf:sim/each-word-alone@^1.0.0
+    station: each-word-alone
     levels: [highschool, college, expert]
     role: explore
-    note: The key observation is that changing one token's input changes only that token's output.
-    use_when: the learner should see that the feed-forward part works on each token alone
-  - ref: ptf:sim/transformer-block@^1.0.0
-    station: stack
+    note: "The observation that matters: changing one word's input changes only that word's output. College and above: FF(x) = ReLU(x·W1 + b1)·W2 + b2 with an inner layer four times as wide; about two thirds of a block's parameters sit here."
+    use_when: "the learner should see that the feed-forward layer works on each token alone, or thinks it mixes words"
+  - ref: ptf:sim/build-up-a-gpt@^1.0.0
+    station: build-up-a-gpt
     levels: [highschool, college, expert]
     role: practice
-    use_when: the learner wants to see what stacking blocks changes
+    note: "The loss values are from a real run of the small character model; the step before the last one in that run (residual connections plus layer norm, 2.08 to 2.06) is covered in the next element."
+    use_when: "the learner wants to see what each component adds, or which change matters most"
 code:
   - ref: ptf:code/gpt-from-scratch@^1.0.0
     step: transformer-block
@@ -61,7 +63,7 @@ sources:
     title: "Andrej Karpathy: Let's build GPT: from scratch, in code, spelled out"
 generated: { by: claude/opus, at: 2026-10-26T13:30:00Z }
 status: draft
-version: 0.6.0
+version: 0.7.0
 license: CC-BY-SA-4.0
 ---
 

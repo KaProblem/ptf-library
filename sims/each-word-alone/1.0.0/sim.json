@@ -1,0 +1,53 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/each-word-alone",
+  "version": "1.0.0",
+  "title": "Feed-forward: thinking alone",
+  "description": "The feed-forward layer of a transformer block processes every position separately with the same weights. The learner predicts which outputs change when one word's input changes, then moves a slider and sees that only that word's row changes.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "feed-forward-layer",
+    "position-wise",
+    "transformer-block"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "each-word-alone",
+      "title": "Feed-forward: thinking alone"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "terms": [
+    {
+      "ui": "feed-forward layer",
+      "means": "feed-forward layer",
+      "note": "A small network that each word's vector passes through on its own."
+    }
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/transformer-block@1.1.0",
+  "changelog": "First version.",
+  "integrity": "sha256-dCTHyFkJpTQvD5DzsAKxohdr3v0Ne6ID4TILbSZW5EM="
+}

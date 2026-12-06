@@ -1,0 +1,58 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/follow-one-prediction",
+  "version": "1.0.0",
+  "title": "One prediction, stage by stage",
+  "description": "The prompt \"to be or no\" travels through the six stages of a small character GPT. The learner first guesses the next character, then taps through the stages and sees what the data looks like at each one: characters, numbers, vectors, mixed vectors, scores, probabilities, the drawn character.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "forward-pass",
+    "embedding",
+    "logits",
+    "softmax",
+    "sampling"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "follow-one-prediction",
+      "title": "One prediction, stage by stage"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "terms": [
+    {
+      "ui": "token",
+      "means": "token"
+    },
+    {
+      "ui": "softmax",
+      "means": "softmax"
+    }
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/gpt-pipeline@1.1.0",
+  "changelog": "First version.",
+  "integrity": "sha256-BKHkOkip8p48MIcyKpgdZCXq6s1ABX3EYTJypAKdW7M="
+}

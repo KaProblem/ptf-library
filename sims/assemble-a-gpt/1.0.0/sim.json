@@ -1,0 +1,65 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/assemble-a-gpt",
+  "version": "1.0.0",
+  "title": "Put the parts in order",
+  "description": "The six stages of a GPT, shuffled: tokenizer, embeddings, transformer blocks, final linear layer, softmax, sampling. The learner taps them in the order the data flows; a wrong tap gets a hint why that part cannot come yet.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "forward-pass",
+    "gpt-architecture",
+    "tokenizer",
+    "softmax",
+    "sampling"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "assemble-a-gpt",
+      "title": "Put the parts in order"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "station_completed"
+  ],
+  "terms": [
+    {
+      "ui": "token",
+      "means": "token"
+    },
+    {
+      "ui": "tokenizer",
+      "means": "tokenizer"
+    },
+    {
+      "ui": "softmax",
+      "means": "softmax"
+    },
+    {
+      "ui": "sampling",
+      "means": "sampling"
+    }
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/gpt-pipeline@1.1.0",
+  "changelog": "First version.",
+  "integrity": "sha256-IN2v7A3H27f13CSY9q91me9IF4hLDE1LIHQRcI0d7No="
+}

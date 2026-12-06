@@ -1,0 +1,54 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "Dropout: don't memorise"
+    },
+    {
+      "click": "#p button:nth-child(2)"
+    },
+    {
+      "type": {
+        "selector": "#d",
+        "text": "0.2"
+      }
+    },
+    {
+      "expectText": "The other way round: dropout makes memorising harder"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "dropout-switch"
+      }
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "dropout-switch"
+      }
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "(wrong)",
+          "dropout 20 %"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "child",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "How much bigger is a real model?"
+    },
+    {
+      "click": "#p button:nth-child(1)"
+    },
+    {
+      "expectText": "100 times would be only 1 billion parameters"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "how-much-bigger"
+      }
+    },
+    {
+      "click": "[data-s='log']"
+    },
+    {
+      "expectText": "every equal step to the right means ten times more"
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "how-much-bigger"
+      }
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "(wrong)",
+          "times-ten scale"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

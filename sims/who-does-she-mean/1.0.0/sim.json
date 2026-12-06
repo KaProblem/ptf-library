@@ -1,0 +1,47 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/who-does-she-mean",
+  "version": "1.0.0",
+  "title": "Who does “she” listen to?",
+  "description": "In the sentence \"The cat drinks milk because she is thirsty\", the learner guesses which earlier word \"she\" should attend to, then taps words to see an illustrative attention pattern: weights over earlier words that depend on meaning, not on distance.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "self-attention",
+    "attention-weights",
+    "causal-mask"
+  ],
+  "levels": [
+    "child",
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "who-does-she-mean",
+      "title": "Who does “she” listen to?"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/attention-lab@1.2.0",
+  "changelog": "First version.",
+  "integrity": "sha256-xtHY1TC2s5+2iCddVWYtW0qzRIg4o7I264oqvyr8xiI="
+}

@@ -1,0 +1,47 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/how-much-bigger",
+  "version": "1.0.0",
+  "title": "How much bigger is a real model?",
+  "description": "The small Shakespeare model (about 10 million parameters) next to GPT-2 and GPT-3 (175 billion). The learner estimates the factor, then sees the three sizes as bars on a true scale and on a times-ten scale, plus a stack-of-paper comparison.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "model-scale",
+    "parameter-count",
+    "training-data-size"
+  ],
+  "levels": [
+    "child",
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "how-much-bigger",
+      "title": "How much bigger is a real model?"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/babbler-to-assistant@1.0.0",
+  "changelog": "First version.",
+  "integrity": "sha256-fIa8eUU0tFFQFMCPkN4yE7yBQBTyajggO5nc4QuYEdQ="
+}

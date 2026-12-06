@@ -36,33 +36,37 @@ requires:
   - ptf:el/llm-basics/gpt-end-to-end
 duration_min: { child: 10, highschool: 15, college: 20, expert: 15 }
 simulators:
-  - ref: ptf:sim/babbler-to-assistant@^1.0.0
-    station: document-completer
-    levels: [child, highschool, college]
+  - ref: ptf:sim/who-only-continues-text@^1.0.0
+    station: who-only-continues-text
+    levels: [child, highschool, college, expert]
     role: explore
-    use_when: the learner should see a pretrained model miss the point of a question
-  - ref: ptf:sim/babbler-to-assistant@^1.0.0
-    station: stages
-    levels: [child, highschool, college]
+    note: "All texts are re-created examples, not model output."
+    use_when: "the learner should see a model that was only pretrained miss the point of a question"
+  - ref: ptf:sim/how-an-assistant-learns@^1.0.0
+    station: how-an-assistant-learns
+    levels: [child, highschool, college, expert]
     role: practice
-    use_when: the learner wants to put the training stages in order
-  - ref: ptf:sim/babbler-to-assistant@^1.0.0
-    station: scale
-    levels: [child, highschool, college]
+    note: "College and above: the stages are pretraining, supervised fine-tuning, reward modelling and reinforcement learning (RLHF)."
+    use_when: "the learner wants to know how a text completer becomes an assistant"
+  - ref: ptf:sim/how-much-bigger@^1.0.0
+    station: how-much-bigger
+    levels: [child, highschool, college, expert]
     role: explore
-    use_when: the learner asks how big real models are
-  - ref: ptf:sim/babbler-to-assistant@^1.0.0
-    station: architectures
-    levels: [highschool, college]
+    note: "Numbers: about 10 million parameters and 1 million characters for the course model; GPT-3 has 175 billion parameters and read about 300 billion tokens."
+    use_when: "the learner asks how big real models are"
+  - ref: ptf:sim/who-may-listen@^1.0.0
+    station: who-may-listen
+    levels: [highschool, college, expert]
     role: explore
-    use_when: the learner asks about other model types such as encoders
+    note: "Expert: the original encoder-decoder transformer uses all three patterns; GPT keeps only the decoder blocks and drops cross-attention."
+    use_when: "the learner asks about other kinds of transformers, such as encoders or translation models"
 sources:
   - id: karpathy-gpt
     resource: https://www.youtube.com/watch?v=kCc8FmEb1nY
     title: "Andrej Karpathy: Let's build GPT: from scratch, in code, spelled out"
 generated: { by: claude/opus, at: 2026-10-26T13:30:00Z }
 status: draft
-version: 0.6.0
+version: 0.7.0
 license: CC-BY-SA-4.0
 ---
 
