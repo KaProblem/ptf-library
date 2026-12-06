@@ -66,7 +66,7 @@
       "title": "How large language models work",
       "summary": "From \"guess the next character\" to the transformer, built up step by step with hands-on simulators.",
       "path": "bundles/llm-basics",
-      "digest": "sha256-Bh7nLmf+FtGdnG3aBI0qYbPP82NxEVnRCnyMm0ecx7c="
+      "digest": "sha256-linYlYWMQRpkC46Lp4eigIrfxOZnf6cPB1JJ1rW5DsY="
     },
     {
       "kind": "bundle",
@@ -462,7 +462,7 @@
       "title": "Merge the most frequent pair",
       "summary": "Byte-pair encoding by hand on \"that hat that cat that mat\": every character starts as one token, the learner predicts the most frequent pair of neighbours and then merges the most frequent pair again and again, watching the text get shorter and the vocabulary grow by one entry per merge.",
       "path": "sims/merge-the-pair/1.0.0",
-      "digest": "sha256-Dfdn/LGLNjxPFJLhnlIxYo+aJ0zJjTUrq2L2Um3OWDU="
+      "digest": "sha256-oW03z1Rp8ZnAMMkuHLWoM9VKF94FAAC4Nw24jzj+7/s="
     },
     {
       "kind": "sim",

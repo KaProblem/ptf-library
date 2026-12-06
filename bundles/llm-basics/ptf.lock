@@ -71,7 +71,7 @@
     },
     "ptf:sim/merge-the-pair": {
       "version": "1.0.0",
-      "integrity": "sha256-/Lf2Cal1uYXWuvOcsk4Bxu5x9FWE38oLluNkjZFBOqQ="
+      "integrity": "sha256-Dw0/xZghu8Lfxya7JEJg/K+u3ttyQ1+qWxkx0WCX63Q="
     },
     "ptf:sim/one-score-up": {
       "version": "1.0.0",
