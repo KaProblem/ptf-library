@@ -48,6 +48,17 @@ simulators:
     levels: [highschool, college, expert]
     role: explore
     use_when: the learner wants to see how creative versus predictable text comes from one setting
+  - ref: ptf:sim/matrix-lab@^1.0.0
+    station: count-pairs
+    levels: [highschool, college, expert]
+    role: explore
+    note: The learner fills the table by hand, one pair at a time. Say afterwards that a real model does not count; it learns its scores (logits).
+    use_when: the learner should build a table of next-character counts by hand, to see where one row per character comes from
+  - ref: ptf:sim/matrix-lab@^1.0.0
+    station: rows-to-probabilities
+    levels: [highschool, college, expert]
+    role: practice
+    use_when: the learner mixes up "share of the row" and "share of the whole table", or should see that each row is its own list of probabilities adding up to 1
 code:
   - ref: ptf:code/gpt-from-scratch@^1.0.0
     step: bigram
@@ -88,7 +99,7 @@ sources:
     title: "Andrej Karpathy: Let's build GPT: from scratch, in code, spelled out"
 generated: { by: claude/opus, at: 2026-10-26T12:30:00Z }
 status: draft
-version: 0.8.0
+version: 0.9.0
 license: CC-BY-SA-4.0
 ---
 

@@ -1,0 +1,109 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/matrix-lab",
+  "version": "1.0.0",
+  "title": "The matrix lab: tables that compute",
+  "description": "Fill a count table from a short text by hand, turn its rows into probabilities, and see how a table of weights times a column of numbers gathers the past: triangle of ones, averages, and scores with mask and softmax for the whole table.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "matrix",
+    "bigram-counts",
+    "row-normalisation",
+    "matrix-multiplication",
+    "lower-triangular-matrix",
+    "causal-mask",
+    "masked-softmax"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "count-pairs",
+      "title": "Count pairs into a table",
+      "levels": [
+        "highschool",
+        "college",
+        "expert"
+      ]
+    },
+    {
+      "id": "rows-to-probabilities",
+      "title": "From counts to probabilities",
+      "levels": [
+        "highschool",
+        "college",
+        "expert"
+      ]
+    },
+    {
+      "id": "matrix-times-values",
+      "title": "A table that gathers (weights times values)",
+      "levels": [
+        "highschool",
+        "college",
+        "expert"
+      ]
+    },
+    {
+      "id": "mask-softmax-matrix",
+      "title": "Scores, mask, softmax for the whole table",
+      "levels": [
+        "highschool",
+        "college",
+        "expert"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Two short questions",
+      "levels": [
+        "highschool",
+        "college",
+        "expert"
+      ]
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed",
+    "level_changed"
+  ],
+  "terms": [
+    {
+      "ui": "softmax",
+      "means": "softmax",
+      "stations": [
+        "mask-softmax-matrix"
+      ],
+      "note": "Turns a row of scores into positive weights that add up to 100 %; a higher score gets a larger share."
+    },
+    {
+      "ui": "causal mask",
+      "means": "causal mask",
+      "stations": [
+        "mask-softmax-matrix"
+      ],
+      "note": "Blocks every later position, so a row reads only itself and the past."
+    }
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "changelog": "First version.",
+  "integrity": "sha256-Jm8Caq1iCraH5ycZb/6dauoSMgQgTN8+Q7trXxBMG0I="
+}

@@ -51,6 +51,17 @@ simulators:
     levels: [highschool, college, expert]
     role: practice
     use_when: the learner should see that masked softmax over equal scores gives the same triangle, the bridge to self-attention
+  - ref: ptf:sim/matrix-lab@^1.0.0
+    station: matrix-times-values
+    levels: [highschool, college, expert]
+    role: practice
+    note: Small enough to compute by hand (four positions). The learner predicts one row, then switches between a triangle of ones, averages and ones everywhere.
+    use_when: the learner does not see how one table of weights computes the averages of all positions at once, or matrix multiplication is new to them
+  - ref: ptf:sim/matrix-lab@^1.0.0
+    station: mask-softmax-matrix
+    levels: [highschool, college, expert]
+    role: practice
+    use_when: the learner should follow scores, mask and softmax as three steps on a whole table, after softmax-mask showed it for one row
 code:
   - ref: ptf:code/gpt-from-scratch@^1.0.0
     step: averaging
@@ -91,7 +102,7 @@ sources:
     title: "Andrej Karpathy: Let's build GPT: from scratch, in code, spelled out"
 generated: { by: claude/opus, at: 2026-10-26T13:30:00Z }
 status: draft
-version: 0.7.1
+version: 0.8.0
 license: CC-BY-SA-4.0
 ---
 
