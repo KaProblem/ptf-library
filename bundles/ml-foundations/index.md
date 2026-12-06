@@ -7,7 +7,7 @@ title: Machine learning foundations
 description: The foundations of supervised machine learning in 17 learning elements, from linear regression and gradient descent through classification metrics, data preparation and overfitting to neural networks, embeddings, language models, production systems and AutoML, and fairness, at highschool and college level.
 lang: en
 license: CC-BY-SA-4.0
-version: 0.2.0
+version: 0.3.0
 tags: [machine-learning, linear-regression, gradient-descent, classification, neural-networks, embeddings, fairness]
 generated: { by: claude/opus, at: 2026-11-06T02:00:00Z }
 ---
@@ -23,9 +23,9 @@ Machine Learning, the course's recommended prework, also CC BY 4.0). The
 order of the elements follows the course's modules. All texts, questions, examples, figures and simulators in
 this bundle are original; nothing was copied from the course.
 
-Two simulators belong to the bundle: `gradient-descent-lab` (step downhill
-by hand, compare learning rates, fit a line) and `threshold-lab` (confusion
-matrix, precision against recall, ROC curve and AUC). Both have an English
+Gradient descent has three simulators of one idea each: `step-downhill`,
+`pick-a-learning-rate` and `fit-a-line`. `threshold-lab` covers the confusion
+matrix, precision against recall, the ROC curve and AUC. All have an English
 and a German interface.
 
 ## Elements
@@ -38,7 +38,7 @@ matching script in `checks/` (`ptf-check` runs them).
 | --- | --- | --- |
 | [What machine learning is](elements/what-is-ml.md) | | 10 |
 | [Linear regression and loss](elements/linear-regression.md) | | 12 |
-| [Gradient descent and hyperparameters](elements/gradient-descent.md) | `gradient-descent-lab`, figure `learning-rates` | 13 |
+| [Gradient descent and hyperparameters](elements/gradient-descent.md) | `step-downhill`, `pick-a-learning-rate`, `fit-a-line`, figure `learning-rates` | 13 |
 | [Logistic regression](elements/logistic-regression.md) | | 12 |
 | [Thresholds, the confusion matrix and its metrics](elements/classification-metrics.md) | `threshold-lab` | 13 |
 | [ROC curve and AUC](elements/roc-auc.md) | `threshold-lab`, figure `roc-curve` | 11 |

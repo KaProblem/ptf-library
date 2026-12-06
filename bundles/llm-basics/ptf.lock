@@ -69,6 +69,10 @@
       "version": "1.0.0",
       "integrity": "sha256-4+yrqmnO7HxNkDaOeaA8JSLpMV4Pr2hxOZZRTnw3EwU="
     },
+    "ptf:sim/merge-the-pair": {
+      "version": "1.0.0",
+      "integrity": "sha256-/Lf2Cal1uYXWuvOcsk4Bxu5x9FWE38oLluNkjZFBOqQ="
+    },
     "ptf:sim/one-score-up": {
       "version": "1.0.0",
       "integrity": "sha256-hEcVK5gaWLuBj3h1YkD9zdkM6OCF/0Q7v3HTOtseExY="

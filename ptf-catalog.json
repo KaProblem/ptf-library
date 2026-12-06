@@ -62,11 +62,11 @@
     {
       "kind": "bundle",
       "id": "llm-basics",
-      "version": "0.12.0",
+      "version": "0.13.0",
       "title": "How large language models work",
       "summary": "From \"guess the next character\" to the transformer, built up step by step with hands-on simulators.",
       "path": "bundles/llm-basics",
-      "digest": "sha256-a49hMc+nzuryF5Gw/UNGf1aguHbtt6wC5mGYfIRssMo="
+      "digest": "sha256-Bh7nLmf+FtGdnG3aBI0qYbPP82NxEVnRCnyMm0ecx7c="
     },
     {
       "kind": "bundle",
@@ -80,11 +80,11 @@
     {
       "kind": "bundle",
       "id": "ml-foundations",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "title": "Machine learning foundations",
       "summary": "The foundations of supervised machine learning in 17 learning elements, from linear regression and gradient descent through classification metrics, data preparation and overfitting to neural networks, embeddings, language models, production systems and AutoML, and fairness, at highschool and college level.",
       "path": "bundles/ml-foundations",
-      "digest": "sha256-ZcyYbfwB76ATbcPmzI9tMeXTLcI88yt8E0qmz0NwAE8="
+      "digest": "sha256-npzvvPqzgPDRpF49cyRZdApZLe3ZoB/BTeMAeZrsZTk="
     },
     {
       "kind": "sim",
@@ -268,6 +268,15 @@
     },
     {
       "kind": "sim",
+      "id": "ptf:sim/fit-a-line",
+      "version": "1.0.0",
+      "title": "A line learns",
+      "summary": "Gradient descent on a real small model: a line y = w·x + b is fitted to eight points by minimising the mean squared error. The learner predicts the shape of the loss curve, then trains epoch by epoch and watches the line, the errors and the loss curve, which flattens out above zero.",
+      "path": "sims/fit-a-line/1.0.0",
+      "digest": "sha256-p9a+fdoTRShtJh8oBH0EVFNtrrfKRqA9IQz+SS9gY+4="
+    },
+    {
+      "kind": "sim",
       "id": "ptf:sim/follow-one-prediction",
       "version": "1.0.0",
       "title": "One prediction, stage by stage",
@@ -448,6 +457,15 @@
     },
     {
       "kind": "sim",
+      "id": "ptf:sim/merge-the-pair",
+      "version": "1.0.0",
+      "title": "Merge the most frequent pair",
+      "summary": "Byte-pair encoding by hand on \"that hat that cat that mat\": every character starts as one token, the learner predicts the most frequent pair of neighbours and then merges the most frequent pair again and again, watching the text get shorter and the vocabulary grow by one entry per merge.",
+      "path": "sims/merge-the-pair/1.0.0",
+      "digest": "sha256-Dfdn/LGLNjxPFJLhnlIxYo+aJ0zJjTUrq2L2Um3OWDU="
+    },
+    {
+      "kind": "sim",
       "id": "ptf:sim/newton-einstein",
       "version": "1.0.0",
       "title": "Newton and Einstein",
@@ -565,6 +583,15 @@
     },
     {
       "kind": "sim",
+      "id": "ptf:sim/pick-a-learning-rate",
+      "version": "1.0.0",
+      "title": "Choose the learning rate",
+      "summary": "The same loss valley L(w) = (w − 3)², ten steps each with four learning rates. The learner predicts what a learning rate of 1.0 does, then runs 0.05, 0.5, 1.0 and 1.1 and sees the path of w on the valley and the loss after every step: crawling, converging, bouncing, running away.",
+      "path": "sims/pick-a-learning-rate/1.0.0",
+      "digest": "sha256-mecHa3WMQTvZAlyaHciAAw4Z4WUuGuKygXEZnjzMrTA="
+    },
+    {
+      "kind": "sim",
       "id": "ptf:sim/query-meets-key",
       "version": "1.0.0",
       "title": "Question meets label",
@@ -643,6 +670,15 @@
       "summary": "A snippet of text holds one training example per position: the characters so far are the context, the next character is the target. The learner predicts how many examples a 9-character snippet holds and varies the context length.",
       "path": "sims/snippet-examples/1.0.0",
       "digest": "sha256-zHGEh1H/kESBwh3W7FoNhDvBIyyf2ShkQr2b3C/g/74="
+    },
+    {
+      "kind": "sim",
+      "id": "ptf:sim/step-downhill",
+      "version": "1.0.0",
+      "title": "Step downhill",
+      "summary": "Gradient descent on a one-weight loss valley L(w) = (w − 3)². The learner predicts the direction of the first step from the sign of the slope, then takes steps with learning rate 0.1 and sees w, slope and loss on a chart; the steps shrink by themselves near the bottom.",
+      "path": "sims/step-downhill/1.0.0",
+      "digest": "sha256-5iBdH3jBJZMYhpkYUl7eGUegsZz1ebvfXDpYV2imFZs="
     },
     {
       "kind": "sim",

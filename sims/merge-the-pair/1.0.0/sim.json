@@ -1,0 +1,56 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/merge-the-pair",
+  "version": "1.0.0",
+  "title": "Merge the most frequent pair",
+  "description": "Byte-pair encoding by hand on \"that hat that cat that mat\": every character starts as one token, the learner predicts the most frequent pair of neighbours and then merges the most frequent pair again and again, watching the text get shorter and the vocabulary grow by one entry per merge.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "byte-pair-encoding",
+    "subword-token",
+    "vocabulary",
+    "tokenizer"
+  ],
+  "levels": [
+    "highschool",
+    "college"
+  ],
+  "stations": [
+    {
+      "id": "merge-the-pair",
+      "title": "Merge the most frequent pair"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "terms": [
+    {
+      "ui": "token",
+      "means": "token"
+    },
+    {
+      "ui": "vocabulary",
+      "means": "vocabulary",
+      "note": "The list of all tokens a model knows."
+    }
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "changelog": "First version.",
+  "integrity": "sha256-/Lf2Cal1uYXWuvOcsk4Bxu5x9FWE38oLluNkjZFBOqQ="
+}

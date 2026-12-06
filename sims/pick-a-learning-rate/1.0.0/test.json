@@ -1,0 +1,60 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "Choose the learning rate"
+    },
+    {
+      "click": "#p button:nth-child(1)"
+    },
+    {
+      "click": "#btns button[data-a='1']"
+    },
+    {
+      "expectText": "It never gets closer"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "pick-a-learning-rate"
+      }
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "click": "#btns button[data-a='0.05']"
+    },
+    {
+      "expectText": "0.05: crawls"
+    },
+    {
+      "click": "#btns button[data-a='0.5']"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "pick-a-learning-rate"
+      }
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "predicted \"w reaches 3 in a few big steps\" (wrong)",
+          "1 (bounces, loss 9.00 after 10 steps)"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

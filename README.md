@@ -67,6 +67,10 @@ the questions. The content is open; the explanation is personal.
 | [how-an-assistant-learns](sims/how-an-assistant-learns/) | 1.0.0 | en, de | In which order does an assistant learn?: pretraining, fine tuning, reward model |
 | [how-much-bigger](sims/how-much-bigger/) | 1.0.0 | en, de | How much bigger is a real model?: model scale, parameter count, training data size |
 | [who-may-listen](sims/who-may-listen/) | 1.0.0 | en, de | Who may listen to whom?: decoder only, encoder, cross attention |
+| [merge-the-pair](sims/merge-the-pair/) | 1.0.0 | en, de | Merge the most frequent pair: byte pair encoding, subword token, vocabulary |
+| [step-downhill](sims/step-downhill/) | 1.0.0 | en, de | Step downhill: gradient descent, update step, slope |
+| [pick-a-learning-rate](sims/pick-a-learning-rate/) | 1.0.0 | en, de | Choose the learning rate: learning rate, gradient descent, convergence |
+| [fit-a-line](sims/fit-a-line/) | 1.0.0 | en, de | A line learns: gradient descent, linear regression, mean squared error |
 | [attention-lab](sims/attention-lab/) | 1.0.0 | en, de | self-attention, query/key/value, scaling, positions |
 | [transformer-block](sims/transformer-block/) | 1.0.0 | en | multi-head attention, feed-forward, loss ladder |
 | [residual-stream](sims/residual-stream/) | 1.0.0 | en | residual connections, layer norm, dropout, parameter count |

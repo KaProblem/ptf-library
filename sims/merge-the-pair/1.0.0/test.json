@@ -1,0 +1,67 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "Merge the most frequent pair"
+    },
+    {
+      "click": "#p button:nth-child(1)"
+    },
+    {
+      "expectText": "The most frequent pair is “a” then “t”: 6 times"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "merge-the-pair"
+      }
+    },
+    {
+      "click": "#merge"
+    },
+    {
+      "expectText": "20 tokens in the text, 1 new entry in the vocabulary: at."
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "click": "#merge"
+    },
+    {
+      "expectText": "15 tokens in the text"
+    },
+    {
+      "click": "#merge"
+    },
+    {
+      "expectText": "11 tokens in the text"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "merge-the-pair"
+      }
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "predicted \"t + h\" (wrong)",
+          "merges done: 3 (at, at␣, hat␣)",
+          "11 tokens"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

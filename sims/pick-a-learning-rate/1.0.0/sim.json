@@ -1,0 +1,54 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/pick-a-learning-rate",
+  "version": "1.0.0",
+  "title": "Choose the learning rate",
+  "description": "The same loss valley L(w) = (w − 3)², ten steps each with four learning rates. The learner predicts what a learning rate of 1.0 does, then runs 0.05, 0.5, 1.0 and 1.1 and sees the path of w on the valley and the loss after every step: crawling, converging, bouncing, running away.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "learning-rate",
+    "gradient-descent",
+    "convergence",
+    "divergence",
+    "loss-curve"
+  ],
+  "levels": [
+    "highschool",
+    "college"
+  ],
+  "stations": [
+    {
+      "id": "pick-a-learning-rate",
+      "title": "Choose the learning rate"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "terms": [
+    {
+      "ui": "learning rate",
+      "means": "learning rate",
+      "note": "The number the slope is multiplied by to get the size of a step."
+    }
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/gradient-descent-lab@1.0.0",
+  "changelog": "First version.",
+  "integrity": "sha256-7+XHTdGychkjKukJokhVeVXJM7XTgTw4akVTAA0wo38="
+}
