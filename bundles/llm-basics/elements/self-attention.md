@@ -9,8 +9,21 @@ levels: [child, highschool, college, expert]
 objectives:
   - id: query-key-value
     text: Explain query, key and value and how their match decides what a token collects.
+    criteria:
+      child: "Says that each word asks a question, earlier words hold up signs, and a good fit means listening closely."
+      highschool: "Names query, key and value and works out which token gets the most weight in a tiny example."
+      college: "Writes the attention formula and explains each step, including the mask and the scaling by 1/√d."
+      expert: "Derives why unscaled dot products saturate the softmax and names what variants change."
   - id: learned-attention
     text: Explain why attention is learned from data and does not just look at the nearest word.
+    criteria:
+      child: "Explains with a sentence why a word may listen to a word far away, and that nobody wrote a rule for it."
+      highschool: "Explains that the weights come from learned matches, not from distance or hand-written rules."
+      college: "Says which matrices are learned and why attention needs position embeddings to know the order."
+      expert: "Explains attention as content-addressed routing that cannot see order without position information."
+terms:
+  introduces: [self-attention, query, key, value vector, attention weight, position embedding]
+  requires: [token, causal mask, softmax]
 tags: [llm, attention, transformer, query, key, value]
 about:
   - wikidata: Q103701642
@@ -90,7 +103,7 @@ sources:
     title: "Vaswani et al.: Attention Is All You Need"
 generated: { by: claude/opus, at: 2026-10-26T13:30:00Z }
 status: draft
-version: 0.6.0
+version: 0.7.0
 license: CC-BY-SA-4.0
 ---
 
@@ -235,7 +248,7 @@ in-context copying.
   "options": [
     { "text": "cat", "correct": true, "feedback": "Yes! The cat is thirsty, so \"she\" means the cat." },
     { "text": "milk", "correct": false, "feedback": "Milk is close by, but milk is not thirsty." },
-    { "text": "because", "correct": false, "feedback": "\"because\" connects the parts, but it does not tell us who \"she\" is." }
+    { "text": "because", "correct": false, "misconception": "attention-is-nearest", "feedback": "\"because\" connects the parts, but it does not tell us who \"she\" is." }
   ],
   "explanation": "The closest word is not always the most important one. Attention lets each word pick the words that help it most."
 }
@@ -255,7 +268,7 @@ in-context copying.
     { "answer": "key", "accepted": ["Key", "k"] },
     { "answer": "value", "accepted": ["Value", "v"] }
   ],
-  "explanation": "Query and key decide how much attention; the value is the content that flows."
+  "hints": ["Think of a search: what you type in, how a page is labelled, and what the page contains."], "explanation": "Query and key decide how much attention; the value is the content that flows."
 }
 ```
 
@@ -271,7 +284,7 @@ in-context copying.
   "columns": ["Token", "q · k", "q · k / √2", "e^(score)", "Weight"],
   "rows": [["1", "2", "1.41", "4.11", "4.11 / 7.14 = 0.576"], ["2", "0", "0.00", "1.00", "1.00 / 7.14 = 0.140"], ["3", "1", "0.71", "2.03", "2.03 / 7.14 = 0.284"]],
   "result": { "label": "Most attention goes to", "value": "token 1 (57.6 %)" },
-  "explanation": "Dot product, scale by 1/√d, softmax, done. The output is then 0.576·v1 + 0.140·v2 + 0.284·v3. Without the scaling the weights would be 0.665, 0.090 and 0.245: dividing by √d makes the softmax softer, which is exactly its job."
+  "hints": ["A score is q · k: multiply matching entries and add. q = (1, 0) simply picks the first entry of each key.", "The scores are 2, 0 and 1; divide them by 1.41, then apply softmax."], "explanation": "Dot product, scale by 1/√d, softmax, done. The output is then 0.576·v1 + 0.140·v2 + 0.284·v3. Without the scaling the weights would be 0.665, 0.090 and 0.245: dividing by √d makes the softmax softer, which is exactly its job."
 }
 ```
 
@@ -286,7 +299,7 @@ in-context copying.
   "question": "Without position embeddings, what does the final token of \"dog bites man .\" receive compared with \"man bites dog .\"?",
   "options": [
     { "text": "Exactly the same vector", "correct": true, "feedback": "Right. The visible set of tokens is identical, and attention is a weighted sum over a set." },
-    { "text": "A different vector, because the order differs", "correct": false, "feedback": "Only if position information is added. Attention alone ignores order." },
+    { "text": "A different vector, because the order differs", "correct": false, "misconception": "attention-knows-order", "feedback": "Only if position information is added. Attention alone ignores order." },
     { "text": "Nothing, the final token cannot attend", "correct": false, "feedback": "It attends to itself and all earlier tokens." }
   ],
   "explanation": "This is why transformers add a position embedding to every token embedding."
@@ -304,7 +317,7 @@ in-context copying.
   "answer": 64,
   "tolerance": 4,
   "unit": "",
-  "explanation": "A sum of 64 independent products, each with variance 1, has variance 64. Dividing by √64 = 8 brings it back to 1."
+  "hints": ["Each product of two independent entries with variance 1 has variance 1.", "Variances of independent terms add up, and there are 64 terms."], "explanation": "A sum of 64 independent products, each with variance 1, has variance 64. Dividing by √64 = 8 brings it back to 1."
 }
 ```
 
@@ -339,12 +352,12 @@ in-context copying.
     },
     {
       "text": "A programmer wrote a rule: \"it\" always means the dog",
-      "correct": false,
+      "correct": false, "misconception": "attention-is-programmed",
       "feedback": "No. There are far too many sentences for rules. The model learns it from examples."
     },
     {
       "text": "It always listens to the word right next to it",
-      "correct": false,
+      "correct": false, "misconception": "attention-is-nearest",
       "feedback": "No. The word next to it is \"because\", and that does not help. It listens to the word that fits its question."
     }
   ],
@@ -371,7 +384,7 @@ in-context copying.
     },
     {
       "text": "When the other word is right next to it",
-      "correct": false,
+      "correct": false, "misconception": "attention-is-nearest",
       "feedback": "Not necessarily. A word far away can match much better."
     },
     {
@@ -403,12 +416,12 @@ in-context copying.
     },
     {
       "text": "It cannot: attention only looks at the nearest words",
-      "correct": false,
+      "correct": false, "misconception": "attention-is-nearest",
       "feedback": "No. Every earlier word is visible; distance is not built into the scores."
     },
     {
       "text": "A programmer wrote a grammar rule that links verbs to their subjects",
-      "correct": false,
+      "correct": false, "misconception": "attention-is-programmed",
       "feedback": "No. W_Q, W_K and W_V are learned from data like every other parameter."
     }
   ],
@@ -435,7 +448,7 @@ in-context copying.
     },
     {
       "text": "Mostly k2, because it matched",
-      "correct": false,
+      "correct": false, "misconception": "key-equals-value",
       "feedback": "No. Keys are only used for matching; they are not passed on."
     },
     {
@@ -467,6 +480,73 @@ in-context copying.
   ],
   "sample_answer": "Nobody wrote it in. During training the query and key matrices are adjusted to lower the loss, and attending to the previous token is useful, for example as part of induction heads. It is only possible because position embeddings are added to x, so queries and keys carry position and q · k can be large exactly for position t − 1.",
   "explanation": "Attention patterns are learned features; their form is limited by what the inputs (token and position) make expressible."
+}
+```
+
+```ptf-question
+{
+  "kind": "multiple_choice",
+  "id": "probe-too-big",
+  "level": "highschool",
+  "purpose": "probe",
+  "objectives": [
+    "query-key-value",
+    "learned-attention"
+  ],
+  "question": "In \"The ball did not fit into the box because it was too big\", what decides which word \"it\" takes information from?",
+  "options": [
+    {
+      "text": "A learned match between what \"it\" is looking for and what each earlier word offers",
+      "correct": true,
+      "feedback": "Right. The match is learned from many texts."
+    },
+    {
+      "text": "Distance: the nearest noun wins",
+      "correct": false,
+      "misconception": "attention-is-nearest",
+      "feedback": "The nearest noun is \"box\", but the ball is what is too big."
+    },
+    {
+      "text": "A grammar rule written by the developers",
+      "correct": false,
+      "misconception": "attention-is-programmed",
+      "feedback": "Nobody writes such rules; the model learns the matches from data."
+    }
+  ],
+  "explanation": "Each token asks a question (query), earlier tokens say what they offer (key), and a good match means much of that token's information is collected."
+}
+```
+
+```ptf-question
+{
+  "kind": "multiple_choice",
+  "id": "transfer-other-language",
+  "level": "highschool",
+  "purpose": "transfer",
+  "objectives": [
+    "learned-attention"
+  ],
+  "question": "The same attention mechanism is trained once on English and once on Japanese, where the verb comes at the end of the sentence. Nobody changes the program. How can it work for both?",
+  "options": [
+    {
+      "text": "The matches between queries and keys are learned from the texts of each language, so each model learns where to look",
+      "correct": true,
+      "feedback": "Right. The mechanism is the same; what matches what is learned."
+    },
+    {
+      "text": "It cannot; the developers have to write new rules for Japanese",
+      "correct": false,
+      "misconception": "attention-is-programmed",
+      "feedback": "There are no hand-written rules to replace."
+    },
+    {
+      "text": "Attention always looks at the neighbouring words, and that works in any language",
+      "correct": false,
+      "misconception": "attention-is-nearest",
+      "feedback": "Attention has no preference for neighbours; in Japanese the verb is often far away."
+    }
+  ],
+  "explanation": "Attention does not contain knowledge about a language. Training on text fills in which words should listen to which."
 }
 ```
 

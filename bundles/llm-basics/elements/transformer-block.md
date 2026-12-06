@@ -9,8 +9,19 @@ levels: [highschool, college, expert]
 objectives:
   - id: two-halves
     text: "Describe the two halves of a block: communication (attention heads) and computation (feed-forward)."
+    criteria:
+      highschool: "Says which half lets tokens exchange information and which works on each token alone."
+      college: "Describes multi-head attention (head size, concatenation) and the feed-forward formula with its width."
+      expert: "Explains the block as reading from and writing to the stream, and what the feed-forward layers store."
   - id: heads-and-stacking
     text: Explain why several heads run in parallel and why blocks are stacked.
+    criteria:
+      highschool: "Explains that each head can look for something different and that later blocks build on earlier ones."
+      college: "Explains why one softmax can select only one mix, and computes the head size for a given width."
+      expert: "Explains a behaviour that needs two stacked attention layers, such as an induction head."
+terms:
+  introduces: [attention head, multi-head attention, feed-forward layer, transformer block]
+  requires: [self-attention, token]
 tags: [llm, transformer, multi-head-attention, feed-forward, mlp]
 about:
   - wikidata: Q85810444
@@ -50,7 +61,7 @@ sources:
     title: "Andrej Karpathy: Let's build GPT: from scratch, in code, spelled out"
 generated: { by: claude/opus, at: 2026-10-26T13:30:00Z }
 status: draft
-version: 0.5.0
+version: 0.6.0
 license: CC-BY-SA-4.0
 ---
 
@@ -172,8 +183,8 @@ parameter count from compute per token.
   "question": "Which part of a transformer block lets words exchange information?",
   "options": [
     { "text": "The attention heads", "correct": true, "feedback": "Right. Only attention connects positions." },
-    { "text": "The feed-forward layer", "correct": false, "feedback": "No. It processes each word on its own." },
-    { "text": "Both equally", "correct": false, "feedback": "No. Communication happens only in attention; feed-forward is per word." }
+    { "text": "The feed-forward layer", "correct": false, "misconception": "feed-forward-mixes-tokens", "feedback": "No. It processes each word on its own." },
+    { "text": "Both equally", "correct": false, "misconception": "feed-forward-mixes-tokens", "feedback": "No. Communication happens only in attention; feed-forward is per word." }
   ],
   "explanation": "Communication (attention), then computation (feed-forward)."
 }
@@ -187,7 +198,7 @@ parameter count from compute per token.
   "purpose": "transfer",
   "objectives": ["heads-and-stacking"],
   "instruction": "A small model learns to write Shakespeare-like text. Order these versions from highest (worst) to lowest (best) validation loss.",
-  "items": ["Bigram model (only the last character)", "One attention head", "Four attention heads", "Four heads plus feed-forward", "Several blocks with residual connections", "Scaled up: 6 blocks, 6 heads, width 384"],
+  "items": ["Bigram model (only the last character)", "One attention head", "Four attention heads", "Four heads plus feed-forward", "Several blocks stacked on top of each other", "Scaled up: 6 blocks, 6 heads, width 384"],
   "explanation": "Measured losses: 2.5, 2.4, 2.28, 2.24, 2.08, 1.48. Every component helps; scaling up helps most once the model can be trained deep."
 }
 ```
@@ -204,7 +215,7 @@ parameter count from compute per token.
   "answer": 64,
   "tolerance": 0,
   "unit": "dimensions",
-  "explanation": "384 / 6 = 64. Concatenating six heads of 64 gives 384 again."
+  "hints": ["The heads share the model width equally.", "384 ÷ 6."], "explanation": "384 / 6 = 64. Concatenating six heads of 64 gives 384 again."
 }
 ```
 
@@ -256,7 +267,7 @@ parameter count from compute per token.
     },
     {
       "text": "The feed-forward layer of the first block copies the previous token over",
-      "correct": false,
+      "correct": false, "misconception": "feed-forward-mixes-tokens",
       "feedback": "No. The feed-forward network works on each position alone; only attention moves information between positions."
     },
     {
@@ -288,12 +299,12 @@ parameter count from compute per token.
     },
     {
       "text": "As backups in case one head fails",
-      "correct": false,
+      "correct": false, "misconception": "one-head-is-enough",
       "feedback": "No. Heads learn different patterns; none is a copy of another."
     },
     {
       "text": "Each extra head makes the model wider",
-      "correct": false,
+      "correct": false, "misconception": "more-heads-more-width",
       "feedback": "No. The heads share the model width: 6 heads of 64 make 384."
     }
   ],
@@ -320,7 +331,7 @@ parameter count from compute per token.
     },
     {
       "text": "All outputs change, because the feed-forward layer mixes the whole sequence",
-      "correct": false,
+      "correct": false, "misconception": "feed-forward-mixes-tokens",
       "feedback": "No. It never looks at other positions."
     },
     {
@@ -330,6 +341,71 @@ parameter count from compute per token.
     }
   ],
   "explanation": "Attention is the communication half, feed-forward the computation half: FF(x_t) depends only on x_t."
+}
+```
+
+```ptf-question
+{
+  "kind": "multiple_choice",
+  "id": "probe-five-back",
+  "level": "highschool",
+  "purpose": "probe",
+  "objectives": [
+    "two-halves"
+  ],
+  "question": "A token needs information from a word five positions back. Which part of a transformer block can bring it?",
+  "options": [
+    {
+      "text": "Only the attention heads; the feed-forward layer works on each token by itself",
+      "correct": true,
+      "feedback": "Right. Attention is the only place where tokens exchange information."
+    },
+    {
+      "text": "The feed-forward layer, because it mixes all tokens",
+      "correct": false,
+      "misconception": "feed-forward-mixes-tokens",
+      "feedback": "The feed-forward layer never looks at another token."
+    },
+    {
+      "text": "Either of the two",
+      "correct": false,
+      "misconception": "feed-forward-mixes-tokens",
+      "feedback": "Only attention connects positions."
+    }
+  ],
+  "explanation": "A block has two halves: attention lets tokens talk to each other, the feed-forward layer then works on each token alone."
+}
+```
+
+```ptf-question
+{
+  "kind": "multiple_choice",
+  "id": "transfer-team-rounds",
+  "level": "highschool",
+  "purpose": "transfer",
+  "objectives": [
+    "two-halves"
+  ],
+  "question": "A team works in rounds: first everyone may ask colleagues for information, then everyone works alone at their desk on what they collected. Which part of a transformer block is the desk work?",
+  "options": [
+    {
+      "text": "The feed-forward layer",
+      "correct": true,
+      "feedback": "Right. It processes each token separately, after attention has collected information."
+    },
+    {
+      "text": "The attention heads",
+      "correct": false,
+      "misconception": "feed-forward-mixes-tokens",
+      "feedback": "The heads are the asking round; they move information between tokens."
+    },
+    {
+      "text": "Stacking several blocks",
+      "correct": false,
+      "feedback": "Stacking means several rounds, each with both parts."
+    }
+  ],
+  "explanation": "Communication first (attention), then computation on each token alone (feed-forward); a stack of blocks repeats this round after round."
 }
 ```
 

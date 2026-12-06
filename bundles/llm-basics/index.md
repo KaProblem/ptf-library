@@ -7,7 +7,7 @@ title: How large language models work
 description: From "guess the next character" to the transformer, built up step by step with hands-on simulators.
 lang: en
 license: CC-BY-SA-4.0
-version: 0.8.0
+version: 0.9.0
 tags: [llm, machine-learning, gpt]
 generated: { by: claude/opus, at: 2026-10-26T12:30:00Z }
 ---
@@ -17,7 +17,8 @@ generated: { by: claude/opus, at: 2026-10-26T12:30:00Z }
 This bundle explains how a GPT-style language model works, without assuming any
 prior knowledge. It started as a pilot for the Personal Tutor Format and now
 covers the whole path from next-character prediction to an assistant like
-ChatGPT, in eleven elements with a simulator for each step. Learners who want
+ChatGPT, in eleven steps with a simulator for each, plus an optional step on
+subword tokens. Learners who want
 to build it themselves get the code lab `gpt-from-scratch`: one runnable
 Python file per step, from the tokenizer to a trained GPT that writes text.
 
@@ -30,6 +31,7 @@ Python file per step, from the tokenizer to a trained GPT that writes text.
 | Element | Levels | Simulator |
 | --- | --- | --- |
 | [Tokenizer](elements/tokenizer.md) | child, highschool, college | next-char-basics |
+| [Subword tokens](elements/subword-tokens.md) | highschool, college | none (explainer clip) |
 | [Training examples, context and batches](elements/training-examples.md) | highschool, college, expert | next-char-basics |
 | [Softmax](elements/softmax.md) | highschool, college, expert | next-char-basics, bigram-lab |
 | [Cross-entropy loss](elements/cross-entropy.md) | highschool, college, expert | loss-lens, bigram-lab |

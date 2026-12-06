@@ -9,8 +9,19 @@ levels: [highschool, college, expert]
 objectives:
   - id: residual-helps
     text: Explain why deep stacks are hard to train and how residual connections help.
+    criteria:
+      highschool: "Explains with repeated multiplication why a signal fades through many layers, and how adding instead of replacing keeps a direct path."
+      college: "Uses 1 + f′(x) to explain the gradient path and says that residual connections add no parameters."
+      expert: "Describes the product of (I + J) terms and the stream as a shared channel that blocks read from and write to."
   - id: norm-and-dropout
     text: Say in one sentence each what layer norm and dropout do.
+    criteria:
+      highschool: "Says that layer norm keeps each token's numbers in a stable range and that dropout switches parts off during training only."
+      college: "Computes layer norm for a small vector, says where pre-norm places it and when dropout is active."
+      expert: "Contrasts layer norm with batch norm and explains why residual branches are scaled down at initialisation."
+terms:
+  introduces: [residual connection, layer norm, dropout]
+  requires: [transformer block, gradient, validation loss]
 tags: [llm, residual, layer-norm, dropout, scaling, optimisation]
 about:
   - wikidata: Q43744058
@@ -57,7 +68,7 @@ sources:
     title: "Andrej Karpathy: Let's build GPT: from scratch, in code, spelled out"
 generated: { by: claude/opus, at: 2026-10-26T13:30:00Z }
 status: draft
-version: 0.5.0
+version: 0.6.0
 license: CC-BY-SA-4.0
 ---
 
@@ -182,7 +193,7 @@ tokens per parameter in the Chinchilla analysis).
   "answer": 0.013,
   "tolerance": 0.05,
   "unit": "%",
-  "explanation": "0.8^40 ≈ 0.00013, about 0.01 %. Practically nothing arrives, which is why deep models need residual connections."
+  "hints": ["After 2 layers 0.8 · 0.8 = 0.64 is left; it shrinks again with every layer.", "0.8^40 ≈ 0.00013; as a percentage that is 100 times as large."], "explanation": "0.8^40 ≈ 0.00013, about 0.01 %. Practically nothing arrives, which is why deep models need residual connections."
 }
 ```
 
@@ -197,7 +208,7 @@ tokens per parameter in the Chinchilla analysis).
   "question": "Why do residual connections help train deep models?",
   "options": [
     { "text": "The learning signal gets a direct path through all layers", "correct": true, "feedback": "Right. Each block only adds to the stream, so the signal can pass straight through." },
-    { "text": "They add many extra parameters", "correct": false, "feedback": "No. A residual connection is just an addition and has no parameters." },
+    { "text": "They add many extra parameters", "correct": false, "misconception": "residual-adds-capacity", "feedback": "No. A residual connection is just an addition and has no parameters." },
     { "text": "They skip useless blocks permanently", "correct": false, "feedback": "No. Every block is still used; it adds its output to the stream." }
   ],
   "explanation": "x + Block(x) has derivative 1 + Block′(x): the 1 is the highway."
@@ -215,8 +226,8 @@ tokens per parameter in the Chinchilla analysis).
   "question": "When is dropout active?",
   "options": [
     { "text": "Only during training", "correct": true, "feedback": "Right. At inference every unit is used." },
-    { "text": "During training and inference", "correct": false, "feedback": "No. Random zeroing at inference would only make outputs noisier." },
-    { "text": "Only at inference", "correct": false, "feedback": "No, the point is to regularise training." }
+    { "text": "During training and inference", "correct": false, "misconception": "dropout-at-inference", "feedback": "No. Random zeroing at inference would only make outputs noisier." },
+    { "text": "Only at inference", "correct": false, "misconception": "dropout-at-inference", "feedback": "No, the point is to regularise training." }
   ],
   "explanation": "model.train() enables dropout; model.eval() disables it."
 }
@@ -234,7 +245,7 @@ tokens per parameter in the Chinchilla analysis).
   "columns": ["Step", "Value"],
   "rows": [["Mean μ", "5"], ["Variance σ²", "(9 + 1 + 1 + 9) / 4 = 5"], ["σ", "√5 ≈ 2.236"], ["(x − μ) / σ", "(−1.34, −0.45, 0.45, 1.34)"]],
   "result": { "label": "Normalised vector", "value": "(−1.34, −0.45, 0.45, 1.34)" },
-  "explanation": "Mean 0, variance 1, order of the features kept. γ and β then let the model rescale and shift if useful."
+  "hints": ["First the mean of (2, 4, 6, 8), then how far each entry is from it.", "Mean 5, variance (9 + 1 + 1 + 9) / 4 = 5; divide each difference by √5 ≈ 2.24."], "explanation": "Mean 0, variance 1, order of the features kept. γ and β then let the model rescale and shift if useful."
 }
 ```
 
@@ -248,7 +259,7 @@ tokens per parameter in the Chinchilla analysis).
   "answer": 85,
   "tolerance": 10,
   "unit": "million",
-  "explanation": "12 · 12 · 768² ≈ 84.9 M. With token and position embeddings (50,257 × 768 + 1,024 × 768 ≈ 39 M) you get GPT-2 small's 124 M."
+  "hints": ["768² = 589,824.", "12 · 12 · 589,824."], "explanation": "12 · 12 · 768² ≈ 84.9 M. With token and position embeddings (50,257 × 768 + 1,024 × 768 ≈ 39 M) you get GPT-2 small's 124 M."
 }
 ```
 
@@ -283,7 +294,7 @@ tokens per parameter in the Chinchilla analysis).
     },
     {
       "text": "It switches off random parts every time you chat with the model, to make answers creative",
-      "correct": false,
+      "correct": false, "misconception": "dropout-at-inference",
       "feedback": "No. Dropout is only used during training; creativity comes from sampling (temperature)."
     },
     {
@@ -335,7 +346,7 @@ tokens per parameter in the Chinchilla analysis).
     },
     {
       "text": "Each layer adds one extra parameter",
-      "correct": false,
+      "correct": false, "misconception": "residual-adds-capacity",
       "feedback": "No. Residual connections add no parameters at all."
     },
     {
@@ -357,7 +368,6 @@ tokens per parameter in the Chinchilla analysis).
   "objectives": [
     "norm-and-dropout"
   ],
-  "misconception": "layernorm-across-batch",
   "question": "Why do language models use layer norm rather than batch norm?",
   "options": [
     {
@@ -377,6 +387,71 @@ tokens per parameter in the Chinchilla analysis).
     }
   ],
   "explanation": "Layer norm: mean 0 and variance 1 over the features of one token, then learned γ and β. Dropout, by contrast, is a training-only regulariser."
+}
+```
+
+```ptf-question
+{
+  "kind": "multiple_choice",
+  "id": "probe-forty-blocks",
+  "level": "highschool",
+  "purpose": "probe",
+  "objectives": [
+    "residual-helps"
+  ],
+  "question": "Someone stacks 40 blocks instead of 4, and the model learns worse than before. What is the most likely reason, and what helps?",
+  "options": [
+    {
+      "text": "The learning signal fades or blows up on its way through many layers; if each block adds to a running stream, the signal keeps a direct path",
+      "correct": true,
+      "feedback": "Right. That is what residual connections are for."
+    },
+    {
+      "text": "40 blocks have too few parameters; residual connections add the missing ones",
+      "correct": false,
+      "misconception": "residual-adds-capacity",
+      "feedback": "Residual connections add no parameters at all."
+    },
+    {
+      "text": "Nothing is wrong: more layers always help, it only needs more time",
+      "correct": false,
+      "misconception": "depth-always-helps",
+      "feedback": "Without a direct path, deeper models often train worse however long they run."
+    }
+  ],
+  "explanation": "Multiplying a signal by a little less or a little more than 1, forty times, makes it vanish or explode. Adding to a stream instead of replacing it avoids that."
+}
+```
+
+```ptf-question
+{
+  "kind": "multiple_choice",
+  "id": "transfer-whisper-chain",
+  "level": "highschool",
+  "purpose": "transfer",
+  "objectives": [
+    "residual-helps"
+  ],
+  "question": "A message is whispered along a chain of 40 people and arrives garbled. Which change matches what residual connections do?",
+  "options": [
+    {
+      "text": "Everyone passes on the original note as well and only adds their own remark to it",
+      "correct": true,
+      "feedback": "Right. The original gets through unchanged, and each person adds something."
+    },
+    {
+      "text": "Add 40 more people to the chain",
+      "correct": false,
+      "misconception": "depth-always-helps",
+      "feedback": "A longer chain garbles the message even more."
+    },
+    {
+      "text": "Everyone whispers a little louder",
+      "correct": false,
+      "feedback": "Then the message blows up instead of fading; the direct path is still missing."
+    }
+  ],
+  "explanation": "A residual connection keeps what came in and adds the block's contribution: x + Block(x)."
 }
 ```
 

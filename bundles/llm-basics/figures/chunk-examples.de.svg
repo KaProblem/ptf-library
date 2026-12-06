@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 262" role="img" data-ptf-figure="1">
+  <title>Ein Textstück enthält viele Trainingsbeispiele</title>
+  <desc>Das Textstück „hello“ hat 5 Zeichen. Es enthält 4 Beispiele für das Raten des nächsten Zeichens, eines für jede Länge des bisherigen Textes: h → e, he → l, hel → l, hell → o. In jeder Zeile sind die bisher gesehenen Zeichen hinterlegt, und das zu ratende Zeichen ist markiert. Ein Stück aus T + 1 Zeichen ergibt immer T Beispiele.</desc>
+  <g>
+    <text class="t-s f-muted" x="30" y="22" text-anchor="start">ein Textstück aus 5 Zeichen</text>
+    <rect class="s-line w1 f-none" x="30" y="32" width="30" height="30" rx="3"/>
+    <text class="t bold f-ink" x="45.0" y="53" text-anchor="middle">h</text>
+    <rect class="s-line w1 f-none" x="64" y="32" width="30" height="30" rx="3"/>
+    <text class="t bold f-ink" x="79.0" y="53" text-anchor="middle">e</text>
+    <rect class="s-line w1 f-none" x="98" y="32" width="30" height="30" rx="3"/>
+    <text class="t bold f-ink" x="113.0" y="53" text-anchor="middle">l</text>
+    <rect class="s-line w1 f-none" x="132" y="32" width="30" height="30" rx="3"/>
+    <text class="t bold f-ink" x="147.0" y="53" text-anchor="middle">l</text>
+    <rect class="s-line w1 f-none" x="166" y="32" width="30" height="30" rx="3"/>
+    <text class="t bold f-ink" x="181.0" y="53" text-anchor="middle">o</text>
+  </g>
+  <g data-step="1" data-caption="Beispiel 1: Nach „h“ ist das richtige nächste Zeichen „e“.">
+    <rect class="s-line w1 f-accent-soft" x="30" y="84" width="30" height="30" rx="3"/>
+    <text class="t f-ink" x="45.0" y="105" text-anchor="middle">h</text>
+    <rect class="s-line w1 f-warn-soft" x="64" y="84" width="30" height="30" rx="3"/>
+    <text class="t f-ink" x="79.0" y="105" text-anchor="middle">e</text>
+    <rect class="s-line w1 f-none" x="98" y="84" width="30" height="30" rx="3"/>
+    <text class="t f-muted" x="113.0" y="105" text-anchor="middle">l</text>
+    <rect class="s-line w1 f-none" x="132" y="84" width="30" height="30" rx="3"/>
+    <text class="t f-muted" x="147.0" y="105" text-anchor="middle">l</text>
+    <rect class="s-line w1 f-none" x="166" y="84" width="30" height="30" rx="3"/>
+    <text class="t f-muted" x="181.0" y="105" text-anchor="middle">o</text>
+    <text class="t-s bold f-ink" x="214" y="104" text-anchor="start">h → e</text>
+  </g>
+  <g data-step="2" data-caption="Beispiel 2: Nach „he“ ist das richtige nächste Zeichen „l“.">
+    <rect class="s-line w1 f-accent-soft" x="30" y="126" width="30" height="30" rx="3"/>
+    <text class="t f-ink" x="45.0" y="147" text-anchor="middle">h</text>
+    <rect class="s-line w1 f-accent-soft" x="64" y="126" width="30" height="30" rx="3"/>
+    <text class="t f-ink" x="79.0" y="147" text-anchor="middle">e</text>
+    <rect class="s-line w1 f-warn-soft" x="98" y="126" width="30" height="30" rx="3"/>
+    <text class="t f-ink" x="113.0" y="147" text-anchor="middle">l</text>
+    <rect class="s-line w1 f-none" x="132" y="126" width="30" height="30" rx="3"/>
+    <text class="t f-muted" x="147.0" y="147" text-anchor="middle">l</text>
+    <rect class="s-line w1 f-none" x="166" y="126" width="30" height="30" rx="3"/>
+    <text class="t f-muted" x="181.0" y="147" text-anchor="middle">o</text>
+    <text class="t-s bold f-ink" x="214" y="146" text-anchor="start">he → l</text>
+  </g>
+  <g data-step="3" data-caption="Beispiel 3: Nach „hel“ ist das richtige nächste Zeichen „l“.">
+    <rect class="s-line w1 f-accent-soft" x="30" y="168" width="30" height="30" rx="3"/>
+    <text class="t f-ink" x="45.0" y="189" text-anchor="middle">h</text>
+    <rect class="s-line w1 f-accent-soft" x="64" y="168" width="30" height="30" rx="3"/>
+    <text class="t f-ink" x="79.0" y="189" text-anchor="middle">e</text>
+    <rect class="s-line w1 f-accent-soft" x="98" y="168" width="30" height="30" rx="3"/>
+    <text class="t f-ink" x="113.0" y="189" text-anchor="middle">l</text>
+    <rect class="s-line w1 f-warn-soft" x="132" y="168" width="30" height="30" rx="3"/>
+    <text class="t f-ink" x="147.0" y="189" text-anchor="middle">l</text>
+    <rect class="s-line w1 f-none" x="166" y="168" width="30" height="30" rx="3"/>
+    <text class="t f-muted" x="181.0" y="189" text-anchor="middle">o</text>
+    <text class="t-s bold f-ink" x="214" y="188" text-anchor="start">hel → l</text>
+  </g>
+  <g data-step="4" data-caption="Beispiel 4: Nach „hell“ ist das richtige nächste Zeichen „o“. Fünf Zeichen, vier Beispiele.">
+    <rect class="s-line w1 f-accent-soft" x="30" y="210" width="30" height="30" rx="3"/>
+    <text class="t f-ink" x="45.0" y="231" text-anchor="middle">h</text>
+    <rect class="s-line w1 f-accent-soft" x="64" y="210" width="30" height="30" rx="3"/>
+    <text class="t f-ink" x="79.0" y="231" text-anchor="middle">e</text>
+    <rect class="s-line w1 f-accent-soft" x="98" y="210" width="30" height="30" rx="3"/>
+    <text class="t f-ink" x="113.0" y="231" text-anchor="middle">l</text>
+    <rect class="s-line w1 f-accent-soft" x="132" y="210" width="30" height="30" rx="3"/>
+    <text class="t f-ink" x="147.0" y="231" text-anchor="middle">l</text>
+    <rect class="s-line w1 f-warn-soft" x="166" y="210" width="30" height="30" rx="3"/>
+    <text class="t f-ink" x="181.0" y="231" text-anchor="middle">o</text>
+    <text class="t-s bold f-ink" x="214" y="230" text-anchor="start">hell → o</text>
+  </g>
+</svg>

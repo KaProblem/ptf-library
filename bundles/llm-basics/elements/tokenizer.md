@@ -9,8 +9,16 @@ levels: [child, highschool, college]
 objectives:
   - id: numbers-not-letters
     text: Explain why a language model works with numbers instead of letters or words.
+    criteria:
+      child: "Says that the program can only calculate with numbers, so every letter gets one."
+      highschool: "Explains that the model receives and returns token IDs and that the IDs are labels without meaning."
+      college: "Explains IDs as arbitrary indices into a table whose meaning has to be learned."
   - id: encode-decode
     text: Turn a short text into tokens and numbers and back, and say what the vocabulary is.
+    criteria:
+      child: "Turns a short word into numbers with a given code, and back."
+      highschool: "Encodes and decodes a short text with a given vocabulary and says what the vocabulary is."
+      college: "Describes encode and decode as inverse functions and the trade-off between vocabulary size and sequence length."
 terms:
   introduces: [token, tokenizer, vocabulary]
 tags: [llm, tokenizer, vocabulary]
@@ -20,6 +28,7 @@ about:
   - wikidata: Q2143407
     label: lexical token
 leads_to:
+  - ptf:el/llm-basics/subword-tokens
   - ptf:el/llm-basics/training-examples
   - ptf:el/llm-basics/softmax
 duration_min: { child: 5, highschool: 10, college: 15 }
@@ -46,7 +55,7 @@ sources:
     title: "Andrej Karpathy: Let's build GPT: from scratch, in code, spelled out"
 generated: { by: claude/opus, at: 2026-10-26T12:30:00Z }
 status: draft
-version: 0.6.0
+version: 0.7.0
 license: CC-BY-SA-4.0
 ---
 
@@ -170,7 +179,7 @@ sequence length in tokens limits how much text fits into the context window.
   "question": "What does a language model actually receive as input?",
   "options": [
     { "text": "A list of numbers, one per token", "correct": true, "feedback": "Right. The tokenizer turns text into numbers before the model sees it." },
-    { "text": "The words, like a person reading", "correct": false, "feedback": "No. The model has no access to letters or words, only to token IDs." },
+    { "text": "The words, like a person reading", "correct": false, "misconception": "model-sees-words", "feedback": "No. The model has no access to letters or words, only to token IDs." },
     { "text": "A picture of the text", "correct": false, "feedback": "No. Text models get token IDs, not images." }
   ],
   "explanation": "Text → tokenizer → token IDs → model. The model's answer is also a token ID, which the tokenizer turns back into text."
@@ -188,7 +197,7 @@ sequence length in tokens limits how much text fits into the context window.
   "answer": 65,
   "tolerance": 20,
   "unit": "tokens",
-  "explanation": "65: upper- and lowercase letters (52), punctuation, digits that occur, space and newline. Even a huge text uses only a small set of characters."
+  "hints": ["Count the kinds of characters, not the characters: capital and small letters, punctuation, space, newline.", "52 letters plus about a dozen other signs."], "explanation": "65: upper- and lowercase letters (52), punctuation, digits that occur, space and newline. Even a huge text uses only a small set of characters."
 }
 ```
 
@@ -203,8 +212,8 @@ sequence length in tokens limits how much text fits into the context window.
   "question": "In a character-level vocabulary, 'a' has ID 39 and 'b' has ID 40. What can the model conclude from this?",
   "options": [
     { "text": "Nothing; the IDs are arbitrary labels", "correct": true, "feedback": "Right. Similarity has to be learned, e.g. in embedding vectors." },
-    { "text": "'a' and 'b' are similar because their IDs are close", "correct": false, "feedback": "No. Sorting the characters is a convenience, not information." },
-    { "text": "'b' is more important than 'a'", "correct": false, "feedback": "No. A larger ID carries no weight." }
+    { "text": "'a' and 'b' are similar because their IDs are close", "correct": false, "misconception": "ids-carry-meaning", "feedback": "No. Sorting the characters is a convenience, not information." },
+    { "text": "'b' is more important than 'a'", "correct": false, "misconception": "ids-carry-meaning", "feedback": "No. A larger ID carries no weight." }
   ],
   "explanation": "IDs index rows in a table. All structure the model uses is learned from data."
 }
@@ -232,7 +241,7 @@ sequence length in tokens limits how much text fits into the context window.
     },
     {
       "text": "Three times the letter c, because 3 is the biggest",
-      "correct": false,
+      "correct": false, "misconception": "ids-carry-meaning",
       "feedback": "No. A bigger number is not a bigger letter; each number is just the name of one letter."
     }
   ],
@@ -249,7 +258,6 @@ sequence length in tokens limits how much text fits into the context window.
   "objectives": [
     "numbers-not-letters"
   ],
-  "misconception": "model-sees-words",
   "question": "Before a language model can read a text, every letter is turned into a number. Why?",
   "options": [
     {
@@ -281,7 +289,6 @@ sequence length in tokens limits how much text fits into the context window.
   "objectives": [
     "encode-decode"
   ],
-  "misconception": "tokens-are-words",
   "question": "A character tokenizer turns \"hello\" into 5 IDs from a vocabulary of 65; a BPE tokenizer with 50,257 tokens turns it into 1 ID. Which statement is right?",
   "options": [
     {
@@ -301,6 +308,103 @@ sequence length in tokens limits how much text fits into the context window.
     }
   ],
   "explanation": "Encoding and decoding are exact inverses for any tokenizer; the choice of vocabulary changes sequence length and what the model must learn per token."
+}
+```
+
+```ptf-question
+{
+  "kind": "multiple_choice",
+  "id": "probe-reads-like-me",
+  "level": "highschool",
+  "purpose": "probe",
+  "objectives": [
+    "numbers-not-letters"
+  ],
+  "question": "A friend says: \"A chatbot reads my sentence word by word, like I do.\" What is the most accurate correction?",
+  "options": [
+    {
+      "text": "It receives a list of numbers; each stands for a piece of text, which may be a word, part of a word or a single character",
+      "correct": true,
+      "feedback": "Right. The model only ever gets these numbers."
+    },
+    {
+      "text": "It reads letter by letter, not word by word",
+      "correct": false,
+      "misconception": "model-sees-words",
+      "feedback": "It does not read letters either. Text is turned into numbers before the model gets it."
+    },
+    {
+      "text": "It reads words, and gives each word a number that says how important it is",
+      "correct": false,
+      "misconception": "ids-carry-meaning",
+      "feedback": "The numbers are only labels; a larger number means nothing."
+    }
+  ],
+  "explanation": "A tokenizer cuts the text into pieces and replaces every piece by its number. The model works with the numbers only."
+}
+```
+
+```ptf-question
+{
+  "kind": "multiple_choice",
+  "id": "transfer-new-sign",
+  "level": "highschool",
+  "purpose": "transfer",
+  "objectives": [
+    "numbers-not-letters"
+  ],
+  "question": "Someone adds the sign 🙂 to a character tokenizer; it gets the number 65. What does the model know about 🙂 before any training?",
+  "options": [
+    {
+      "text": "Nothing: 65 is only a label; what the sign means has to be learned from text",
+      "correct": true,
+      "feedback": "Right. A new number is an empty label until training fills it with meaning."
+    },
+    {
+      "text": "That it is the most important character, because it has the highest number",
+      "correct": false,
+      "misconception": "ids-carry-meaning",
+      "feedback": "No. The size of the number says nothing."
+    },
+    {
+      "text": "That it is a happy face, because the model sees the picture",
+      "correct": false,
+      "misconception": "model-sees-words",
+      "feedback": "No. The model gets the number 65, not the picture."
+    }
+  ],
+  "explanation": "IDs are labels. Everything the model knows about a token it has learned from the texts in which the token occurs."
+}
+```
+
+```ptf-question
+{
+  "kind": "multiple_choice",
+  "id": "transfer-missing-sign",
+  "level": "highschool",
+  "purpose": "transfer",
+  "objectives": [
+    "encode-decode"
+  ],
+  "question": "A tokenizer has the vocabulary a = 0, b = 1, c = 2. You want to encode \"cab!\". What happens?",
+  "options": [
+    {
+      "text": "There is no number for \"!\": the text cannot be encoded until the vocabulary gets an entry for it",
+      "correct": true,
+      "feedback": "Right. Only pieces that are in the vocabulary have a number."
+    },
+    {
+      "text": "It works: \"!\" is left out, and decoding still returns \"cab!\"",
+      "correct": false,
+      "feedback": "If \"!\" is left out, decoding gives \"cab\". Encoding and decoding would no longer fit together."
+    },
+    {
+      "text": "It works: every tokenizer knows all characters",
+      "correct": false,
+      "feedback": "No. A tokenizer knows exactly the pieces in its vocabulary."
+    }
+  ],
+  "explanation": "The vocabulary is the complete list of pieces the tokenizer can turn into numbers and back. Many real tokenizers avoid the problem by having an entry for every possible byte."
 }
 ```
 

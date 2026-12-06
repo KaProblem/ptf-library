@@ -62,11 +62,11 @@
     {
       "kind": "bundle",
       "id": "llm-basics",
-      "version": "0.8.0",
+      "version": "0.9.0",
       "title": "How large language models work",
       "summary": "From \"guess the next character\" to the transformer, built up step by step with hands-on simulators.",
       "path": "bundles/llm-basics",
-      "digest": "sha256-wp9+g/xy72U0LkGgsqNSBZUlfAURi0YIAjLCRuayDV8="
+      "digest": "sha256-v2vC0z2KN8EzbyiZ7ZUQGtsTyFsddLnsJ+Q6Uy7xe6U="
     },
     {
       "kind": "bundle",
