@@ -1,0 +1,53 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/signal-through-layers",
+  "version": "1.0.0",
+  "title": "Does the learning signal arrive?",
+  "description": "The gradient as a message passed back through many layers: without a shortcut it is multiplied by a factor per layer and vanishes or explodes; with a residual connection it stays close to 1. The learner predicts 0.8 to the power of 40 and varies depth and factor.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "residual-connection",
+    "vanishing-gradient",
+    "deep-networks"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "signal-through-layers",
+      "title": "Does the learning signal arrive?"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "terms": [
+    {
+      "ui": "residual connection",
+      "means": "residual connection",
+      "note": "A shortcut: each block only adds something to what was already there."
+    }
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/residual-stream@1.2.0",
+  "changelog": "First version.",
+  "integrity": "sha256-rBZd4ggBdJSa2AC0q+Q8c8cgEtVw4gcQyaWk9DJ5f8E="
+}

@@ -1,0 +1,66 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "Put the parts in order"
+    },
+    {
+      "click": "#pool button[data-i='4']"
+    },
+    {
+      "expectText": "The tokenizer is the very first step"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "assemble-a-gpt"
+      }
+    },
+    {
+      "click": "#pool button[data-i='0']"
+    },
+    {
+      "click": "#pool button[data-i='1']"
+    },
+    {
+      "click": "#pool button[data-i='2']"
+    },
+    {
+      "click": "#pool button[data-i='3']"
+    },
+    {
+      "click": "#pool button[data-i='4']"
+    },
+    {
+      "click": "#pool button[data-i='5']"
+    },
+    {
+      "expectText": "That is the whole machine"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "assemble-a-gpt"
+      }
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "6 of 6",
+          "wrong taps so far: 1"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

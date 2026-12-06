@@ -1,0 +1,53 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/layer-norm-tamer",
+  "version": "1.0.0",
+  "title": "Layer norm keeps order",
+  "description": "Layer norm rescales the numbers of one word's vector to mean 0 and spread 1. The learner predicts what happens to wildly large values, then switches between calm and wild inputs and sees that the outputs are identical in range and keep their order.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "layer-norm",
+    "normalisation",
+    "training-stability"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "layer-norm-tamer",
+      "title": "Layer norm keeps order"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "terms": [
+    {
+      "ui": "layer norm",
+      "means": "layer norm",
+      "note": "Brings the numbers of each word's vector back to mean 0 and spread 1."
+    }
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/residual-stream@1.2.0",
+  "changelog": "First version.",
+  "integrity": "sha256-XMZE1+47RJEGl9GlgaD6WB5NMgmlnpl3tlFLsWaL7i4="
+}

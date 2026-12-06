@@ -1,0 +1,58 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "college",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "Why divide by √d?"
+    },
+    {
+      "click": "#p button:nth-child(2)"
+    },
+    {
+      "type": {
+        "selector": "#d",
+        "text": "7"
+      }
+    },
+    {
+      "expectText": "The opposite: larger scores make softmax sharper"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "why-scale-scores"
+      }
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "why-scale-scores"
+      }
+    },
+    {
+      "click": "#roll"
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "(wrong)",
+          "d = 128 (largest tried 128)",
+          "rolled again 1 times"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

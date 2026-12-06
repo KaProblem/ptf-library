@@ -1,0 +1,57 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "Does the learning signal arrive?"
+    },
+    {
+      "click": "#p button:nth-child(1)"
+    },
+    {
+      "expectText": "forty times leaves about 0.01 %"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "signal-through-layers"
+      }
+    },
+    {
+      "type": {
+        "selector": "#f",
+        "text": "1.3"
+      }
+    },
+    {
+      "expectText": "the signal explodes"
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "signal-through-layers"
+      }
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "(wrong)",
+          "40 layers, factor 1.3"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "child",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "Who does “she” listen to?"
+    },
+    {
+      "click": "#p button:nth-child(4)"
+    },
+    {
+      "expectText": "milk is not thirsty"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "who-does-she-mean"
+      }
+    },
+    {
+      "click": "#sent button[data-j='2']"
+    },
+    {
+      "expectText": "“drinks” listens most to “cat”"
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "click": "#sent button[data-j='0']"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "who-does-she-mean"
+      }
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "predicted \"milk\" (wrong)",
+          "words tapped: drinks, The"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

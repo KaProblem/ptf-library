@@ -34,31 +34,30 @@ leads_to:
   - ptf:el/llm-basics/from-babbler-to-assistant
 duration_min: { highschool: 20, college: 25, expert: 15 }
 simulators:
-  - ref: ptf:sim/gpt-pipeline@^1.0.0
-    station: order
-    levels: [highschool, college, expert]
-    role: check
-    use_when: the learner should check whether they can put the parts in order
-  - ref: ptf:sim/gpt-pipeline@^1.0.0
-    station: trace
+  - ref: ptf:sim/follow-one-prediction@^1.0.0
+    station: follow-one-prediction
     levels: [highschool, college, expert]
     role: explore
-    use_when: the learner needs to follow one familiar sentence through the pipeline
-  - ref: ptf:sim/gpt-pipeline@^1.0.0
-    station: shapes
-    levels: [college, expert]
+    note: "College and above, shapes for one sequence of T = 11 characters with C = 32 and a vocabulary of 65: ids (T), embeddings (T, C), after the blocks (T, C), logits (T, 65) of which only the last row is used, probabilities (65). In training every shape gets a leading batch dimension B."
+    use_when: "the learner should follow one familiar prompt through all stages of the model"
+  - ref: ptf:sim/assemble-a-gpt@^1.0.0
+    station: assemble-a-gpt
+    levels: [highschool, college, expert]
     role: practice
-    use_when: the learner wants the exact sizes of the numbers at each stage (college level and above)
-  - ref: ptf:sim/gpt-pipeline@^1.0.0
-    station: window
+    note: "Works well after follow-one-prediction, as a recall of the order."
+    use_when: "the learner should put the parts of a GPT in order themselves"
+  - ref: ptf:sim/sliding-context-window@^1.0.0
+    station: sliding-context-window
     levels: [highschool, college, expert]
     role: explore
-    use_when: the learner asks why a model forgets the beginning of a long text
-  - ref: ptf:sim/gpt-pipeline@^1.0.0
-    station: learned
+    note: "College and above: the limit comes from the position embedding table, which has one row per position; in code `idx[:, -block_size:]`."
+    use_when: "the learner asks why a model forgets the beginning of a long text, or thinks it remembers the whole conversation"
+  - ref: ptf:sim/learned-or-fixed@^1.0.0
+    station: learned-or-fixed
     levels: [highschool, college, expert]
-    role: check
-    use_when: the learner should check which parts training changes
+    role: practice
+    note: "Layer norm is left out on purpose: its normalising is a rule, but it has a learned scale and shift. Mention it at college level and above."
+    use_when: "the learner should sort which parts training changes and which are fixed rules"
 code:
   - ref: ptf:code/gpt-from-scratch@^1.0.0
     step: gpt
@@ -74,7 +73,7 @@ sources:
     title: "Andrej Karpathy: Let's build GPT: from scratch, in code, spelled out"
 generated: { by: claude/opus, at: 2026-10-26T14:30:00Z }
 status: draft
-version: 0.5.0
+version: 0.6.0
 license: CC-BY-SA-4.0
 ---
 

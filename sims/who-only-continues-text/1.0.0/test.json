@@ -1,0 +1,54 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "child",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "Which model only continues text?"
+    },
+    {
+      "click": "#p button:nth-child(2)"
+    },
+    {
+      "expectText": "No, it is A."
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "who-only-continues-text"
+      }
+    },
+    {
+      "click": "[data-k='1']"
+    },
+    {
+      "expectText": "so it writes a worksheet"
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "who-only-continues-text"
+      }
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "(wrong)",
+          "beginnings compared: 2 of 3"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

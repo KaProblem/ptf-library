@@ -1,0 +1,55 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "Feed-forward: thinking alone"
+    },
+    {
+      "click": "#p button:nth-child(2)"
+    },
+    {
+      "type": {
+        "selector": "#v",
+        "text": "-1.5"
+      }
+    },
+    {
+      "expectText": "only the row of “cat” changes"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "each-word-alone"
+      }
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "each-word-alone"
+      }
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "(wrong)",
+          "first number of \"cat\" set to -1.5",
+          "1 of 6"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/value-message",
+  "version": "1.0.0",
+  "title": "What is passed on?",
+  "description": "The third vector of attention: the key decides who is heard, the value is what gets passed on. The learner predicts what arrives at \"she\" and switches whom \"she\" listens to, watching the weighted mix of three made-up features change.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "value-vector",
+    "weighted-average",
+    "self-attention"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "value-message",
+      "title": "What is passed on?"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "terms": [
+    {
+      "ui": "key",
+      "means": "key",
+      "note": "What a word offers for matching; it decides how much attention the word gets."
+    },
+    {
+      "ui": "attention weight",
+      "means": "attention weight",
+      "note": "The share of attention a word gets; the weights add up to 100 %."
+    }
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/attention-lab@1.2.0",
+  "changelog": "First version.",
+  "integrity": "sha256-K1tczUdqQuJKcW0PqdidYZZ6nHOxExS4qOvlAC7D/h8="
+}

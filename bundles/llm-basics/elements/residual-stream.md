@@ -36,27 +36,30 @@ leads_to:
   - ptf:el/llm-basics/gpt-end-to-end
 duration_min: { highschool: 15, college: 25, expert: 15 }
 simulators:
-  - ref: ptf:sim/residual-stream@^1.2.0
-    station: deep-signal
+  - ref: ptf:sim/signal-through-layers@^1.0.0
+    station: signal-through-layers
     levels: [highschool, college, expert]
     role: explore
-    note: Have the learner set 40 layers with factor 0.8 before explaining; the collapse to almost nothing is the hook.
-    use_when: the learner should see a signal fade through many layers before hearing the fix
-  - ref: ptf:sim/residual-stream@^1.2.0
-    station: layer-norm
+    note: "Let the learner predict 0.8 to the power of 40 before any explanation. College and above: without a shortcut the gradient is a product of per-layer factors; with x + Block(x) every factor is 1 + Block′, here 1 + (f − 1)·0.1."
+    use_when: "the learner should feel why a deep stack of plain layers cannot learn before hearing the fix"
+  - ref: ptf:sim/layer-norm-tamer@^1.0.0
+    station: layer-norm-tamer
     levels: [highschool, college, expert]
     role: explore
-    use_when: the learner wants to see numbers kept in range
-  - ref: ptf:sim/residual-stream@^1.2.0
-    station: dropout
+    note: "College and above: y = γ·(x − mean)/√(variance + ε) + β over the features of one token (not over the batch), with learned γ and β; modern GPTs normalise before attention and before feed-forward (pre-norm)."
+    use_when: "the learner asks what layer norm does or why numbers must stay in range"
+  - ref: ptf:sim/dropout-switch@^1.0.0
+    station: dropout-switch
     levels: [highschool, college, expert]
     role: explore
-    use_when: the learner asks how a model avoids memorising
-  - ref: ptf:sim/residual-stream@^1.2.0
-    station: scale-up
+    note: "The curves are schematic. Dropout is off when the finished model is used."
+    use_when: "the learner asks how a large model avoids memorising its training text"
+  - ref: ptf:sim/count-the-parameters@^1.0.0
+    station: count-the-parameters
     levels: [highschool, college, expert]
     role: practice
-    use_when: the learner wants to compare model sizes
+    note: "College and above: per block about 4d² in attention and 8d² in feed-forward, hence 12·layers·d²; embeddings add (vocabulary + context)·d."
+    use_when: "the learner wants to compare model sizes or asks what makes a model big"
 code:
   - ref: ptf:code/gpt-from-scratch@^1.0.0
     step: gpt
@@ -68,7 +71,7 @@ sources:
     title: "Andrej Karpathy: Let's build GPT: from scratch, in code, spelled out"
 generated: { by: claude/opus, at: 2026-10-26T13:30:00Z }
 status: draft
-version: 0.6.0
+version: 0.7.0
 license: CC-BY-SA-4.0
 ---
 

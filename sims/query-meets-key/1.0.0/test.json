@@ -1,0 +1,63 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "Question meets label"
+    },
+    {
+      "click": "#p button:nth-child(3)"
+    },
+    {
+      "type": {
+        "selector": "#len",
+        "text": "4"
+      }
+    },
+    {
+      "expectText": "The other way round"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "query-meets-key"
+      }
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "type": {
+        "selector": "#ang",
+        "text": "75"
+      }
+    },
+    {
+      "expectText": "Done: “she” listens to “cat”"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "query-meets-key"
+      }
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "(wrong)",
+          "query at 75 degrees with length 4"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/word-order-blind",
+  "version": "1.0.0",
+  "title": "Does attention know the word order?",
+  "description": "Two sentences with the same words in a different order. Without position information the final full stop gathers exactly the same from both; with a position embedding added to each word, the results differ.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "position-embedding",
+    "self-attention",
+    "permutation-invariance"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "word-order-blind",
+      "title": "Does attention know the word order?"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "terms": [
+    {
+      "ui": "position embedding",
+      "means": "position embedding",
+      "note": "Numbers added to each word that say where in the text it stands."
+    }
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/attention-lab@1.2.0",
+  "changelog": "First version.",
+  "integrity": "sha256-DX2WsTXetn5UnosEww8qt8InuQ0RzUxjxBCsj2gG4PA="
+}

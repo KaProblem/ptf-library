@@ -1,0 +1,91 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "Writing through a window"
+    },
+    {
+      "click": "#p button:nth-child(1)"
+    },
+    {
+      "click": "#next"
+    },
+    {
+      "click": "#next"
+    },
+    {
+      "click": "#next"
+    },
+    {
+      "click": "#next"
+    },
+    {
+      "click": "#next"
+    },
+    {
+      "click": "#next"
+    },
+    {
+      "click": "#next"
+    },
+    {
+      "click": "#next"
+    },
+    {
+      "click": "#next"
+    },
+    {
+      "click": "#next"
+    },
+    {
+      "click": "#next"
+    },
+    {
+      "click": "#next"
+    },
+    {
+      "click": "#next"
+    },
+    {
+      "click": "#next"
+    },
+    {
+      "expectText": "The model has no memory between steps"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "sliding-context-window"
+      }
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "sliding-context-window"
+      }
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "(wrong)",
+          "text has 20 characters, window 8",
+          "12 characters have dropped out"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

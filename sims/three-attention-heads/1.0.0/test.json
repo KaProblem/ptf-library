@@ -1,0 +1,57 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "Three heads, three questions"
+    },
+    {
+      "click": "#p button:nth-child(3)"
+    },
+    {
+      "expectText": "each head finds a different one"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "three-attention-heads"
+      }
+    },
+    {
+      "click": "[data-h='1']"
+    },
+    {
+      "expectText": "Every word listens to the word directly before it"
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "click": "[data-h='2']"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "three-attention-heads"
+      }
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "(wrong)",
+          "showing head 3 (reference)"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

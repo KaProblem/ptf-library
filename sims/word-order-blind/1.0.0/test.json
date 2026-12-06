@@ -1,0 +1,54 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "Does attention know the word order?"
+    },
+    {
+      "click": "#p button:nth-child(1)"
+    },
+    {
+      "expectText": "Identical in both sentences"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "word-order-blind"
+      }
+    },
+    {
+      "click": "#pos"
+    },
+    {
+      "expectText": "Different: now the model can tell who bites whom"
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "word-order-blind"
+      }
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "(wrong)",
+          "position embedding on, results different"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

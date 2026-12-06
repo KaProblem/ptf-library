@@ -1,0 +1,47 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/build-up-a-gpt",
+  "version": "1.0.0",
+  "title": "Better piece by piece",
+  "description": "The learner adds the components of a GPT one by one to a small character model trained on Shakespeare and sees the validation loss and a text sample after each addition, after predicting which addition lowers the loss most.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "transformer-block",
+    "multi-head-attention",
+    "feed-forward-layer",
+    "validation-loss"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "build-up-a-gpt",
+      "title": "Better piece by piece"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/transformer-block@1.1.0",
+  "changelog": "First version.",
+  "integrity": "sha256-ATwmwhXxwkUJh/6M83pBWLhkHKLg0YbTvtRtCLH3f0Y="
+}

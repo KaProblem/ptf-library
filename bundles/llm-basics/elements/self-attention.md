@@ -34,32 +34,36 @@ leads_to:
   - ptf:el/llm-basics/transformer-block
 duration_min: { child: 10, highschool: 20, college: 30, expert: 20 }
 simulators:
-  - ref: ptf:sim/attention-lab@^1.2.0
-    station: who-listens
-    levels: [highschool, college, expert]
+  - ref: ptf:sim/who-does-she-mean@^1.0.0
+    station: who-does-she-mean
+    levels: [child, highschool, college, expert]
     role: explore
-    note: Guess first. Most learners pick the nearest noun; that is the hook for "attention is learned, not distance".
-    use_when: the learner should guess which word matters before any mechanics
-  - ref: ptf:sim/attention-lab@^1.2.0
-    station: query-key
+    note: "Start here. Most learners pick a nearby word; that is the hook for \"attention goes by meaning, not by distance\". The pattern shown is illustrative, not from a trained model."
+    use_when: "the learner should guess which earlier word matters before any mechanics"
+  - ref: ptf:sim/query-meets-key@^1.0.0
+    station: query-meets-key
     levels: [highschool, college, expert]
     role: practice
-    use_when: the learner wants to see how a match score is computed
-  - ref: ptf:sim/attention-lab@^1.2.0
-    station: value
+    note: "College and above: the score is the dot product q·k, and the weights are softmax over the scores of the positions up to the current one; in code `wei = q @ k.transpose(-2, -1)`. The length of the query acts like an inverse temperature."
+    use_when: "the learner asks how a word finds the word it should listen to, or how an attention weight is computed"
+  - ref: ptf:sim/value-message@^1.0.0
+    station: value-message
     levels: [highschool, college, expert]
     role: explore
-    use_when: the learner understands the weights but not what gets passed on
-  - ref: ptf:sim/attention-lab@^1.2.0
-    station: positions
+    note: "College and above: the output is the weighted sum of the value vectors, `out = wei @ v`; key and value are two different learned projections of the same token."
+    use_when: "the learner understands the weights but not what is passed on, or mixes up key and value"
+  - ref: ptf:sim/word-order-blind@^1.0.0
+    station: word-order-blind
+    levels: [highschool, college, expert]
+    role: explore
+    note: "Expert: attention is a set operation, so without positions the output at the last token is invariant to permutations of the earlier ones; the course model adds a learned position embedding to the token embedding."
+    use_when: "the learner asks how the model knows the order of the words"
+  - ref: ptf:sim/why-scale-scores@^1.0.0
+    station: why-scale-scores
     levels: [college, expert]
     role: explore
-    use_when: the learner asks how the model knows word order
-  - ref: ptf:sim/attention-lab@^1.2.0
-    station: scaling
-    levels: [expert]
-    role: explore
-    use_when: the learner wonders why the scores are divided by √d (optional deepening)
+    note: "Optional deepening. For random unit-variance vectors of size d the dot product has variance d; dividing by √d brings it back to 1 so that softmax does not saturate at initialisation."
+    use_when: "the learner wonders why the scores are divided by √d"
 code:
   - ref: ptf:code/gpt-from-scratch@^1.0.0
     step: self-attention
@@ -103,7 +107,7 @@ sources:
     title: "Vaswani et al.: Attention Is All You Need"
 generated: { by: claude/opus, at: 2026-10-26T13:30:00Z }
 status: draft
-version: 0.7.0
+version: 0.8.0
 license: CC-BY-SA-4.0
 ---
 

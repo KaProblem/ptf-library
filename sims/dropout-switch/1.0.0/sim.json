@@ -1,0 +1,59 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/dropout-switch",
+  "version": "1.0.0",
+  "title": "Dropout: don't memorise",
+  "description": "Dropout switches off a random share of the neurons at every training step. The learner predicts what this does to the gap between the loss on training text and on new text, then sets the dropout rate and watches schematic learning curves and the switched-off neurons.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "dropout",
+    "overfitting",
+    "regularisation",
+    "validation-loss"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "dropout-switch",
+      "title": "Dropout: don't memorise"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "terms": [
+    {
+      "ui": "dropout",
+      "means": "dropout",
+      "note": "Switching off random neurons during training."
+    },
+    {
+      "ui": "loss on new text",
+      "means": "validation loss",
+      "note": "How surprised the model is by text it has not trained on."
+    }
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/residual-stream@1.2.0",
+  "changelog": "First version.",
+  "integrity": "sha256-+HUprFs8qSkT7sMqFvz42PvddOMAmNdp/mT8TATnQYU="
+}

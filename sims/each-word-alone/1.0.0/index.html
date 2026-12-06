@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feed-forward: thinking alone</title>
+<style>
+:root{
+  --bg:#F3F5F7; --surface:#FFFFFF; --ink:#18212E; --muted:#5B6676; --line:#D9DFE6;
+  --accent:#0E6E68; --accent-soft:#D5ECEA; --warn:#C2410C; --warn-soft:#FBE3D6;
+  --f-display:"Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono:ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F151C; --surface:#18212B; --ink:#E6EBF0; --muted:#97A3B2; --line:#2B3744;
+  --accent:#4FC2B8; --accent-soft:#16383A; --warn:#FB8B55; --warn-soft:#3A2218; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F151C; --surface:#18212B; --ink:#E6EBF0; --muted:#97A3B2; --line:#2B3744;
+  --accent:#4FC2B8; --accent-soft:#16383A; --warn:#FB8B55; --warn-soft:#3A2218; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--f-body);
+  padding:12px max(12px,env(safe-area-inset-right,0px)) 24px max(12px,env(safe-area-inset-left,0px))}
+.station{max-width:640px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+h1{font:700 1.35rem/1.15 var(--f-display);text-wrap:balance;margin:0}
+p{margin:0;max-width:65ch}
+.eyebrow{font:600 .75rem/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.mono{font-family:var(--f-mono)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font-family:var(--f-body)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+button.btn{font:600 .95rem var(--f-body);min-height:44px;padding:8px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);cursor:pointer}
+button.btn.ghost{background:transparent;color:var(--accent)}
+button.btn[aria-pressed="true"]{background:var(--accent-soft);color:var(--ink)}
+input[type=range]{accent-color:var(--accent);flex:1 1 100px;min-height:44px;min-width:0}
+label{color:var(--muted);font-size:.95rem}
+.note{color:var(--muted);font-size:.95rem}
+.q{font-weight:600}
+.scroll{overflow-x:auto;max-width:100%}
+.out{font:.92rem/1.5 var(--f-mono);white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px}
+.feedback{border-left:4px solid var(--accent);padding:8px 12px;background:var(--accent-soft);border-radius:4px}
+.feedback.bad{border-color:var(--warn);background:var(--warn-soft)}
+.take{border-left:4px solid var(--accent);padding:6px 12px}
+.predict{display:flex;flex-wrap:wrap;gap:8px}
+.predict.col{flex-direction:column}
+.predict button{font:600 1rem var(--f-body);text-align:left;min-width:64px;min-height:44px;padding:8px 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.predict button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.predict button.right{border-color:var(--accent);background:var(--accent-soft)}
+.predict button.wrong{border-color:var(--warn);background:var(--warn-soft)}
+table.grid{border-collapse:collapse;font:.85rem var(--f-mono);font-variant-numeric:tabular-nums}
+table.grid th{color:var(--muted);font-weight:600;padding:4px 6px}
+table.grid td{width:42px;height:40px;text-align:center;border:1px solid var(--line);padding:0}
+table.grid td button{width:100%;height:100%;min-height:40px;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer}
+table.grid td.hit{background:var(--accent-soft);font-weight:700}
+table.grid td.zero{color:var(--muted)}
+table.grid td.sum{border-style:dashed;color:var(--muted)}
+table.grid td.fut{background:repeating-linear-gradient(45deg,transparent 0 6px,var(--line) 6px 7px)}
+table.grid td.leak{outline:2px solid var(--warn);outline-offset:-2px}
+table.mx td{width:38px;font-size:.78rem}
+table.mx td.op{border:0;width:16px;color:var(--muted)}
+table.mx td.x{background:var(--bg)}
+table.mx td.res{width:50px;font-weight:700}
+table.mx tr.sel td.w,table.mx tr.sel td.res{outline:2px solid var(--accent);outline-offset:-2px}
+.bars{display:flex;flex-direction:column;gap:4px;font:.9rem var(--f-mono)}
+.bar{display:grid;grid-template-columns:3.2em 1fr 3.6em;gap:8px;align-items:center}
+.bar .fill{height:18px;background:var(--accent);border-radius:3px;min-width:2px}
+.bar .v{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.tok{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font:1rem var(--f-mono);color:var(--ink);cursor:pointer}
+.tok[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+svg text{font-family:var(--f-mono)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+html:not([lang="de"]) i-de,html[lang="de"] i-en{display:none!important}
+i-en,i-de{font-style:inherit}
+table.grid td{font:.7rem var(--f-mono);white-space:nowrap;padding:5px 4px}
+table.grid th{font-size:.78rem;padding:5px 4px}
+table.grid tr.changed td{background:color-mix(in srgb, var(--warn) 22%, var(--bg))}
+</style>
+</head>
+<body>
+<section class="station" data-station="each-word-alone">
+  <span class="eyebrow"><i-en>Feed-forward</i-en><i-de>Feed-forward</i-de></span>
+  <h1><i-en>Feed-forward: thinking alone</i-en><i-de>Feed-forward: allein nachdenken</i-de></h1>
+  <p><i-en>In attention, the words talk to each other. Right after it comes the <b>feed-forward layer</b>: a small network through which every word sends its list of numbers, its vector. Every word uses the same network. The table shows what goes in and what comes out.</i-en><i-de>In der Attention reden die Wörter miteinander. Direkt danach kommt die <b>Feed-forward-Schicht</b>: ein kleines Netz, durch das jedes Wort seine Zahlenliste, seinen Vektor, schickt. Jedes Wort benutzt dasselbe Netz. Die Tabelle zeigt, was hineingeht und was herauskommt.</i-de></p>
+  <p class="q"><i-en>You change the first number of “cat”. Which outputs change?</i-en><i-de>Du änderst die erste Zahl von „Katze“. Welche Ausgaben ändern sich?</i-de></p>
+  <div class="predict col" id="p" role="group" aria-label="Prediction">
+    <button data-ok data-fb-en="Right: only the row of “cat”. The feed-forward layer handles every word on its own." data-fb-de="Richtig: nur die Zeile von „Katze“. Die Feed-forward-Schicht behandelt jedes Wort für sich."><i-en>Only the output of “cat”</i-en><i-de>Nur die Ausgabe von „Katze“</i-de></button>
+    <button data-mis="feed-forward-mixes-tokens" data-fb-en="No: only the row of “cat” changes. Passing information to later words is the job of attention; the feed-forward layer handles every word on its own." data-fb-de="Nein: Nur die Zeile von „Katze“ ändert sich. Information an spätere Wörter weiterzugeben ist Aufgabe der Attention; die Feed-forward-Schicht behandelt jedes Wort für sich."><i-en>“cat” and all later words</i-en><i-de>„Katze“ und alle späteren Wörter</i-de></button>
+    <button data-mis="feed-forward-mixes-tokens" data-fb-en="No: only the row of “cat” changes. The network is the same for all words, but each word passes through it alone." data-fb-de="Nein: Nur die Zeile von „Katze“ ändert sich. Das Netz ist für alle Wörter dasselbe, aber jedes Wort läuft allein hindurch."><i-en>All of them: it is one shared network</i-en><i-de>Alle: Es ist ein gemeinsames Netz</i-de></button>
+  </div>
+  <p class="feedback" hidden></p>
+  <div class="row"><label for="v"><i-en>First number</i-en><i-de>Erste Zahl</i-de></label><input type="range" id="v" min="-2" max="2" step="0.1" value="1" disabled><span class="mono" id="vV"></span></div>
+  <div class="scroll"><table class="grid" id="tab"></table></div>
+  <p class="note" id="note" aria-live="polite"></p>
+  <p class="take" id="take" hidden><i-en><b>Takeaway:</b> a block alternates between two things. Attention: the words exchange information. Feed-forward: each word works through what it has gathered, alone.</i-en><i-de><b>Merke:</b> Ein Block wechselt zwischen zwei Dingen ab. Attention: Die Wörter tauschen Information aus. Feed-forward: Jedes Wort verarbeitet allein, was es eingesammelt hat.</i-de></p>
+</section>
+<script src="ptf-sim.js"></script>
+<script>
+const SIM_ID = "ptf:sim/each-word-alone", SIM_VERSION = "1.0.0", STATION = "each-word-alone";
+/* Shared glue of an atomic PTF simulator (SIMULATOR-SPEC.md §7 rules 3 and 4): one station, no level switch. */
+const SIM_LOCALES = ["en", "de"];
+let LOCALE = "en", READY = false, DONE = false;
+const $ = id => document.getElementById(id);
+/* UI language: static text as <i-en>/<i-de> pairs, dynamic text via L(en, de). */
+const L = (en, de) => LOCALE === "de" ? de : en;
+const fmt = (x, d = 2) => x.toLocaleString(LOCALE === "de" ? "de-DE" : "en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+const pct = (x, d = 0) => fmt(x * 100, d) + " %";
+function setLocale(loc) {
+  LOCALE = /^de/i.test(loc || "") ? "de" : "en";
+  document.documentElement.lang = LOCALE;
+  if (READY) { rerender(); refreshFeedback(); }
+}
+setLocale(navigator.language);
+const ptf = PTF.connect({
+  id: SIM_ID, version: SIM_VERSION,
+  onInit(ctx) { if (ctx.locale) setLocale(ctx.locale); },
+  snapshot() { return [`UI language: ${LOCALE}`, DONE ? "Task completed" : "Task not completed yet", simSnapshot()].join(". "); }
+});
+const hostLevel = () => (ptf.context && ptf.context.level) || undefined;
+function answered(correct, misconception, response) {
+  const result = { correct };
+  if (misconception && !correct) result.misconception = misconception;
+  if (response !== undefined) result.response = String(response);
+  ptf.event("answered", { station: STATION, level: hostLevel(), result });
+}
+function experienced(data) { ptf.event("experienced", { station: STATION, level: hostLevel(), data }); }
+function done() { if (DONE) return; DONE = true; ptf.stationCompleted(STATION, { level: hostLevel() }); }
+/* Predictions (rule 5): <div class="predict" id="..."> with buttons carrying data-ok / data-mis / data-fb-en / data-fb-de,
+   followed by <p class="feedback" hidden>. Picking gives no hint; judge(id) marks the pick once the result is on screen. */
+const PICK = {};
+const label = b => (b.querySelector("i-en") || b).textContent.trim();
+function initPredict(id, onPick) {
+  const box = $(id);
+  box.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    if (box.dataset.judged) return;
+    box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    PICK[id] = label(b);
+    if (onPick) onPick(b);
+  }));
+}
+function judge(id) {
+  const box = $(id), b = box.querySelector('button[aria-pressed="true"]'), fb = box.nextElementSibling;
+  if (!b || box.dataset.judged) return;
+  box.dataset.judged = "1";
+  const ok = b.hasAttribute("data-ok");
+  b.classList.add(ok ? "right" : "wrong");
+  if (!ok) box.querySelectorAll("[data-ok]").forEach(x => x.classList.add("right"));
+  fb.hidden = false; fb.classList.toggle("bad", !ok); fb.dataset.from = id;
+  fb.textContent = LOCALE === "de" ? b.dataset.fbDe : b.dataset.fbEn;
+  PICK[id + "ok"] = ok;
+  answered(ok, b.dataset.mis, label(b));
+}
+function refreshFeedback() {
+  document.querySelectorAll(".feedback[data-from]").forEach(fb => {
+    const b = $(fb.dataset.from).querySelector('button[aria-pressed="true"]');
+    if (b) fb.textContent = LOCALE === "de" ? b.dataset.fbDe : b.dataset.fbEn;
+  });
+}
+const said = (id, what) => PICK[id] ? `${what}: predicted "${PICK[id]}"${PICK[id + "ok"] === undefined ? " (not judged yet)" : PICK[id + "ok"] ? " (right)" : " (wrong)"}` : `${what}: no prediction yet`;
+
+const W_EN = ["The", "cat", "drinks", "milk", "because", "she"], W_DE = ["Die", "Katze", "trinkt", "Milch", "weil", "sie"];
+let seed = 11;
+function rng() { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+const W1 = Array.from({ length: 3 }, () => Array.from({ length: 12 }, () => rng() * 2 - 1));
+const W2 = Array.from({ length: 12 }, () => Array.from({ length: 3 }, () => (rng() * 2 - 1) * .6));
+const X = [[.1, .1, 0], [1, 0, 0], [0, .2, 1], [0, 1, 0], [0, 0, .1], [.7, .1, .1]];
+const ff = x => { const h = W1[0].map((_, k) => Math.max(0, x[0] * W1[0][k] + x[1] * W1[1][k] + x[2] * W1[2][k])); return [0, 1, 2].map(o => h.reduce((a, hk, k) => a + hk * W2[k][o], 0)); };
+const base = X.map(ff);
+let v = 1, moved = false;
+function changedRows() { const ys = X.map((x, i) => ff(i === 1 ? [v, x[1], x[2]] : x)); return ys.map((y, i) => y.some((a, o) => Math.abs(a - base[i][o]) > 1e-9)); }
+function rerender() {
+  const W = LOCALE === "de" ? W_DE : W_EN, ch = changedRows();
+  $("v").disabled = !PICK.p; $("vV").textContent = fmt(v, 1); $("take").hidden = PICK.pok === undefined;
+  $("tab").innerHTML = `<tr><th>${L("Word", "Wort")}</th><th>${L("In", "Rein")}</th><th>${L("Out", "Raus")}</th></tr>` + X.map((x, i) => {
+    const xi = i === 1 ? [v, x[1], x[2]] : x;
+    return `<tr class="${ch[i] ? "changed" : ""}"><th>${W[i]}</th><td>${xi.map(a => fmt(a, 1)).join(" ")}</td><td>${ff(xi).map(a => fmt(Math.round(a * 10) / 10 + 0, 1)).join(" ")}</td></tr>`;
+  }).join("");
+  $("note").textContent = !PICK.p ? "" : !moved ? L("Now move the slider and watch which rows light up.", "Beweg jetzt den Regler und schau, welche Zeilen aufleuchten.")
+    : L(`Rows that changed: ${ch.filter(Boolean).length} of ${X.length}, only “cat”.`, `Geänderte Zeilen: ${ch.filter(Boolean).length} von ${X.length}, nur „Katze“.`);
+}
+$("v").addEventListener("input", e => { v = +e.target.value; if (!moved && v !== 1) { moved = true; judge("p"); done(); } rerender(); });
+$("v").addEventListener("change", () => experienced({ cat_first_number: v, rows_changed: changedRows().filter(Boolean).length }));
+initPredict("p", () => rerender());
+function simSnapshot() {
+  return said("p", "Which outputs change when the input of \"cat\" changes (only the output of cat)") + `; first number of "cat" set to ${v}; rows that differ from the start: ${changedRows().filter(Boolean).length} of ${X.length}`;
+}
+rerender(); READY = true;
+</script>
+</body>
+</html>

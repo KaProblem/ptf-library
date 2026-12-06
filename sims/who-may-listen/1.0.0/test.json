@@ -1,0 +1,57 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "Who may listen to whom?"
+    },
+    {
+      "click": "#p button:nth-child(2)"
+    },
+    {
+      "expectText": "it is needlessly restricted"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "who-may-listen"
+      }
+    },
+    {
+      "click": "[data-m='encoder']"
+    },
+    {
+      "expectText": "all words listen to all words"
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "click": "[data-m='cross']"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "who-may-listen"
+      }
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "(wrong)",
+          "pattern shown: cross"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

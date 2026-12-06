@@ -1,37 +1,65 @@
 {
   "lockfileVersion": 1,
   "simulators": {
-    "ptf:sim/attention-lab": {
-      "version": "1.2.0",
-      "integrity": "sha256-EgEXByLXEzSnwJgnWSBsLbH+kofO7Q+83qedClpdWB8="
+    "ptf:sim/assemble-a-gpt": {
+      "version": "1.0.0",
+      "integrity": "sha256-IN2v7A3H27f13CSY9q91me9IF4hLDE1LIHQRcI0d7No="
     },
     "ptf:sim/average-of-the-past": {
       "version": "1.0.0",
       "integrity": "sha256-+aUzYI1OFivCBJiNs6oERlQVkUKo7SWMFcp/6Ac6C/I="
     },
-    "ptf:sim/babbler-to-assistant": {
+    "ptf:sim/build-up-a-gpt": {
       "version": "1.0.0",
-      "integrity": "sha256-EiZCfR+z5PtYCqNfXHyc85cSxCrOy8bZquMrj2pQuOg="
+      "integrity": "sha256-ATwmwhXxwkUJh/6M83pBWLhkHKLg0YbTvtRtCLH3f0Y="
     },
     "ptf:sim/characters-to-numbers": {
       "version": "1.0.0",
       "integrity": "sha256-GhWwUwpJ5wtS/FrH7jwOS/FNSuXgWSe0kZzUp7fjVFU="
     },
+    "ptf:sim/count-the-parameters": {
+      "version": "1.0.0",
+      "integrity": "sha256-r5e2wPK8Wysh9fg4PAzeCQV/exhCw/LGmil+UMwporc="
+    },
     "ptf:sim/dice-text": {
       "version": "1.0.0",
       "integrity": "sha256-STXQjIj3XxPMwjrEFrGm1nGJG7FvDqS2sP1w0s9zrTg="
+    },
+    "ptf:sim/dropout-switch": {
+      "version": "1.0.0",
+      "integrity": "sha256-+HUprFs8qSkT7sMqFvz42PvddOMAmNdp/mT8TATnQYU="
+    },
+    "ptf:sim/each-word-alone": {
+      "version": "1.0.0",
+      "integrity": "sha256-dCTHyFkJpTQvD5DzsAKxohdr3v0Ne6ID4TILbSZW5EM="
+    },
+    "ptf:sim/follow-one-prediction": {
+      "version": "1.0.0",
+      "integrity": "sha256-BKHkOkip8p48MIcyKpgdZCXq6s1ABX3EYTJypAKdW7M="
     },
     "ptf:sim/future-leak": {
       "version": "1.0.0",
       "integrity": "sha256-khlJzp+JTAk2nFuge2KmowbrZy/3mVtbtUL3R4k0Bic="
     },
-    "ptf:sim/gpt-pipeline": {
-      "version": "1.1.0",
-      "integrity": "sha256-hxpwJzyQ0NSoQH2NTIJF0UYrIkWaipbZ/PvCvJBZgBU="
-    },
     "ptf:sim/guess-next-character": {
       "version": "1.0.0",
       "integrity": "sha256-3TWFIK1SeDLf7Qo45WY178078vBe1RBaiupa/R2bHUY="
+    },
+    "ptf:sim/how-an-assistant-learns": {
+      "version": "1.0.0",
+      "integrity": "sha256-yryEhqJ9prRYiStuRGiAMJ7e0ycmphdZfJwMEd98jJY="
+    },
+    "ptf:sim/how-much-bigger": {
+      "version": "1.0.0",
+      "integrity": "sha256-fIa8eUU0tFFQFMCPkN4yE7yBQBTyajggO5nc4QuYEdQ="
+    },
+    "ptf:sim/layer-norm-tamer": {
+      "version": "1.0.0",
+      "integrity": "sha256-XMZE1+47RJEGl9GlgaD6WB5NMgmlnpl3tlFLsWaL7i4="
+    },
+    "ptf:sim/learned-or-fixed": {
+      "version": "1.0.0",
+      "integrity": "sha256-N9aa+jud1R5/57v61jJ5EGTN1tYvuWTCyJedVNJFApk="
     },
     "ptf:sim/learning-rate-race": {
       "version": "1.0.0",
@@ -53,17 +81,25 @@
       "version": "1.0.0",
       "integrity": "sha256-031eJnuky68Lf7rXmpU/eUSrRa+i+mTNav0Ey15HDUk="
     },
+    "ptf:sim/query-meets-key": {
+      "version": "1.0.0",
+      "integrity": "sha256-rKi/QoCrtwPnMrnWdvAETXVaOK0XjQNAl6GF+DhBCIs="
+    },
     "ptf:sim/read-more-text": {
       "version": "1.0.0",
       "integrity": "sha256-tkEKv6Gfxz7lgW3GTVuHCqBm6VKogwBgrhV7FJ3RRh8="
     },
-    "ptf:sim/residual-stream": {
-      "version": "1.2.0",
-      "integrity": "sha256-tDr8LfOPqrXc8hBIsBDiro20szAZDpmdy7xcSVfRtxI="
-    },
     "ptf:sim/row-probabilities": {
       "version": "1.0.0",
       "integrity": "sha256-8cciGwXKmA/QUb1uRD2KGjrvwvDEuFKAV8wZbJi5f0o="
+    },
+    "ptf:sim/signal-through-layers": {
+      "version": "1.0.0",
+      "integrity": "sha256-rBZd4ggBdJSa2AC0q+Q8c8cgEtVw4gcQyaWk9DJ5f8E="
+    },
+    "ptf:sim/sliding-context-window": {
+      "version": "1.0.0",
+      "integrity": "sha256-Q6osrUAiXBNIPIl7DQ0LQlnaMm5YR3N7anolgMHl9MU="
     },
     "ptf:sim/snippet-examples": {
       "version": "1.0.0",
@@ -81,13 +117,17 @@
       "version": "1.0.0",
       "integrity": "sha256-e2FD+wxNaYbuO6e1JsiepK/9nUPKkJJOvoHrL3JLcJI="
     },
-    "ptf:sim/transformer-block": {
-      "version": "1.1.0",
-      "integrity": "sha256-TsFcpqrkxoHHzP+Jsu48NzRmAHTq0zC9qaoyJiYSUhM="
+    "ptf:sim/three-attention-heads": {
+      "version": "1.0.0",
+      "integrity": "sha256-N3rG0WWgAuvngvAFSLipkIJochsBjc5w+YdERRR8yOk="
     },
     "ptf:sim/untrained-table": {
       "version": "1.0.0",
       "integrity": "sha256-nzl8GefPssRUs1gGHjy5NZ6DSINZzFnGpPloHVP3CbY="
+    },
+    "ptf:sim/value-message": {
+      "version": "1.0.0",
+      "integrity": "sha256-K1tczUdqQuJKcW0PqdidYZZ6nHOxExS4qOvlAC7D/h8="
     },
     "ptf:sim/weights-times-values": {
       "version": "1.0.0",
@@ -96,6 +136,26 @@
     "ptf:sim/what-follows-h": {
       "version": "1.0.0",
       "integrity": "sha256-zgNsk8FtzG0p484c98t74W4tY/c3rC9r76avjkN+cBc="
+    },
+    "ptf:sim/who-does-she-mean": {
+      "version": "1.0.0",
+      "integrity": "sha256-xtHY1TC2s5+2iCddVWYtW0qzRIg4o7I264oqvyr8xiI="
+    },
+    "ptf:sim/who-may-listen": {
+      "version": "1.0.0",
+      "integrity": "sha256-HgutzVybeAmUNrlD43iDmJiEsnMlkEs5WMaakrn/LQs="
+    },
+    "ptf:sim/who-only-continues-text": {
+      "version": "1.0.0",
+      "integrity": "sha256-33Cw6ygrLm52UURDJtrinbLL6AxtYRJvKVN/OORn5XM="
+    },
+    "ptf:sim/why-scale-scores": {
+      "version": "1.0.0",
+      "integrity": "sha256-jDTu0fyYKji89ksL08ZUisoDK2aF5VOT3IIpThqJews="
+    },
+    "ptf:sim/word-order-blind": {
+      "version": "1.0.0",
+      "integrity": "sha256-DX2WsTXetn5UnosEww8qt8InuQ0RzUxjxBCsj2gG4PA="
     }
   },
   "code": {
