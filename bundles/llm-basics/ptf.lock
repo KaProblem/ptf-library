@@ -14,8 +14,8 @@
       "integrity": "sha256-ATwmwhXxwkUJh/6M83pBWLhkHKLg0YbTvtRtCLH3f0Y="
     },
     "ptf:sim/characters-to-numbers": {
-      "version": "1.0.0",
-      "integrity": "sha256-GhWwUwpJ5wtS/FrH7jwOS/FNSuXgWSe0kZzUp7fjVFU="
+      "version": "1.1.0",
+      "integrity": "sha256-/3gPQJMrPi7e/dv2ZkGqNki9RUU7CLgtMPeKpdZ/zbk="
     },
     "ptf:sim/count-the-parameters": {
       "version": "1.0.0",
@@ -42,8 +42,8 @@
       "integrity": "sha256-khlJzp+JTAk2nFuge2KmowbrZy/3mVtbtUL3R4k0Bic="
     },
     "ptf:sim/guess-next-character": {
-      "version": "1.0.0",
-      "integrity": "sha256-3TWFIK1SeDLf7Qo45WY178078vBe1RBaiupa/R2bHUY="
+      "version": "1.1.0",
+      "integrity": "sha256-vHA3Q4Uih9BDLEUXexPHdGRXCK/NzZZOEdyulwA4MTY="
     },
     "ptf:sim/how-an-assistant-learns": {
       "version": "1.0.0",
@@ -90,8 +90,8 @@
       "integrity": "sha256-rKi/QoCrtwPnMrnWdvAETXVaOK0XjQNAl6GF+DhBCIs="
     },
     "ptf:sim/read-more-text": {
-      "version": "1.0.0",
-      "integrity": "sha256-tkEKv6Gfxz7lgW3GTVuHCqBm6VKogwBgrhV7FJ3RRh8="
+      "version": "1.1.0",
+      "integrity": "sha256-jJw+2zUL1xcaLmab0AhwQKoorkMykL1RKutbEVrVN1U="
     },
     "ptf:sim/row-probabilities": {
       "version": "1.0.0",
@@ -106,16 +106,16 @@
       "integrity": "sha256-Q6osrUAiXBNIPIl7DQ0LQlnaMm5YR3N7anolgMHl9MU="
     },
     "ptf:sim/snippet-examples": {
-      "version": "1.0.0",
-      "integrity": "sha256-cFeAT6tphlhNY2utSyqpHbp4Bhv5i7AnueSRhxSbbp4="
+      "version": "1.1.0",
+      "integrity": "sha256-QZoamOYupVuWZo2w39cQmToEO03970AQUJw9/PIcsC4="
     },
     "ptf:sim/surprise-meter": {
       "version": "1.0.0",
       "integrity": "sha256-KDpBKkCknxsyRv5r1QnhQzlyeFl9EJU1Lha4mc+dlF8="
     },
     "ptf:sim/temperature-dial": {
-      "version": "1.0.0",
-      "integrity": "sha256-NbsbiL8dNwApdkaRxiJ9pgTIlSijP8aZb+mAxBEqZMc="
+      "version": "1.1.0",
+      "integrity": "sha256-SLFOIzeO+MYqpnjL15SpzUrM+IcxRhKw6bjIJB7/onA="
     },
     "ptf:sim/text-loss": {
       "version": "1.0.0",
@@ -138,8 +138,8 @@
       "integrity": "sha256-IhKk41kxX6UhlR3e8nWuJAtg3WaT1vmEBKY2pvO2rFw="
     },
     "ptf:sim/what-follows-h": {
-      "version": "1.0.0",
-      "integrity": "sha256-zgNsk8FtzG0p484c98t74W4tY/c3rC9r76avjkN+cBc="
+      "version": "1.1.0",
+      "integrity": "sha256-5YCUoIDiLfwSjHEjN4tODwpgb9nDGzHULPhqk7A+Gzw="
     },
     "ptf:sim/who-does-she-mean": {
       "version": "1.0.0",

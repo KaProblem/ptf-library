@@ -1,0 +1,53 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/temperature-dial",
+  "version": "1.1.0",
+  "title": "Bold or careful",
+  "description": "One setting sharpens or flattens the probabilities before a character is drawn. The learner predicts what text a very low temperature gives, then compares low and high temperature on the same counted model.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "temperature",
+    "sampling",
+    "softmax"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "temperature-dial",
+      "title": "Bold or careful"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "terms": [
+    {
+      "ui": "temperature",
+      "means": "temperature",
+      "note": "A setting that sharpens (below 1) or flattens (above 1) the probabilities before a token is drawn."
+    }
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/bigram-lab@1.2.0",
+  "changelog": "A line says what is left to do before the task counts as done: write at a low temperature, then at 2 or more.",
+  "integrity": "sha256-SLFOIzeO+MYqpnjL15SpzUrM+IcxRhKw6bjIJB7/onA="
+}
