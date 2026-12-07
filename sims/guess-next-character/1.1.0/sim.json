@@ -1,0 +1,45 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/guess-next-character",
+  "version": "1.1.0",
+  "title": "Guess the next character",
+  "description": "The learner plays the language model: a piece of an English play is cut off, and they guess the character that comes next, five times. Afterwards each round shows what a model that sees only the last character would have guessed.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "next-token-prediction",
+    "language-model"
+  ],
+  "levels": [
+    "child",
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "guess-next-character",
+      "title": "Guess the next character"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "station_completed"
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/next-char-basics@1.1.0",
+  "changelog": "Exactly five rounds, with a round counter and a line saying what is left; keys for a space and a new line, and the result says when a space was counted for a new line.",
+  "integrity": "sha256-vHA3Q4Uih9BDLEUXexPHdGRXCK/NzZZOEdyulwA4MTY="
+}

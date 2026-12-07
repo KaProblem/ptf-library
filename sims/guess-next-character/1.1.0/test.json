@@ -1,0 +1,101 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "child",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "Guess the next character"
+    },
+    {
+      "type": {
+        "selector": "#in",
+        "text": "e"
+      }
+    },
+    {
+      "click": "#check"
+    },
+    {
+      "expectText": "would have guessed"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "guess-next-character"
+      }
+    },
+    {
+      "click": "#next"
+    },
+    {
+      "click": "#kNewline"
+    },
+    {
+      "click": "#check"
+    },
+    {
+      "click": "#next"
+    },
+    {
+      "type": {
+        "selector": "#in",
+        "text": "t"
+      }
+    },
+    {
+      "click": "#check"
+    },
+    {
+      "click": "#next"
+    },
+    {
+      "type": {
+        "selector": "#in",
+        "text": "a"
+      }
+    },
+    {
+      "click": "#check"
+    },
+    {
+      "click": "#next"
+    },
+    {
+      "type": {
+        "selector": "#in",
+        "text": "o"
+      }
+    },
+    {
+      "click": "#check"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "guess-next-character"
+      }
+    },
+    {
+      "expectText": "of 5 right"
+    },
+    {
+      "expectText": "Done"
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "of 5 rounds right"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

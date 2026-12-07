@@ -1,0 +1,66 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "One snippet, many examples"
+    },
+    {
+      "click": "#p button:nth-child(3)"
+    },
+    {
+      "expectText": "Almost: the last character has no next character"
+    },
+    {
+      "expectText": "move the context length slider"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "snippet-examples"
+      }
+    },
+    {
+      "type": {
+        "selector": "#bs",
+        "text": "4"
+      }
+    },
+    {
+      "expectText": "(5)"
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "snippet-examples"
+      }
+    },
+    {
+      "expectText": "✓ Done"
+    },
+    {
+      "click": "#new"
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "predicted \"9\" (wrong)",
+          "context length 4, so 4 examples"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

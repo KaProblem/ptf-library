@@ -1,0 +1,53 @@
+{
+  "ptf_sim": "0.1",
+  "id": "ptf:sim/snippet-examples",
+  "version": "1.1.0",
+  "title": "One snippet, many examples",
+  "description": "A snippet of text holds one training example per position: the characters so far are the context, the next character is the target. The learner predicts how many examples a 9-character snippet holds and varies the context length.",
+  "lang": [
+    "en",
+    "de"
+  ],
+  "concepts": [
+    "training-examples",
+    "context-length",
+    "block-size"
+  ],
+  "levels": [
+    "highschool",
+    "college",
+    "expert"
+  ],
+  "stations": [
+    {
+      "id": "snippet-examples",
+      "title": "One snippet, many examples"
+    }
+  ],
+  "entry": "index.html",
+  "params": {
+    "type": "object",
+    "properties": {}
+  },
+  "events": [
+    "answered",
+    "experienced",
+    "station_completed"
+  ],
+  "terms": [
+    {
+      "ui": "context length",
+      "means": "context length",
+      "note": "The largest number of characters the model reads at once."
+    }
+  ],
+  "capabilities": [],
+  "license": "MIT",
+  "authors": [
+    "human:stefan",
+    "claude/fable"
+  ],
+  "derived_from": "ptf:sim/next-char-basics@1.1.0",
+  "changelog": "A line says what is left to do before the task counts as done (change the context length or take a new snippet).",
+  "integrity": "sha256-QZoamOYupVuWZo2w39cQmToEO03970AQUJw9/PIcsC4="
+}

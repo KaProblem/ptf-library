@@ -1,0 +1,63 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "What follows “h”?"
+    },
+    {
+      "expectText": "Every “h” is marked"
+    },
+    {
+      "click": "#p button[data-ok]"
+    },
+    {
+      "expectText": "39 %"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "what-follows-h"
+      }
+    },
+    {
+      "click": "#chars button:nth-child(5)"
+    },
+    {
+      "expectText": "100 %"
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "click": "#chars button:nth-child(2)"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "what-follows-h"
+      }
+    },
+    {
+      "expectText": "✓ Done"
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "predicted \"e\" (right)",
+          "looking at followers of \"e\""
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "steps": [
+    {
+      "init": {
+        "level": "highschool",
+        "locale": "en"
+      }
+    },
+    {
+      "expectText": "Read more, be less surprised"
+    },
+    {
+      "click": "#p button:nth-child(1)"
+    },
+    {
+      "expectText": "3.87"
+    },
+    {
+      "expectText": "pull the “Read” slider all the way"
+    },
+    {
+      "expectEvent": {
+        "verb": "answered",
+        "station": "read-more-text"
+      }
+    },
+    {
+      "type": {
+        "selector": "#k",
+        "text": "20"
+      }
+    },
+    {
+      "expectEvent": "experienced"
+    },
+    {
+      "expectEvent": {
+        "verb": "station_completed",
+        "station": "read-more-text"
+      }
+    },
+    {
+      "expectText": "✓ Done"
+    },
+    {
+      "snapshot": {
+        "contains": [
+          "predicted \"0\" (wrong)",
+          "model has read 1469 characters"
+        ]
+      }
+    },
+    {
+      "snapshot": true
+    },
+    {
+      "expectNoError": true
+    }
+  ]
+}
